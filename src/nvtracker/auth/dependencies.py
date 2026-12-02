@@ -1,3 +1,4 @@
+import secrets
 from dataclasses import dataclass
 
 from fastapi import Depends, Header, HTTPException, status
@@ -41,7 +42,7 @@ async def get_auth_context(
 
 
 async def require_admin(x_admin_secret: str | None = Header(default=None)) -> None:
-    if not x_admin_secret or x_admin_secret != settings.admin_secret:
+    if not x_admin_secret or not secrets.compare_digest(x_admin_secret, settings.admin_secret):
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Forbidden",

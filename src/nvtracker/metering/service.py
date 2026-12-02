@@ -41,5 +41,7 @@ async def record_usage_event(
         await db.rollback()
         existing = await db.scalar(select(UsageEvent).where(UsageEvent.request_id == request_id))
         if existing is not None:
+            if existing.customer_id != customer_id:
+                raise ValueError("request_id already used by another customer")
             return existing
         raise
