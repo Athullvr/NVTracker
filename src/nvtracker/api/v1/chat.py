@@ -64,11 +64,14 @@ async def create_chat_completion(
             detail=str(exc),
         ) from exc
 
+    customer_id = auth.customer.id
+    api_key_id = auth.api_key.id
+
     await record_usage_event(
         db,
         request_id=request_id,
-        customer_id=auth.customer.id,
-        api_key_id=auth.api_key.id,
+        customer_id=customer_id,
+        api_key_id=api_key_id,
         model=result.model,
         input_tokens=result.input_tokens,
         output_tokens=result.output_tokens,
@@ -80,7 +83,7 @@ async def create_chat_completion(
     logger.info(
         "inference_completed",
         request_id=request_id,
-        customer_id=str(auth.customer.id),
+        customer_id=str(customer_id),
         model=result.model,
         input_tokens=result.input_tokens,
         output_tokens=result.output_tokens,
