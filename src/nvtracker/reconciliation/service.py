@@ -22,6 +22,14 @@ class PricingPolicyNotFoundError(Exception):
     """Raised when no matching pricing policy exists for a usage event."""
 
 
+class OverlappingPricingPolicyError(Exception):
+    """Raised when a new pricing policy overlaps an existing active policy."""
+
+
+class AmbiguousPricingPolicyError(Exception):
+    """Raised when multiple pricing policies match at the same specificity tier."""
+
+
 class CurrencyMismatchError(Exception):
     """Raised when revenue and allocated infrastructure cost use different currencies."""
 
@@ -45,6 +53,26 @@ async def create_pricing_policy(
     effective_end: datetime | None,
     version: str,
 ) -> PricingPolicy:
+    start_utc = _ensure_utc(effective_start)
+    end_utc = _ensure_utc(effective_end) if effective_end else None
+
+    overlap_stmt = select(PricingPolicy).where(
+        PricingPolicy.version == version,
+        PricingPolicy.is_active.is_(True),
+        PricingPolicy.customer_id == customer_id
+        if customer_id is not None
+        else PricingPolicy.customer_id.is_(None),
+        PricingPolicy.model == model if model is not None else PricingPolicy.model.is_(None),
+        or_(PricingPolicy.effective_end.is_(None), PricingPolicy.effective_end > start_utc),
+    )
+    if end_utc is not None:
+        overlap_stmt = overlap_stmt.where(PricingPolicy.effective_start < end_utc)
+
+    if await db.scalar(overlap_stmt) is not None:
+        raise OverlappingPricingPolicyError(
+            "An active pricing policy already exists for this scope and effective period"
+        )
+
     policy = PricingPolicy(
         customer_id=customer_id,
         model=model,
@@ -52,8 +80,8 @@ async def create_pricing_policy(
         output_price_per_1m=output_price_per_1m,
         cached_price_per_1m=cached_price_per_1m,
         currency=currency,
-        effective_start=_ensure_utc(effective_start),
-        effective_end=_ensure_utc(effective_end) if effective_end else None,
+        effective_start=start_utc,
+        effective_end=end_utc,
         version=version,
     )
     db.add(policy)
@@ -87,12 +115,21 @@ async def resolve_pricing_policy(
             PricingPolicy.effective_start.desc(),
         )
     )
-    policy = await db.scalar(stmt)
-    if policy is None:
+    policies = (await db.execute(stmt)).scalars().all()
+    if not policies:
         raise PricingPolicyNotFoundError(
             f"No active pricing policy for customer={customer_id}, model={model}, version={version}"
         )
-    return policy
+    top = policies[0]
+    if len(policies) > 1:
+        second = policies[1]
+        if (top.customer_id is not None) == (second.customer_id is not None) and (
+            top.model is not None
+        ) == (second.model is not None):
+            raise AmbiguousPricingPolicyError(
+                f"Multiple pricing policies match customer={customer_id}, model={model}, version={version}"
+            )
+    return top
 
 
 def calculate_event_revenue(event: UsageEvent, policy: PricingPolicy) -> Decimal:
@@ -154,6 +191,7 @@ async def reconcile_customer_margin(
     ).scalars().all()
 
     total_revenue = Decimal(0)
+    policy_ids: set[str] = set()
     for ev in events:
         ev_ts = ev.request_completed_at or ev.created_at
         policy = await resolve_pricing_policy(
@@ -167,6 +205,7 @@ async def reconcile_customer_margin(
             raise CurrencyMismatchError(
                 f"Pricing policy currency {policy.currency} != target currency {currency}"
             )
+        policy_ids.add(str(policy.id))
         total_revenue += calculate_event_revenue(ev, policy)
 
     allocs = (
@@ -186,18 +225,29 @@ async def reconcile_customer_margin(
     ).scalars().all()
 
     total_allocated_cost = Decimal(0)
+    alloc_ids: list[str] = []
     for alloc in allocs:
         if alloc.currency != currency:
             raise CurrencyMismatchError(
                 f"Cost allocation currency {alloc.currency} != target currency {currency}"
             )
+        alloc_ids.append(str(alloc.id))
         total_allocated_cost += alloc.allocated_cost
+
+    if events and allocs:
+        rec_status = "complete"
+    elif events and not allocs:
+        rec_status = "partial_missing_infra_cost"
+    elif not events and allocs:
+        rec_status = "partial_missing_usage"
+    else:
+        rec_status = "no_activity"
 
     gross_profit = (total_revenue - total_allocated_cost).quantize(
         COST_QUANTUM, rounding=ROUND_HALF_UP
     )
     gross_margin_pct: Decimal | None = None
-    if total_revenue > Decimal(0):
+    if rec_status == "complete" and total_revenue > Decimal(0):
         gross_margin_pct = ((gross_profit / total_revenue) * Decimal(100)).quantize(
             PCT_QUANTUM, rounding=ROUND_HALF_UP
         )
@@ -213,6 +263,12 @@ async def reconcile_customer_margin(
         currency=currency,
         allocation_calculation_version=allocation_calculation_version,
         pricing_policy_version=pricing_policy_version,
+        status=rec_status,
+        snapshot_json={
+            "pricing_policy_ids": sorted(policy_ids),
+            "cost_allocation_ids": sorted(alloc_ids),
+            "usage_event_count": len(events),
+        },
     )
     db.add(rec)
     await db.commit()

@@ -10,6 +10,12 @@ class Settings(BaseSettings):
     admin_secret: str = "change-me-in-production"
     api_key_hmac_secret: str = "change-me-in-production"
     inference_provider: str = "mock"
+    stripe_secret_key: str = ""
+    stripe_mode: str = "test"
+    stripe_webhook_secret: str = ""
+    stripe_meter_input_tokens: str = "nvtracker_input_tokens"
+    stripe_meter_output_tokens: str = "nvtracker_output_tokens"
+    stripe_meter_cached_tokens: str = "nvtracker_cached_tokens"
 
 
 settings = Settings()

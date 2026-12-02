@@ -13,7 +13,9 @@ from nvtracker.auth.service import create_api_key, create_customer
 from nvtracker.db.models import Customer, MarginReconciliation, PricingPolicy, UsageEvent
 from nvtracker.db.session import get_db
 from nvtracker.reconciliation.service import (
+    AmbiguousPricingPolicyError,
     CurrencyMismatchError,
+    OverlappingPricingPolicyError,
     PricingPolicyNotFoundError,
     create_pricing_policy,
     get_unallocated_costs,
@@ -149,18 +151,21 @@ async def create_pricing_policy_endpoint(
     payload: CreatePricingPolicyRequest,
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
-    policy = await create_pricing_policy(
-        db,
-        customer_id=payload.customer_id,
-        model=payload.model,
-        input_price_per_1m=payload.input_price_per_1m,
-        output_price_per_1m=payload.output_price_per_1m,
-        cached_price_per_1m=payload.cached_price_per_1m,
-        currency=payload.currency,
-        effective_start=payload.effective_start,
-        effective_end=payload.effective_end,
-        version=payload.version,
-    )
+    try:
+        policy = await create_pricing_policy(
+            db,
+            customer_id=payload.customer_id,
+            model=payload.model,
+            input_price_per_1m=payload.input_price_per_1m,
+            output_price_per_1m=payload.output_price_per_1m,
+            cached_price_per_1m=payload.cached_price_per_1m,
+            currency=payload.currency,
+            effective_start=payload.effective_start,
+            effective_end=payload.effective_end,
+            version=payload.version,
+        )
+    except OverlappingPricingPolicyError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     return {
         "id": str(policy.id),
         "customer_id": str(policy.customer_id) if policy.customer_id else None,
@@ -224,7 +229,11 @@ async def run_reconciliation_endpoint(
             pricing_policy_version=payload.pricing_policy_version,
             currency=payload.currency,
         )
-    except (PricingPolicyNotFoundError, CurrencyMismatchError) as exc:
+    except (
+        PricingPolicyNotFoundError,
+        AmbiguousPricingPolicyError,
+        CurrencyMismatchError,
+    ) as exc:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)
         ) from exc
@@ -232,6 +241,7 @@ async def run_reconciliation_endpoint(
     return {
         "id": str(rec.id),
         "customer_id": str(rec.customer_id),
+        "status": rec.status,
         "revenue": str(rec.revenue),
         "allocated_infra_cost": str(rec.allocated_infra_cost),
         "gross_profit": str(rec.gross_profit),
@@ -239,6 +249,7 @@ async def run_reconciliation_endpoint(
         "currency": rec.currency,
         "allocation_calculation_version": rec.allocation_calculation_version,
         "pricing_policy_version": rec.pricing_policy_version,
+        "snapshot": rec.snapshot_json,
         "created": created,
     }
 
@@ -256,6 +267,7 @@ async def list_reconciliations_endpoint(
         {
             "id": str(r.id),
             "customer_id": str(r.customer_id),
+            "status": r.status,
             "revenue": str(r.revenue),
             "allocated_infra_cost": str(r.allocated_infra_cost),
             "gross_profit": str(r.gross_profit),
