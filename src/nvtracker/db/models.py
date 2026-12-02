@@ -1,7 +1,19 @@
 import uuid
 from datetime import UTC, datetime
+from decimal import Decimal
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Uuid
+from sqlalchemy import (
+    JSON,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Integer,
+    Numeric,
+    String,
+    UniqueConstraint,
+    Uuid,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -45,11 +57,101 @@ class UsageEvent(Base):
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     request_id: Mapped[str] = mapped_column(String(128), nullable=False, unique=True, index=True)
     customer_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("customers.id"), nullable=False, index=True)
-    api_key_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("api_keys.id"), nullable=False, index=True)
+    api_key_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("api_keys.id"), nullable=True, index=True
+    )
+    source: Mapped[str] = mapped_column(String(64), nullable=False, default="direct")
+    external_customer_id: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
+    external_api_key_id: Mapped[str | None] = mapped_column(String(255), nullable=True)
     model: Mapped[str] = mapped_column(String(128), nullable=False)
+    deployment_id: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
     input_tokens: Mapped[int] = mapped_column(Integer, nullable=False)
     output_tokens: Mapped[int] = mapped_column(Integer, nullable=False)
     cached_input_tokens: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    request_started_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    request_completed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     duration_ms: Mapped[int] = mapped_column(Integer, nullable=False)
     status: Mapped[str] = mapped_column(String(32), nullable=False, default="completed")
+    metadata_json: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class IdentityMapping(Base):
+    __tablename__ = "identity_mappings"
+    __table_args__ = (
+        UniqueConstraint(
+            "source",
+            "external_identity_type",
+            "external_identity_value",
+            name="uq_identity_mappings_source_type_value",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=False, index=True
+    )
+    source: Mapped[str] = mapped_column(String(64), nullable=False)
+    external_identity_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    external_identity_value: Mapped[str] = mapped_column(String(255), nullable=False)
+    active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    metadata_json: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class InfrastructureCostWindow(Base):
+    __tablename__ = "infrastructure_cost_windows"
+    __table_args__ = (
+        UniqueConstraint(
+            "source",
+            "deployment_id",
+            "window_start",
+            "window_end",
+            name="uq_infra_cost_window_source_dep_time",
+        ),
+        CheckConstraint("window_end > window_start", name="ck_infra_cost_window_valid_range"),
+        CheckConstraint("total_gpu_cost >= 0", name="ck_infra_cost_window_non_negative_cost"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    source: Mapped[str] = mapped_column(String(64), nullable=False)
+    deployment_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
+    model: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    window_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    window_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    total_gpu_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    gpu_hours: Mapped[Decimal | None] = mapped_column(Numeric(12, 4), nullable=True)
+    metadata_json: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class CostAllocation(Base):
+    __tablename__ = "cost_allocations"
+    __table_args__ = (
+        CheckConstraint("allocated_cost >= 0", name="ck_cost_allocation_non_negative"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=False, index=True
+    )
+    infrastructure_cost_window_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("infrastructure_cost_windows.id"), nullable=False, index=True
+    )
+    allocation_method: Mapped[str] = mapped_column(String(64), nullable=False)
+    workload_weight: Mapped[Decimal] = mapped_column(Numeric(12, 8), nullable=False)
+    allocated_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
