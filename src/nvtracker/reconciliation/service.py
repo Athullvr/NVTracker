@@ -1,0 +1,263 @@
+import uuid
+from datetime import UTC, datetime
+from decimal import ROUND_HALF_UP, Decimal
+
+from sqlalchemy import func, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from nvtracker.db.models import (
+    CostAllocation,
+    InfrastructureCostWindow,
+    MarginReconciliation,
+    PricingPolicy,
+    UsageEvent,
+)
+
+ONE_MILLION = Decimal(1000000)
+COST_QUANTUM = Decimal("0.000001")
+PCT_QUANTUM = Decimal("0.0001")
+
+
+class PricingPolicyNotFoundError(Exception):
+    """Raised when no matching pricing policy exists for a usage event."""
+
+
+class CurrencyMismatchError(Exception):
+    """Raised when revenue and allocated infrastructure cost use different currencies."""
+
+
+def _ensure_utc(dt: datetime) -> datetime:
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=UTC)
+    return dt.astimezone(UTC)
+
+
+async def create_pricing_policy(
+    db: AsyncSession,
+    *,
+    customer_id: uuid.UUID | None,
+    model: str | None,
+    input_price_per_1m: Decimal,
+    output_price_per_1m: Decimal,
+    cached_price_per_1m: Decimal,
+    currency: str,
+    effective_start: datetime,
+    effective_end: datetime | None,
+    version: str,
+) -> PricingPolicy:
+    policy = PricingPolicy(
+        customer_id=customer_id,
+        model=model,
+        input_price_per_1m=input_price_per_1m,
+        output_price_per_1m=output_price_per_1m,
+        cached_price_per_1m=cached_price_per_1m,
+        currency=currency,
+        effective_start=_ensure_utc(effective_start),
+        effective_end=_ensure_utc(effective_end) if effective_end else None,
+        version=version,
+    )
+    db.add(policy)
+    await db.commit()
+    await db.refresh(policy)
+    return policy
+
+
+async def resolve_pricing_policy(
+    db: AsyncSession,
+    *,
+    customer_id: uuid.UUID,
+    model: str,
+    timestamp: datetime,
+    version: str,
+) -> PricingPolicy:
+    ts = _ensure_utc(timestamp)
+    stmt = (
+        select(PricingPolicy)
+        .where(
+            PricingPolicy.version == version,
+            PricingPolicy.is_active.is_(True),
+            PricingPolicy.effective_start <= ts,
+            or_(PricingPolicy.effective_end.is_(None), PricingPolicy.effective_end > ts),
+            or_(PricingPolicy.customer_id == customer_id, PricingPolicy.customer_id.is_(None)),
+            or_(PricingPolicy.model == model, PricingPolicy.model.is_(None)),
+        )
+        .order_by(
+            PricingPolicy.customer_id.is_(None).asc(),
+            PricingPolicy.model.is_(None).asc(),
+            PricingPolicy.effective_start.desc(),
+        )
+    )
+    policy = await db.scalar(stmt)
+    if policy is None:
+        raise PricingPolicyNotFoundError(
+            f"No active pricing policy for customer={customer_id}, model={model}, version={version}"
+        )
+    return policy
+
+
+def calculate_event_revenue(event: UsageEvent, policy: PricingPolicy) -> Decimal:
+    """Calculate customer-facing revenue for a single UsageEvent.
+
+    Token semantics: `event.input_tokens` includes `event.cached_input_tokens`.
+    Non-cached input tokens = max(0, input_tokens - cached_input_tokens), preventing
+    double-counting of cached tokens.
+    """
+    non_cached_input = Decimal(max(0, event.input_tokens - event.cached_input_tokens))
+    output_tokens = Decimal(max(0, event.output_tokens))
+    cached_tokens = Decimal(max(0, event.cached_input_tokens))
+
+    raw = (
+        (non_cached_input * policy.input_price_per_1m / ONE_MILLION)
+        + (output_tokens * policy.output_price_per_1m / ONE_MILLION)
+        + (cached_tokens * policy.cached_price_per_1m / ONE_MILLION)
+    )
+    return raw.quantize(COST_QUANTUM, rounding=ROUND_HALF_UP)
+
+
+async def reconcile_customer_margin(
+    db: AsyncSession,
+    *,
+    customer_id: uuid.UUID,
+    period_start: datetime,
+    period_end: datetime,
+    allocation_calculation_version: str = "v1",
+    pricing_policy_version: str = "v1",
+    currency: str = "USD",
+) -> tuple[MarginReconciliation, bool]:
+    """Reconcile customer revenue against allocated infrastructure cost idempotently."""
+    start_utc = _ensure_utc(period_start)
+    end_utc = _ensure_utc(period_end)
+
+    existing = await db.scalar(
+        select(MarginReconciliation).where(
+            MarginReconciliation.customer_id == customer_id,
+            MarginReconciliation.period_start == start_utc,
+            MarginReconciliation.period_end == end_utc,
+            MarginReconciliation.allocation_calculation_version == allocation_calculation_version,
+            MarginReconciliation.pricing_policy_version == pricing_policy_version,
+            MarginReconciliation.currency == currency,
+        )
+    )
+    if existing is not None:
+        return existing, False
+
+    effective_ts = func.coalesce(UsageEvent.request_completed_at, UsageEvent.created_at)
+    events = (
+        await db.execute(
+            select(UsageEvent).where(
+                UsageEvent.customer_id == customer_id,
+                UsageEvent.status == "completed",
+                effective_ts >= start_utc,
+                effective_ts < end_utc,
+            )
+        )
+    ).scalars().all()
+
+    total_revenue = Decimal(0)
+    for ev in events:
+        ev_ts = ev.request_completed_at or ev.created_at
+        policy = await resolve_pricing_policy(
+            db,
+            customer_id=customer_id,
+            model=ev.model,
+            timestamp=ev_ts,
+            version=pricing_policy_version,
+        )
+        if policy.currency != currency:
+            raise CurrencyMismatchError(
+                f"Pricing policy currency {policy.currency} != target currency {currency}"
+            )
+        total_revenue += calculate_event_revenue(ev, policy)
+
+    allocs = (
+        await db.execute(
+            select(CostAllocation)
+            .join(
+                InfrastructureCostWindow,
+                CostAllocation.infrastructure_cost_window_id == InfrastructureCostWindow.id,
+            )
+            .where(
+                CostAllocation.customer_id == customer_id,
+                CostAllocation.calculation_version == allocation_calculation_version,
+                InfrastructureCostWindow.window_start >= start_utc,
+                InfrastructureCostWindow.window_end <= end_utc,
+            )
+        )
+    ).scalars().all()
+
+    total_allocated_cost = Decimal(0)
+    for alloc in allocs:
+        if alloc.currency != currency:
+            raise CurrencyMismatchError(
+                f"Cost allocation currency {alloc.currency} != target currency {currency}"
+            )
+        total_allocated_cost += alloc.allocated_cost
+
+    gross_profit = (total_revenue - total_allocated_cost).quantize(
+        COST_QUANTUM, rounding=ROUND_HALF_UP
+    )
+    gross_margin_pct: Decimal | None = None
+    if total_revenue > Decimal(0):
+        gross_margin_pct = ((gross_profit / total_revenue) * Decimal(100)).quantize(
+            PCT_QUANTUM, rounding=ROUND_HALF_UP
+        )
+
+    rec = MarginReconciliation(
+        customer_id=customer_id,
+        period_start=start_utc,
+        period_end=end_utc,
+        revenue=total_revenue,
+        allocated_infra_cost=total_allocated_cost,
+        gross_profit=gross_profit,
+        gross_margin_pct=gross_margin_pct,
+        currency=currency,
+        allocation_calculation_version=allocation_calculation_version,
+        pricing_policy_version=pricing_policy_version,
+    )
+    db.add(rec)
+    await db.commit()
+    await db.refresh(rec)
+    return rec, True
+
+
+async def get_unallocated_costs(
+    db: AsyncSession,
+    *,
+    period_start: datetime,
+    period_end: datetime,
+    allocation_calculation_version: str = "v1",
+) -> list[dict[str, object]]:
+    start_utc = _ensure_utc(period_start)
+    end_utc = _ensure_utc(period_end)
+
+    windows = (
+        await db.execute(
+            select(InfrastructureCostWindow).where(
+                InfrastructureCostWindow.window_start >= start_utc,
+                InfrastructureCostWindow.window_end <= end_utc,
+            )
+        )
+    ).scalars().all()
+
+    results: list[dict[str, object]] = []
+    for win in windows:
+        allocated = await db.scalar(
+            select(func.coalesce(func.sum(CostAllocation.allocated_cost), 0)).where(
+                CostAllocation.infrastructure_cost_window_id == win.id,
+                CostAllocation.calculation_version == allocation_calculation_version,
+            )
+        )
+        allocated_dec = Decimal(str(allocated or 0))
+        unallocated = win.total_gpu_cost - allocated_dec
+        if unallocated > Decimal(0):
+            results.append(
+                {
+                    "window_id": str(win.id),
+                    "deployment_id": win.deployment_id,
+                    "total_gpu_cost": str(win.total_gpu_cost),
+                    "allocated_cost": str(allocated_dec),
+                    "unallocated_cost": str(unallocated),
+                    "currency": win.currency,
+                }
+            )
+    return results

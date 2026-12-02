@@ -105,6 +105,134 @@ class IdentityMapping(Base):
     )
 
 
+class PricingPolicy(Base):
+    __tablename__ = "pricing_policies"
+    __table_args__ = (
+        CheckConstraint("input_price_per_1m >= 0", name="ck_pricing_input_non_negative"),
+        CheckConstraint("output_price_per_1m >= 0", name="ck_pricing_output_non_negative"),
+        CheckConstraint("cached_price_per_1m >= 0", name="ck_pricing_cached_non_negative"),
+        CheckConstraint(
+            "effective_end IS NULL OR effective_end > effective_start",
+            name="ck_pricing_valid_effective_range",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=True, index=True
+    )
+    model: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    input_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    output_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    cached_price_per_1m: Mapped[Decimal] = mapped_column(
+        Numeric(18, 6), nullable=False, default=Decimal(0)
+    )
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    effective_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    effective_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    version: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class MarginReconciliation(Base):
+    __tablename__ = "margin_reconciliations"
+    __table_args__ = (
+        UniqueConstraint(
+            "customer_id",
+            "period_start",
+            "period_end",
+            "allocation_calculation_version",
+            "pricing_policy_version",
+            "currency",
+            name="uq_margin_reconciliation_key",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=False, index=True
+    )
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revenue: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    allocated_infra_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_profit: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_margin_pct: Mapped[Decimal | None] = mapped_column(Numeric(8, 4), nullable=True)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    allocation_calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    pricing_policy_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class PricingPolicy(Base):
+    __tablename__ = "pricing_policies"
+    __table_args__ = (
+        CheckConstraint("input_price_per_1m >= 0", name="ck_pricing_input_non_negative"),
+        CheckConstraint("output_price_per_1m >= 0", name="ck_pricing_output_non_negative"),
+        CheckConstraint("cached_price_per_1m >= 0", name="ck_pricing_cached_non_negative"),
+        CheckConstraint(
+            "effective_end IS NULL OR effective_end > effective_start",
+            name="ck_pricing_valid_effective_range",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=True, index=True
+    )
+    model: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    input_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    output_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    cached_price_per_1m: Mapped[Decimal] = mapped_column(
+        Numeric(18, 6), nullable=False, default=Decimal(0)
+    )
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    effective_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    effective_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    version: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class MarginReconciliation(Base):
+    __tablename__ = "margin_reconciliations"
+    __table_args__ = (
+        UniqueConstraint(
+            "customer_id",
+            "period_start",
+            "period_end",
+            "allocation_calculation_version",
+            "pricing_policy_version",
+            "currency",
+            name="uq_margin_reconciliation_key",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=False, index=True
+    )
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revenue: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    allocated_infra_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_profit: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_margin_pct: Mapped[Decimal | None] = mapped_column(Numeric(8, 4), nullable=True)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    allocation_calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    pricing_policy_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
 class InfrastructureCostWindow(Base):
     __tablename__ = "infrastructure_cost_windows"
     __table_args__ = (
@@ -129,6 +257,70 @@ class InfrastructureCostWindow(Base):
     currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
     gpu_hours: Mapped[Decimal | None] = mapped_column(Numeric(12, 4), nullable=True)
     metadata_json: Mapped[dict[str, object] | None] = mapped_column(JSON, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class PricingPolicy(Base):
+    __tablename__ = "pricing_policies"
+    __table_args__ = (
+        CheckConstraint("input_price_per_1m >= 0", name="ck_pricing_input_non_negative"),
+        CheckConstraint("output_price_per_1m >= 0", name="ck_pricing_output_non_negative"),
+        CheckConstraint("cached_price_per_1m >= 0", name="ck_pricing_cached_non_negative"),
+        CheckConstraint(
+            "effective_end IS NULL OR effective_end > effective_start",
+            name="ck_pricing_valid_effective_range",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=True, index=True
+    )
+    model: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    input_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    output_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    cached_price_per_1m: Mapped[Decimal] = mapped_column(
+        Numeric(18, 6), nullable=False, default=Decimal(0)
+    )
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    effective_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    effective_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    version: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class MarginReconciliation(Base):
+    __tablename__ = "margin_reconciliations"
+    __table_args__ = (
+        UniqueConstraint(
+            "customer_id",
+            "period_start",
+            "period_end",
+            "allocation_calculation_version",
+            "pricing_policy_version",
+            "currency",
+            name="uq_margin_reconciliation_key",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=False, index=True
+    )
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revenue: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    allocated_infra_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_profit: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_margin_pct: Mapped[Decimal | None] = mapped_column(Numeric(8, 4), nullable=True)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    allocation_calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    pricing_policy_version: Mapped[str] = mapped_column(String(32), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, nullable=False
     )
@@ -159,6 +351,70 @@ class CostAllocation(Base):
     allocated_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
     currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
     calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class PricingPolicy(Base):
+    __tablename__ = "pricing_policies"
+    __table_args__ = (
+        CheckConstraint("input_price_per_1m >= 0", name="ck_pricing_input_non_negative"),
+        CheckConstraint("output_price_per_1m >= 0", name="ck_pricing_output_non_negative"),
+        CheckConstraint("cached_price_per_1m >= 0", name="ck_pricing_cached_non_negative"),
+        CheckConstraint(
+            "effective_end IS NULL OR effective_end > effective_start",
+            name="ck_pricing_valid_effective_range",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=True, index=True
+    )
+    model: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    input_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    output_price_per_1m: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    cached_price_per_1m: Mapped[Decimal] = mapped_column(
+        Numeric(18, 6), nullable=False, default=Decimal(0)
+    )
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    effective_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    effective_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    version: Mapped[str] = mapped_column(String(32), nullable=False, index=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), default=_utcnow, nullable=False
+    )
+
+
+class MarginReconciliation(Base):
+    __tablename__ = "margin_reconciliations"
+    __table_args__ = (
+        UniqueConstraint(
+            "customer_id",
+            "period_start",
+            "period_end",
+            "allocation_calculation_version",
+            "pricing_policy_version",
+            "currency",
+            name="uq_margin_reconciliation_key",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=False, index=True
+    )
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revenue: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    allocated_infra_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_profit: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    gross_margin_pct: Mapped[Decimal | None] = mapped_column(Numeric(8, 4), nullable=True)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
+    allocation_calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    pricing_policy_version: Mapped[str] = mapped_column(String(32), nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, nullable=False
     )
