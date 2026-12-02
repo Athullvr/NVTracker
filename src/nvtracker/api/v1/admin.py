@@ -1,10 +1,12 @@
 import uuid
+from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from nvtracker.allocation.service import AllocationMethod, WorkloadWeights, allocate_cost_window
 from nvtracker.auth.dependencies import require_admin
 from nvtracker.auth.service import create_api_key, create_customer
 from nvtracker.db.models import Customer, UsageEvent
@@ -73,3 +75,50 @@ async def list_customer_usage(
         }
         for e in events
     ]
+
+
+class AllocateWindowRequest(BaseModel):
+    method: AllocationMethod = AllocationMethod.WORKLOAD_WEIGHTED
+    calculation_version: str = "v1"
+    alpha: Decimal = Decimal("1.0")
+    beta: Decimal = Decimal("2.0")
+    gamma: Decimal = Decimal("0.25")
+
+
+@router.post("/cost-windows/{window_id}/allocate")
+async def allocate_cost_window_endpoint(
+    window_id: uuid.UUID,
+    payload: AllocateWindowRequest,
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, object]:
+    try:
+        result = await allocate_cost_window(
+            db,
+            window_id=window_id,
+            method=payload.method,
+            calculation_version=payload.calculation_version,
+            weights=WorkloadWeights(alpha=payload.alpha, beta=payload.beta, gamma=payload.gamma),
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+    return {
+        "window_id": str(result.window_id),
+        "method": result.method.value,
+        "calculation_version": result.calculation_version,
+        "status": result.status,
+        "created": result.created,
+        "total_gpu_cost": str(result.total_gpu_cost),
+        "allocated_total": str(result.allocated_total),
+        "unallocated_cost": str(result.unallocated_cost),
+        "allocations": [
+            {
+                "id": str(a.id),
+                "customer_id": str(a.customer_id),
+                "workload_weight": str(a.workload_weight),
+                "allocated_cost": str(a.allocated_cost),
+                "currency": a.currency,
+            }
+            for a in result.allocations
+        ],
+    }

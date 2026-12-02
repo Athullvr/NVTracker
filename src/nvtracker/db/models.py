@@ -138,6 +138,13 @@ class CostAllocation(Base):
     __tablename__ = "cost_allocations"
     __table_args__ = (
         CheckConstraint("allocated_cost >= 0", name="ck_cost_allocation_non_negative"),
+        UniqueConstraint(
+            "infrastructure_cost_window_id",
+            "customer_id",
+            "allocation_method",
+            "calculation_version",
+            name="uq_cost_allocations_window_cust_method_ver",
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
