@@ -220,7 +220,7 @@ class MarginReconciliation(Base):
     revenue: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
     allocated_infra_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
     gross_profit: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
-    gross_margin_pct: Mapped[Decimal | None] = mapped_column(Numeric(8, 4), nullable=True)
+    gross_margin_pct: Mapped[Decimal | None] = mapped_column(Numeric(18, 4), nullable=True)
     currency: Mapped[str] = mapped_column(String(8), nullable=False, default="USD")
     allocation_calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
     pricing_policy_version: Mapped[str] = mapped_column(String(32), nullable=False)
