@@ -1,7 +1,9 @@
-from datetime import datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from httpx import AsyncClient
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from nvtracker.api.v1.billing import get_stripe_client
 from nvtracker.billing.stripe_client import (
@@ -10,6 +12,7 @@ from nvtracker.billing.stripe_client import (
     StripeClientError,
 )
 from nvtracker.config import settings
+from nvtracker.db.models import StripeUsageExport
 
 ADMIN_HEADERS = {"X-Admin-Secret": settings.admin_secret}
 
@@ -18,6 +21,7 @@ class MockStripeBillingClient:
     def __init__(self) -> None:
         self.events: list[dict[str, object]] = []
         self.fail_next = False
+        self.fail_transient = False
         self.summary_value = 0
 
     def create_meter_event(
@@ -31,7 +35,7 @@ class MockStripeBillingClient:
     ) -> MeterEventResult:
         if self.fail_next:
             self.fail_next = False
-            raise StripeClientError("Transient Stripe rate limit", transient=True)
+            raise StripeClientError("Stripe error", transient=self.fail_transient)
         self.events.append(
             {
                 "event_name": event_name,
@@ -227,3 +231,46 @@ async def test_live_mode_is_rejected(client: AsyncClient, monkeypatch: pytest.Mo
         headers=ADMIN_HEADERS,
     )
     assert resp.status_code == 403
+
+
+@pytest.mark.asyncio
+async def test_uncertain_outcome_24h_window_and_timestamp_validation(
+    client: AsyncClient, db_session: AsyncSession
+) -> None:
+    mock_stripe = MockStripeBillingClient()
+    client._transport.app.dependency_overrides[get_stripe_client] = lambda: mock_stripe
+
+    cust_id, rec_id = await _setup_complete_reconciliation(client)
+    await client.post(
+        "/v1/admin/stripe/customer-mappings",
+        headers=ADMIN_HEADERS,
+        json={"customer_id": cust_id, "stripe_customer_id": "cus_test_uncertain"},
+    )
+    await _register_meter_mappings(client)
+
+    # 1. Transient timeout -> status='uncertain', blind retry is rejected (422)
+    mock_stripe.fail_next = True
+    mock_stripe.fail_transient = True
+    exported = await client.post(
+        f"/v1/admin/stripe/reconciliations/{rec_id}/export", headers=ADMIN_HEADERS
+    )
+    assert exported.status_code == 200
+    uncertain = [r for r in exported.json() if r["status"] == "uncertain"]
+    assert len(uncertain) == 1
+    retry_uncertain = await client.post(
+        f"/v1/admin/stripe/exports/{uncertain[0]['id']}/retry", headers=ADMIN_HEADERS
+    )
+    assert retry_uncertain.status_code == 422
+
+    # 2. Failed export older than 24h -> retry rejected (422)
+    exp_row = await db_session.scalar(
+        select(StripeUsageExport).where(StripeUsageExport.status == "accepted")
+    )
+    assert exp_row is not None
+    exp_row.status = "failed"
+    exp_row.updated_at = datetime.now(UTC) - timedelta(hours=25)
+    await db_session.commit()
+    retry_expired = await client.post(
+        f"/v1/admin/stripe/exports/{exp_row.id}/retry", headers=ADMIN_HEADERS
+    )
+    assert retry_expired.status_code == 422

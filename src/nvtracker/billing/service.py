@@ -1,5 +1,5 @@
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -18,6 +18,9 @@ from nvtracker.db.models import (
 )
 
 BILLABLE_DIMENSIONS = ("input_tokens", "output_tokens", "cached_tokens")
+STRIPE_MAX_PAST_AGE = timedelta(days=35)
+STRIPE_MAX_FUTURE_SKEW = timedelta(minutes=5)
+STRIPE_IDEMPOTENCY_WINDOW = timedelta(hours=24)
 
 
 class ExportPreconditionError(Exception):
@@ -76,6 +79,7 @@ async def preview_reconciliation_exports(
         raise ExportPreconditionError(
             f"Cannot export incomplete reconciliation (status={rec.status})"
         )
+    _validate_stripe_timestamp(rec.period_end)
 
     cust_map = await db.scalar(
         select(StripeCustomerMapping).where(
@@ -131,6 +135,7 @@ async def execute_reconciliation_export(
         raise ExportPreconditionError(
             f"Cannot export incomplete reconciliation (status={rec.status})"
         )
+    _validate_stripe_timestamp(rec.period_end)
 
     cust_map = await db.scalar(
         select(StripeCustomerMapping).where(
@@ -188,9 +193,23 @@ async def execute_reconciliation_export(
     return exports
 
 
+def _validate_stripe_timestamp(ts: datetime) -> None:
+    now = datetime.now(UTC)
+    ts_utc = _ensure_utc(ts)
+    if ts_utc < now - STRIPE_MAX_PAST_AGE:
+        raise ExportPreconditionError(
+            "Usage timestamp is older than Stripe's 35-day meter-event window"
+        )
+    if ts_utc > now + STRIPE_MAX_FUTURE_SKEW:
+        raise ExportPreconditionError(
+            "Usage timestamp is more than 5 minutes in the future"
+        )
+
+
 async def _send_export_record(
     db: AsyncSession, exp: StripeUsageExport, stripe_client: StripeBillingClient
 ) -> None:
+    _validate_stripe_timestamp(exp.usage_timestamp)
     exp.attempt_count += 1
     try:
         res = stripe_client.create_meter_event(
@@ -204,7 +223,7 @@ async def _send_export_record(
         exp.stripe_response_ref = res.response_ref
         exp.last_error = None
     except StripeClientError as exc:
-        exp.status = "failed"
+        exp.status = "uncertain" if exc.transient else "failed"
         exp.last_error = str(exc)[:500]
     await db.commit()
     await db.refresh(exp)
@@ -217,8 +236,16 @@ async def retry_failed_export(
     exp = await db.scalar(select(StripeUsageExport).where(StripeUsageExport.id == export_id))
     if exp is None:
         raise ExportPreconditionError("StripeUsageExport not found")
+    if exp.status == "uncertain":
+        raise ExportPreconditionError(
+            "Cannot blindly retry uncertain export; verify meter summaries first"
+        )
     if exp.status != "failed":
         return exp
+    if datetime.now(UTC) - _ensure_utc(exp.updated_at) > STRIPE_IDEMPOTENCY_WINDOW:
+        raise ExportPreconditionError(
+            "Cannot retry export after Stripe's 24-hour idempotency window"
+        )
     await _send_export_record(db, exp, stripe_client)
     return exp
 
@@ -230,7 +257,7 @@ async def verify_export_in_stripe(
     exp = await db.scalar(select(StripeUsageExport).where(StripeUsageExport.id == export_id))
     if exp is None:
         raise ExportPreconditionError("StripeUsageExport not found")
-    if exp.status not in ("accepted", "verified"):
+    if exp.status not in ("accepted", "verified", "uncertain"):
         return {"export_id": str(exp.id), "verification_status": exp.status}
 
     rec = await db.scalar(
