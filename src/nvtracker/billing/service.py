@@ -233,7 +233,9 @@ async def retry_failed_export(
     db: AsyncSession, *, export_id: uuid.UUID, stripe_client: StripeBillingClient
 ) -> StripeUsageExport:
     assert_test_mode()
-    exp = await db.scalar(select(StripeUsageExport).where(StripeUsageExport.id == export_id))
+    exp = await db.scalar(
+        select(StripeUsageExport).where(StripeUsageExport.id == export_id).with_for_update()
+    )
     if exp is None:
         raise ExportPreconditionError("StripeUsageExport not found")
     if exp.status == "uncertain":
@@ -270,12 +272,19 @@ async def verify_export_in_stripe(
             StripeMeterMapping.pricing_policy_version == rec.pricing_policy_version,
         )
     )
-    summary = stripe_client.get_meter_event_summaries(
-        meter_id=meter_map.stripe_meter_id,
-        stripe_customer_id=exp.stripe_customer_id,
-        start_time=_ensure_utc(rec.period_start),
-        end_time=_ensure_utc(rec.period_end),
-    )
+    try:
+        summary = stripe_client.get_meter_event_summaries(
+            meter_id=meter_map.stripe_meter_id,
+            stripe_customer_id=exp.stripe_customer_id,
+            start_time=_ensure_utc(rec.period_start),
+            end_time=_ensure_utc(rec.period_end),
+        )
+    except StripeClientError as exc:
+        return {
+            "export_id": str(exp.id),
+            "verification_status": "inconclusive",
+            "error": str(exc),
+        }
     if summary.aggregated_value >= exp.quantity and exp.quantity > 0:
         exp.status = "verified"
         await db.commit()

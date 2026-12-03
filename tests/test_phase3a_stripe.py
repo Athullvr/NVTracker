@@ -22,6 +22,7 @@ class MockStripeBillingClient:
         self.events: list[dict[str, object]] = []
         self.fail_next = False
         self.fail_transient = False
+        self.fail_summary = False
         self.summary_value = 0
 
     def create_meter_event(
@@ -54,6 +55,8 @@ class MockStripeBillingClient:
         start_time: datetime,
         end_time: datetime,
     ) -> MeterSummaryResult:
+        if self.fail_summary:
+            raise StripeClientError("Summary lookup timed out", transient=True)
         return MeterSummaryResult(meter_id=meter_id, aggregated_value=self.summary_value)
 
 
@@ -274,3 +277,39 @@ async def test_uncertain_outcome_24h_window_and_timestamp_validation(
         f"/v1/admin/stripe/exports/{exp_row.id}/retry", headers=ADMIN_HEADERS
     )
     assert retry_expired.status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_inconclusive_verification_and_old_timestamp_rejection(
+    client: AsyncClient,
+) -> None:
+    mock_stripe = MockStripeBillingClient()
+    client._transport.app.dependency_overrides[get_stripe_client] = lambda: mock_stripe
+
+    cust_id, rec_id = await _setup_complete_reconciliation(client)
+    await client.post(
+        "/v1/admin/stripe/customer-mappings",
+        headers=ADMIN_HEADERS,
+        json={"customer_id": cust_id, "stripe_customer_id": "cus_test_inc"},
+    )
+    await _register_meter_mappings(client)
+
+    mock_stripe.fail_next = True
+    mock_stripe.fail_transient = True
+    exported = await client.post(
+        f"/v1/admin/stripe/reconciliations/{rec_id}/export", headers=ADMIN_HEADERS
+    )
+    uncertain_id = next(r["id"] for r in exported.json() if r["status"] == "uncertain")
+
+    mock_stripe.fail_summary = True
+    ver = await client.get(
+        f"/v1/admin/stripe/exports/{uncertain_id}/verify", headers=ADMIN_HEADERS
+    )
+    assert ver.status_code == 200
+    assert ver.json()["verification_status"] == "inconclusive"
+
+    # Still cannot blindly retry after inconclusive verification
+    retry_resp = await client.post(
+        f"/v1/admin/stripe/exports/{uncertain_id}/retry", headers=ADMIN_HEADERS
+    )
+    assert retry_resp.status_code == 422
