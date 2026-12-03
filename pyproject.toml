@@ -35,6 +35,7 @@ where = ["src"]
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src"]
+markers = ["stripe_live: tests requiring real Stripe test-mode credentials"]
 
 [tool.ruff]
 line-length = 100
