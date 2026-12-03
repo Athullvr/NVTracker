@@ -6,7 +6,7 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     log_level: str = "INFO"
-    database_url: str = "postgresql+asyncpg://nvtracker:nvtracker@localhost:5432/nvtracker"
+    database_url: str = "postgresql+asyncpg://nvtracker:nvtracker@localhost:5433/nvtracker"
     admin_secret: str = "change-me-in-production"
     api_key_hmac_secret: str = "change-me-in-production"
     inference_provider: str = "mock"
