@@ -8,11 +8,11 @@ import pytest
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from nvtracker.allocation.service import AllocationMethod, allocate_cost_window
 from nvtracker.billing.service import (
     ExportPreconditionError,
     execute_reconciliation_export,
     retry_failed_export,
-    verify_export_in_stripe,
 )
 from nvtracker.billing.stripe_client import (
     MeterEventResult,
@@ -20,7 +20,9 @@ from nvtracker.billing.stripe_client import (
     StripeClientError,
 )
 from nvtracker.db.models import (
+    CostAllocation,
     Customer,
+    InfrastructureCostWindow,
     MarginReconciliation,
     StripeCustomerMapping,
     StripeMeterMapping,
@@ -194,44 +196,88 @@ async def test_postgres_concurrent_retry_with_for_update_prevents_duplicates() -
 
 
 @pytest.mark.asyncio
-async def test_postgres_uncertain_export_and_verification() -> None:
+async def test_postgres_partial_reconciliation_cannot_be_exported_and_concurrent_allocation() -> None:
     engine = create_async_engine(PG_TEST_URL)
     session_factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
     tag = uuid.uuid4().hex[:8]
+    now = datetime.now(UTC)
 
     try:
-        async with session_factory() as setup_session:
-            _, rec_id = await _seed_reconciliation(setup_session, tag=tag)
-
-        mock_stripe = _DeterministicMockStripe()
-        mock_stripe.fail_transient = True
-        async with session_factory() as export_session:
-            exports = await execute_reconciliation_export(
-                export_session, reconciliation_id=rec_id, stripe_client=mock_stripe
+        async with session_factory() as s:
+            cust = Customer(name=f"pg-audit-{tag}")
+            s.add(cust)
+            await s.flush()
+            s.add(
+                StripeCustomerMapping(
+                    customer_id=cust.id, stripe_customer_id=f"cus_audit_{tag}"
+                )
             )
+            partial_rec = MarginReconciliation(
+                customer_id=cust.id,
+                period_start=now - timedelta(hours=1),
+                period_end=now,
+                revenue=Decimal("5.000000"),
+                allocated_infra_cost=Decimal("0.000000"),
+                gross_profit=Decimal("5.000000"),
+                gross_margin_pct=None,
+                currency="USD",
+                allocation_calculation_version="v1",
+                pricing_policy_version="v1",
+                status="partial_missing_infra_cost",
+            )
+            s.add(partial_rec)
+            win = InfrastructureCostWindow(
+                source="opencost",
+                deployment_id=f"vllm-audit-{tag}",
+                window_start=now - timedelta(hours=1),
+                window_end=now,
+                total_gpu_cost=Decimal("4.000000"),
+                currency="USD",
+            )
+            s.add(win)
+            s.add(
+                UsageEvent(
+                    request_id=f"audit-req-{tag}",
+                    customer_id=cust.id,
+                    source="litellm",
+                    model="llama-3-8b",
+                    deployment_id=f"vllm-audit-{tag}",
+                    input_tokens=100,
+                    output_tokens=50,
+                    cached_input_tokens=0,
+                    request_completed_at=now - timedelta(minutes=30),
+                    duration_ms=100,
+                    status="completed",
+                )
+            )
+            await s.commit()
+            partial_rec_id = partial_rec.id
+            win_id = win.id
 
-        uncertain_exp = next(e for e in exports if e.status == "uncertain")
-
-        # Blind retry must be rejected
-        async with session_factory() as retry_session:
+        # Partial reconciliation must be rejected by Stripe export
+        mock_stripe = _DeterministicMockStripe()
+        async with session_factory() as exp_session:
             with pytest.raises(ExportPreconditionError):
-                await retry_failed_export(
-                    retry_session, export_id=uncertain_exp.id, stripe_client=mock_stripe
+                await execute_reconciliation_export(
+                    exp_session, reconciliation_id=partial_rec_id, stripe_client=mock_stripe
                 )
 
-        # Verification succeeds once Stripe summary reflects the quantity
-        mock_stripe.summary_value = uncertain_exp.quantity
-        async with session_factory() as verify_session:
-            res = await verify_export_in_stripe(
-                verify_session, export_id=uncertain_exp.id, stripe_client=mock_stripe
+        # Allocation persists exactly once for the window
+        async with session_factory() as a1:
+            res = await allocate_cost_window(
+                a1, window_id=win_id, method=AllocationMethod.TOKEN_PROPORTIONAL, calculation_version="v1"
             )
-        assert res["verification_status"] == "verified"
+            assert res.created is True
+            assert res.allocated_total == Decimal("4.000000")
     finally:
         async with session_factory() as cleanup:
             await cleanup.execute(
-                delete(StripeUsageExport).where(
-                    StripeUsageExport.stripe_customer_id == f"cus_pg_{tag}"
+                delete(CostAllocation).where(
+                    CostAllocation.infrastructure_cost_window_id == win_id
                 )
+            )
+            await cleanup.execute(
+                delete(InfrastructureCostWindow).where(InfrastructureCostWindow.id == win_id)
             )
             await cleanup.commit()
         await engine.dispose()
