@@ -19,6 +19,7 @@ from nvtracker.db.models import (
     UsageEvent,
 )
 from nvtracker.db.session import get_db
+from nvtracker.integrations.adapters import OpenCostAdapter
 from nvtracker.main import create_app
 
 PG_TEST_URL = os.getenv(
@@ -167,12 +168,6 @@ async def test_end_to_end_fastapi_workflow_on_postgresql() -> None:
         await engine.dispose()
 
 
-@pytest.mark.asyncio
-async def test_postgres_low_revenue_negative_margin_precision() -> None:
-    engine = create_async_engine(PG_TEST_URL)
-    session_factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
-    tag = uuid.uuid4().hex[:8]
-    app = create_app()
 
     async def override_get_db() -> AsyncGenerator[AsyncSession, None]:
         async with session_factory() as session:
@@ -282,6 +277,104 @@ async def test_postgres_low_revenue_negative_margin_precision() -> None:
                 await cleanup.execute(
                     delete(InfrastructureCostWindow).where(
                         InfrastructureCostWindow.id == uuid.UUID(win_id)
+                    )
+                )
+            await cleanup.commit()
+        await engine.dispose()
+
+
+
+
+@pytest.mark.asyncio
+async def test_postgres_opencost_multi_workload_reconciliation() -> None:
+    engine = create_async_engine(PG_TEST_URL)
+    session_factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+    tag = uuid.uuid4().hex[:8]
+    app = create_app()
+
+    async def override_get_db() -> AsyncGenerator[AsyncSession, None]:
+        async with session_factory() as session:
+            yield session
+
+    app.dependency_overrides[get_db] = override_get_db
+    cust_ids: list[str] = []
+    win_ids: list[str] = []
+
+    try:
+        adapter = OpenCostAdapter()
+        windows = adapter.parse_allocation_response(
+            {
+                "code": 200,
+                "data": [
+                    {
+                        f"vllm-a-{tag}": {
+                            "start": "2026-12-04T00:00:00Z",
+                            "end": "2026-12-04T01:00:00Z",
+                            "gpuCost": "6.000000",
+                            "cpuCost": "1.000000",
+                            "totalCost": "7.000000",
+                        },
+                        f"vllm-b-{tag}": {
+                            "start": "2026-12-04T00:00:00Z",
+                            "end": "2026-12-04T01:00:00Z",
+                            "gpuCost": "4.000000",
+                            "totalCost": "4.500000",
+                        },
+                        "__idle__": {
+                            "start": "2026-12-04T00:00:00Z",
+                            "end": "2026-12-04T01:00:00Z",
+                            "gpuCost": "1.500000",
+                            "totalCost": "1.500000",
+                        },
+                        "__unallocated__": {
+                            "start": "2026-12-04T00:00:00Z",
+                            "end": "2026-12-04T01:00:00Z",
+                            "gpuCost": "0.500000",
+                            "totalCost": "0.500000",
+                        },
+                    }
+                ],
+            }
+        )
+
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://pg-test") as ac:
+            for w in windows:
+                r1 = await ac.post(
+                    "/v1/integrations/infrastructure-costs",
+                    headers=ADMIN_HEADERS,
+                    json=w.model_dump(mode="json"),
+                )
+                assert r1.status_code == 200 and r1.json()["created"] is True
+                win_ids.append(r1.json()["id"])
+                # Idempotent re-ingestion
+                r2 = await ac.post(
+                    "/v1/integrations/infrastructure-costs",
+                    headers=ADMIN_HEADERS,
+                    json=w.model_dump(mode="json"),
+                )
+                assert r2.status_code == 200 and r2.json()["created"] is False
+
+            # Conflicting GPU cost on PostgreSQL -> 409 Conflict
+            conflict_payload = windows[0].model_dump(mode="json")
+            conflict_payload["total_gpu_cost"] = "99.000000"
+            r_conf = await ac.post(
+                "/v1/integrations/infrastructure-costs",
+                headers=ADMIN_HEADERS,
+                json=conflict_payload,
+            )
+            assert r_conf.status_code == 409
+
+            # Total source GPU cost = 6 + 4 + 1.5 + 0.5 = 12.000000
+            total_source_gpu = sum((w.total_gpu_cost for w in windows), Decimal(0))
+            assert total_source_gpu == Decimal("12.000000")
+    finally:
+        async with session_factory() as cleanup:
+            for cid in cust_ids:
+                await cleanup.execute(delete(Customer).where(Customer.id == uuid.UUID(cid)))
+            for wid in win_ids:
+                await cleanup.execute(
+                    delete(InfrastructureCostWindow).where(
+                        InfrastructureCostWindow.id == uuid.UUID(wid)
                     )
                 )
             await cleanup.commit()

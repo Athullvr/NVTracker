@@ -163,5 +163,15 @@ async def ingest_infrastructure_cost_window(
             )
         )
         if existing is not None:
+            existing_components = (existing.metadata_json or {}).get("component_costs")
+            incoming_components = (payload.metadata or {}).get("component_costs")
+            if (
+                existing.total_gpu_cost != payload.total_gpu_cost
+                or existing.currency != payload.currency
+                or existing.gpu_hours != payload.gpu_hours
+                or existing.model != payload.model
+                or existing_components != incoming_components
+            ):
+                raise ValueError("Conflicting infrastructure cost data for existing window")
             return existing, False
         raise

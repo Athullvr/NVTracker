@@ -72,7 +72,10 @@ async def ingest_infrastructure_cost_endpoint(
     payload: CanonicalInfrastructureCostWindow,
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
-    window, created = await ingest_infrastructure_cost_window(db, payload)
+    try:
+        window, created = await ingest_infrastructure_cost_window(db, payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     return {
         "id": str(window.id),
         "source": window.source,
