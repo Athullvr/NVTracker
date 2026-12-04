@@ -192,9 +192,11 @@ async def reconcile_customer_margin(
 
     total_revenue = Decimal(0)
     policy_ids: set[str] = set()
+    pricing_rates_map: dict[str, dict[str, str | None]] = {}
     has_unknown_cached = False
     has_diff_cached_price = False
     total_prompt_tokens = 0
+    total_output_tokens = 0
     known_cached_tokens = 0
     for ev in events:
         ev_ts = ev.request_completed_at or ev.created_at
@@ -209,8 +211,19 @@ async def reconcile_customer_margin(
             raise CurrencyMismatchError(
                 f"Pricing policy currency {policy.currency} != target currency {currency}"
             )
-        policy_ids.add(str(policy.id))
+        pid = str(policy.id)
+        policy_ids.add(pid)
+        if pid not in pricing_rates_map:
+            pricing_rates_map[pid] = {
+                "policy_id": pid,
+                "model": policy.model,
+                "input_price_per_1m": str(policy.input_price_per_1m),
+                "output_price_per_1m": str(policy.output_price_per_1m),
+                "cached_price_per_1m": str(policy.cached_price_per_1m),
+                "currency": policy.currency,
+            }
         total_prompt_tokens += max(0, ev.input_tokens)
+        total_output_tokens += max(0, ev.output_tokens)
         if ev.cached_tokens_known:
             known_cached_tokens += max(0, ev.cached_input_tokens)
         else:
@@ -279,10 +292,14 @@ async def reconcile_customer_margin(
         status=rec_status,
         snapshot_json={
             "pricing_policy_ids": sorted(policy_ids),
+            "pricing_rates": [pricing_rates_map[k] for k in sorted(pricing_rates_map)],
             "cost_allocation_ids": sorted(alloc_ids),
+            "allocation_methods": sorted({a.allocation_method for a in allocs}),
+            "usage_event_ids": sorted(str(ev.id) for ev in events),
             "usage_event_count": len(events),
             "cached_telemetry_complete": not has_unknown_cached,
             "total_prompt_tokens": total_prompt_tokens,
+            "total_output_tokens": total_output_tokens,
             "known_cached_tokens": known_cached_tokens if not has_unknown_cached else None,
         },
     )

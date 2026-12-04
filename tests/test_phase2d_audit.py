@@ -98,5 +98,9 @@ async def test_partial_reconciliation_missing_infra_cost_does_not_report_complet
     assert body["status"] == "partial_missing_infra_cost"
     assert body["gross_margin_pct"] is None
     assert body["snapshot"]["usage_event_count"] == 1
+    assert body["snapshot"]["total_prompt_tokens"] == 1000
+    assert body["snapshot"]["total_output_tokens"] == 500
+    assert len(body["snapshot"]["pricing_rates"]) == 1
+    assert len(body["snapshot"]["usage_event_ids"]) == 1
     assert len(body["snapshot"]["pricing_policy_ids"]) == 1
     assert body["snapshot"]["cost_allocation_ids"] == []

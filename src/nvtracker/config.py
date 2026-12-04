@@ -1,3 +1,4 @@
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,6 +17,15 @@ class Settings(BaseSettings):
     stripe_meter_input_tokens: str = "nvtracker_input_tokens"
     stripe_meter_output_tokens: str = "nvtracker_output_tokens"
     stripe_meter_cached_tokens: str = "nvtracker_cached_tokens"
+
+    @model_validator(mode="after")
+    def reject_default_secrets_in_production(self) -> "Settings":
+        if self.app_env.lower() == "production" and (
+            self.admin_secret == "change-me-in-production"
+            or self.api_key_hmac_secret == "change-me-in-production"
+        ):
+            raise ValueError("Default secrets must be overridden when APP_ENV=production")
+        return self
 
 
 settings = Settings()
