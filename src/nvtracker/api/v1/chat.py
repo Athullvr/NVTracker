@@ -76,6 +76,7 @@ async def create_chat_completion(
         input_tokens=result.input_tokens,
         output_tokens=result.output_tokens,
         cached_input_tokens=result.cached_input_tokens,
+        cached_tokens_known=True,
         duration_ms=result.duration_ms,
         status="completed",
     )

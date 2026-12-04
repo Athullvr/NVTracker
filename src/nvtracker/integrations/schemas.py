@@ -24,6 +24,7 @@ class CanonicalUsageEvent(BaseModel):
     prompt_tokens: int = Field(ge=0)
     completion_tokens: int = Field(ge=0)
     cached_tokens: int = Field(default=0, ge=0)
+    cached_tokens_known: bool = False
     request_started_at: datetime | None = None
     request_completed_at: datetime | None = None
     latency_ms: int = Field(ge=0)
@@ -33,6 +34,20 @@ class CanonicalUsageEvent(BaseModel):
     @classmethod
     def normalize_utc(cls, v: datetime | None) -> datetime | None:
         return _ensure_utc(v) if v is not None else None
+
+    @model_validator(mode="before")
+    @classmethod
+    def infer_cached_tokens_known(cls, data: object) -> object:
+        if isinstance(data, dict) and "cached_tokens_known" not in data:
+            data = dict(data)
+            data["cached_tokens_known"] = "cached_tokens" in data and data["cached_tokens"] is not None
+        return data
+
+    @model_validator(mode="after")
+    def check_cached_tokens_bounds(self) -> "CanonicalUsageEvent":
+        if self.cached_tokens > self.prompt_tokens:
+            raise ValueError("cached_tokens cannot exceed prompt_tokens")
+        return self
 
 
 class CanonicalInfrastructureCostWindow(BaseModel):

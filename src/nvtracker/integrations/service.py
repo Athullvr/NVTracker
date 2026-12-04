@@ -101,6 +101,7 @@ async def ingest_usage_event(
         input_tokens=payload.prompt_tokens,
         output_tokens=payload.completion_tokens,
         cached_input_tokens=payload.cached_tokens,
+        cached_tokens_known=payload.cached_tokens_known,
         request_started_at=payload.request_started_at,
         request_completed_at=payload.request_completed_at,
         duration_ms=payload.latency_ms,
@@ -120,6 +121,13 @@ async def ingest_usage_event(
         if existing is not None:
             if existing.customer_id != customer_id:
                 raise ValueError("request_id already used by another customer")
+            if (
+                existing.model != payload.model
+                or existing.input_tokens != payload.prompt_tokens
+                or existing.output_tokens != payload.completion_tokens
+                or existing.cached_input_tokens != payload.cached_tokens
+            ):
+                raise ValueError("Conflicting usage data for existing request_id")
             return existing, False
         raise
 

@@ -192,6 +192,10 @@ async def reconcile_customer_margin(
 
     total_revenue = Decimal(0)
     policy_ids: set[str] = set()
+    has_unknown_cached = False
+    has_diff_cached_price = False
+    total_prompt_tokens = 0
+    known_cached_tokens = 0
     for ev in events:
         ev_ts = ev.request_completed_at or ev.created_at
         policy = await resolve_pricing_policy(
@@ -206,6 +210,13 @@ async def reconcile_customer_margin(
                 f"Pricing policy currency {policy.currency} != target currency {currency}"
             )
         policy_ids.add(str(policy.id))
+        total_prompt_tokens += max(0, ev.input_tokens)
+        if ev.cached_tokens_known:
+            known_cached_tokens += max(0, ev.cached_input_tokens)
+        else:
+            has_unknown_cached = True
+            if policy.cached_price_per_1m != policy.input_price_per_1m:
+                has_diff_cached_price = True
         total_revenue += calculate_event_revenue(ev, policy)
 
     allocs = (
@@ -234,7 +245,9 @@ async def reconcile_customer_margin(
         alloc_ids.append(str(alloc.id))
         total_allocated_cost += alloc.allocated_cost
 
-    if events and allocs:
+    if has_unknown_cached and has_diff_cached_price:
+        rec_status = "partial_missing_cached_telemetry"
+    elif events and allocs:
         rec_status = "complete"
     elif events and not allocs:
         rec_status = "partial_missing_infra_cost"
@@ -268,6 +281,9 @@ async def reconcile_customer_margin(
             "pricing_policy_ids": sorted(policy_ids),
             "cost_allocation_ids": sorted(alloc_ids),
             "usage_event_count": len(events),
+            "cached_telemetry_complete": not has_unknown_cached,
+            "total_prompt_tokens": total_prompt_tokens,
+            "known_cached_tokens": known_cached_tokens if not has_unknown_cached else None,
         },
     )
     db.add(rec)

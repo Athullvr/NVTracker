@@ -17,6 +17,7 @@ async def record_usage_event(
     input_tokens: int,
     output_tokens: int,
     cached_input_tokens: int,
+    cached_tokens_known: bool = False,
     duration_ms: int,
     status: str = "completed",
 ) -> UsageEvent:
@@ -29,6 +30,7 @@ async def record_usage_event(
         input_tokens=input_tokens,
         output_tokens=output_tokens,
         cached_input_tokens=cached_input_tokens,
+        cached_tokens_known=cached_tokens_known,
         duration_ms=duration_ms,
         status=status,
     )

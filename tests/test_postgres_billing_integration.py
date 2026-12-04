@@ -129,6 +129,7 @@ async def _seed_reconciliation(
             input_tokens=1000,
             output_tokens=500,
             cached_input_tokens=200,
+            cached_tokens_known=True,
             request_completed_at=period_start + timedelta(minutes=15),
             duration_ms=100,
             status="completed",

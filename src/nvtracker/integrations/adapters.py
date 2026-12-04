@@ -59,6 +59,8 @@ class LiteLLMUsageAdapter:
             raise ValueError("LiteLLM payload missing request_id or call_id")
 
         identity_type = str(raw_payload.get("identity_type") or "team_id")
+        if identity_type == "end_user":
+            raise ValueError("Untrusted 'end_user' field cannot be used as customer identity")
         ext_customer = raw_payload.get(identity_type) or raw_payload.get("external_customer_id")
         if not ext_customer:
             raise ValueError(f"LiteLLM payload missing external identity '{identity_type}'")
@@ -71,6 +73,23 @@ class LiteLLMUsageAdapter:
         latency_ms = raw_payload.get("latency_ms")
         if latency_ms is None and started_dt and completed_dt:
             latency_ms = max(0, int((completed_dt - started_dt).total_seconds() * 1000))
+
+        raw_cached = raw_payload.get("cached_tokens")
+        if raw_cached is None and isinstance(raw_payload.get("metadata"), dict):
+            details = raw_payload["metadata"].get("prompt_tokens_details")
+            if isinstance(details, dict):
+                raw_cached = details.get("cached_tokens")
+
+        if raw_cached is not None:
+            if isinstance(raw_cached, bool) or not isinstance(raw_cached, int):
+                raise ValueError("Malformed cached_tokens value; expected non-negative integer")
+            if raw_cached < 0:
+                raise ValueError("cached_tokens cannot be negative")
+            cached_tokens = raw_cached
+            cached_tokens_known = True
+        else:
+            cached_tokens = 0
+            cached_tokens_known = False
 
         return CanonicalUsageEvent(
             request_id=request_id,
@@ -86,7 +105,8 @@ class LiteLLMUsageAdapter:
             ),
             prompt_tokens=int(raw_payload.get("prompt_tokens", 0)),
             completion_tokens=int(raw_payload.get("completion_tokens", 0)),
-            cached_tokens=int(raw_payload.get("cached_tokens", 0)),
+            cached_tokens=cached_tokens,
+            cached_tokens_known=cached_tokens_known,
             request_started_at=started_dt,
             request_completed_at=completed_dt,
             latency_ms=int(latency_ms or 0),

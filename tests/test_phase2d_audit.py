@@ -76,6 +76,7 @@ async def test_partial_reconciliation_missing_infra_cost_does_not_report_complet
             "model": "llama-3-8b",
             "prompt_tokens": 1000,
             "completion_tokens": 500,
+            "cached_tokens": 0,
             "request_completed_at": "2026-12-03T00:15:00Z",
             "latency_ms": 100,
         },

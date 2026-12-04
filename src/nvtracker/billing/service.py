@@ -52,12 +52,41 @@ async def compute_billable_quantities(
     input_total = 0
     output_total = 0
     cached_total = 0
+    cached_telemetry_complete = True
     for ev in events:
+        if not ev.cached_tokens_known:
+            cached_telemetry_complete = False
         cached = max(0, ev.cached_input_tokens)
         non_cached_input = max(0, ev.input_tokens - cached)
         input_total += non_cached_input
         output_total += max(0, ev.output_tokens)
         cached_total += cached
+
+    if not cached_telemetry_complete:
+        input_map = await db.scalar(
+            select(StripeMeterMapping).where(
+                StripeMeterMapping.dimension == "input_tokens",
+                StripeMeterMapping.currency == rec.currency,
+                StripeMeterMapping.pricing_policy_version == rec.pricing_policy_version,
+                StripeMeterMapping.active.is_(True),
+            )
+        )
+        cached_map = await db.scalar(
+            select(StripeMeterMapping).where(
+                StripeMeterMapping.dimension == "cached_tokens",
+                StripeMeterMapping.currency == rec.currency,
+                StripeMeterMapping.pricing_policy_version == rec.pricing_policy_version,
+                StripeMeterMapping.active.is_(True),
+            )
+        )
+        if (
+            input_map is None
+            or cached_map is None
+            or input_map.stripe_price_id != cached_map.stripe_price_id
+        ):
+            raise ExportPreconditionError(
+                "Cannot export usage with unknown cached tokens unless input and cached Stripe prices are equivalent"
+            )
 
     return {
         "input_tokens": input_total,

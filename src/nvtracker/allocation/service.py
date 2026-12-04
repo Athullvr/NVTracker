@@ -123,6 +123,21 @@ async def allocate_cost_window(
             allocations=[],
         )
 
+    if method == AllocationMethod.WORKLOAD_WEIGHTED and any(
+        not ev.cached_tokens_known for ev in events
+    ):
+        return AllocationRunResult(
+            window_id=window_id,
+            method=method,
+            calculation_version=calculation_version,
+            total_gpu_cost=window.total_gpu_cost,
+            allocated_total=Decimal(0),
+            unallocated_cost=window.total_gpu_cost,
+            status="unallocated_missing_cached_telemetry",
+            created=False,
+            allocations=[],
+        )
+
     active_weights = weights or WorkloadWeights()
     customer_weights: dict[uuid.UUID, Decimal] = {}
     for ev in events:
