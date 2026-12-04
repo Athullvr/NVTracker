@@ -115,7 +115,7 @@ class LiteLLMUsageAdapter:
 
 
 class OpenCostAdapter:
-    """Fixture-based adapter for OpenCost allocation window payloads."""
+    """Adapter for OpenCost allocation payloads and /model/allocation API responses."""
 
     source_name = "opencost"
 
@@ -139,6 +139,74 @@ class OpenCostAdapter:
             ),
             metadata={"raw_source": self.source_name},
         )
+
+    def parse_allocation_response(
+        self, raw_response: dict[str, object], *, currency: str = "USD"
+    ) -> list[CanonicalInfrastructureCostWindow]:
+        """Parse a documented OpenCost /model/allocation response into canonical windows.
+
+        Uses `gpuCost` as the GPU-only cost basis (`total_gpu_cost`) and preserves
+        `totalCost`, `cpuCost`, `ramCost`, `pvCost`, `networkCost`, `loadBalancerCost`,
+        and `sharedCost` in `metadata` without conflating them with `gpuCost`.
+        """
+        if raw_response.get("code") != 200 or not isinstance(raw_response.get("data"), list):
+            raise ValueError("Invalid OpenCost /model/allocation response")
+
+        windows: list[CanonicalInfrastructureCostWindow] = []
+        for bucket in raw_response["data"]:
+            if not isinstance(bucket, dict):
+                raise TypeError("OpenCost allocation bucket must be a dict")
+            for workload_name, entry in bucket.items():
+                if not isinstance(entry, dict):
+                    raise TypeError(f"OpenCost entry for '{workload_name}' must be a dict")
+                if not workload_name:
+                    raise ValueError("OpenCost entry missing workload identity")
+                if "gpuCost" not in entry or entry["gpuCost"] is None:
+                    raise ValueError(f"OpenCost entry '{workload_name}' missing 'gpuCost'")
+
+                win_obj = entry.get("window") if isinstance(entry.get("window"), dict) else entry
+                start_raw = win_obj.get("start")
+                end_raw = win_obj.get("end")
+                if not start_raw or not end_raw:
+                    raise ValueError(f"OpenCost entry '{workload_name}' missing start/end")
+
+                props = entry.get("properties") if isinstance(entry.get("properties"), dict) else {}
+                optional_costs = {
+                    k: str(entry[k])
+                    for k in (
+                        "totalCost",
+                        "cpuCost",
+                        "ramCost",
+                        "pvCost",
+                        "networkCost",
+                        "loadBalancerCost",
+                        "sharedCost",
+                    )
+                    if entry.get(k) is not None
+                }
+                windows.append(
+                    CanonicalInfrastructureCostWindow(
+                        source=self.source_name,
+                        deployment_id=str(workload_name),
+                        model=str(props["model"]) if props.get("model") else None,
+                        window_start=datetime.fromisoformat(str(start_raw)),
+                        window_end=datetime.fromisoformat(str(end_raw)),
+                        total_gpu_cost=Decimal(str(entry["gpuCost"])),
+                        currency=currency,
+                        gpu_hours=(
+                            Decimal(str(entry["gpuHours"]))
+                            if entry.get("gpuHours") is not None
+                            else None
+                        ),
+                        metadata={
+                            "raw_source": self.source_name,
+                            "cost_basis": "gpu_only",
+                            "is_shared_or_idle": workload_name in ("__idle__", "__unallocated__"),
+                            "component_costs": optional_costs,
+                        },
+                    )
+                )
+        return windows
 
 
 class VLLMMetricsAdapter:

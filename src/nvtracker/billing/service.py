@@ -83,6 +83,8 @@ async def compute_billable_quantities(
             input_map is None
             or cached_map is None
             or input_map.stripe_price_id != cached_map.stripe_price_id
+            or input_map.stripe_meter_id != cached_map.stripe_meter_id
+            or input_map.stripe_meter_event_name != cached_map.stripe_meter_event_name
         ):
             raise ExportPreconditionError(
                 "Cannot export usage with unknown cached tokens unless input and cached Stripe prices are equivalent"
