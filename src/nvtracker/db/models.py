@@ -9,6 +9,7 @@ from sqlalchemy import (
     CheckConstraint,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Integer,
     Numeric,
     String,
@@ -288,6 +289,57 @@ class MarginReconciliation(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, nullable=False
     )
+
+
+class ReconciliationGroup(Base):
+    """Internal identity only; carries no active or billing-eligible pointer."""
+    __tablename__ = "reconciliation_groups"
+    __table_args__ = (
+        UniqueConstraint("customer_id", "period_start", "period_end", "currency",
+                         "allocation_calculation_version", "pricing_policy_version",
+                         name="uq_reconciliation_group_scope"),
+        CheckConstraint("period_end > period_start", name="ck_reconciliation_group_period"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    customer_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("customers.id"), nullable=False)
+    period_start: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False)
+    allocation_calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    pricing_policy_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class ReconciliationRevision(Base):
+    """Append-only, internally persisted evidence; not an active financial record."""
+    __tablename__ = "reconciliation_revisions"
+    __table_args__ = (
+        UniqueConstraint("group_id", "revision_number", name="uq_reconciliation_revision_number"),
+        UniqueConstraint("group_id", "id", name="uq_reconciliation_revision_group_id"),
+        ForeignKeyConstraint(["group_id", "previous_revision_id"],
+                             ["reconciliation_revisions.group_id", "reconciliation_revisions.id"],
+                             name="fk_reconciliation_revision_previous_group"),
+        CheckConstraint("revision_number > 0", name="ck_reconciliation_revision_number"),
+        CheckConstraint("(revision_number = 1 AND previous_revision_id IS NULL) OR "
+                        "(revision_number > 1 AND previous_revision_id IS NOT NULL)",
+                        name="ck_reconciliation_revision_previous"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    group_id: Mapped[uuid.UUID] = mapped_column(Uuid, ForeignKey("reconciliation_groups.id"), nullable=False)
+    revision_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    previous_revision_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
+    evidence_fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    financial_evidence: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    financial_snapshot: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    allocation_generation_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+for _immutable_model in (ReconciliationGroup, ReconciliationRevision):
+    event.listen(_immutable_model, "before_update", _reject_generation_mutation)
+    event.listen(_immutable_model, "before_delete", _reject_generation_mutation)
 
 
 class StripeCustomerMapping(Base):
