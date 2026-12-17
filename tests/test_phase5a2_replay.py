@@ -95,7 +95,7 @@ async def test_preview_duplicate_conflict_and_late_usage(replay):
     after = await preview(client, again)
     assert after.status_code == 200
     assert {r['dimension']: r['quantity'] for r in after.json()} == {
-        'input_tokens': 2600, 'output_tokens': 1000, 'cached_tokens': 400}
+        'input_tokens': 800, 'output_tokens': 500, 'cached_tokens': 200}
     second_export = await post(f"/v1/admin/stripe/reconciliations/{first['id']}/export", {})
     assert len(fake.events) == 3
     assert [(x['identifier'], x['quantity']) for x in exported] == [
@@ -132,3 +132,96 @@ async def test_unknown_cache_and_no_usage(replay):
     partial = await post('/v1/admin/reconciliations', request)
     assert partial['status'] == 'partial_missing_cached_telemetry'
     assert (await preview(client, partial)).status_code == 422
+
+
+@pytest.mark.asyncio
+async def test_first_export_after_late_usage_and_policy_change(replay, db_session):
+    import uuid
+
+    from sqlalchemy import select
+
+    from nvtracker.db.models import PricingPolicy
+
+    client, post, event, cost, rec_request, fake = replay
+    await post('/v1/integrations/usage', event)
+    win = await post('/v1/integrations/infrastructure-costs', cost)
+    await alloc(post, win)
+    rec = await post('/v1/admin/reconciliations', rec_request)
+    before = await preview(client, rec)
+    await post('/v1/integrations/usage', {**event, 'request_id': 'late', 'prompt_tokens': 2000})
+    policy = await db_session.scalar(select(PricingPolicy).where(
+        PricingPolicy.id == uuid.UUID(rec['snapshot']['pricing_policy_ids'][0])))
+    policy.is_active = False
+    await db_session.commit()
+    after = await preview(client, rec)
+    assert before.json() == after.json()
+    rows = await post(f"/v1/admin/stripe/reconciliations/{rec['id']}/export", {})
+    assert {x['dimension']: x['quantity'] for x in rows} == {
+        x['dimension']: x['quantity'] for x in after.json()}
+    assert {x['dimension']: x['quantity'] for x in rows} == billable_quantities([
+        {'input': 1000, 'output': 500, 'cached': 200}])
+    assert len(fake.events) == 3
+    await post(f"/v1/admin/stripe/reconciliations/{rec['id']}/export", {})
+    assert len(fake.events) == 3
+
+
+@pytest.mark.asyncio
+async def test_legacy_snapshot_compatibility_and_missing_fields(replay, db_session):
+    import uuid
+
+    from sqlalchemy import select
+
+    from nvtracker.db.models import MarginReconciliation
+
+    client, post, event, cost, rec_request, _ = replay
+    await post('/v1/integrations/usage', event)
+    win = await post('/v1/integrations/infrastructure-costs', cost)
+    await alloc(post, win)
+    rec = await post('/v1/admin/reconciliations', rec_request)
+    row = await db_session.scalar(select(MarginReconciliation).where(
+        MarginReconciliation.id == uuid.UUID(rec['id'])))
+    legacy = {k: v for k, v in rec['snapshot'].items()
+              if k not in ('billing_quantities', 'billing_quantities_version')}
+    row.snapshot_json = legacy
+    await db_session.commit()
+    response = await preview(client, rec)
+    assert response.status_code == 200
+    assert {r['dimension']: r['quantity'] for r in response.json()} == {
+        'input_tokens': 800, 'output_tokens': 500, 'cached_tokens': 200}
+    for broken in ({**legacy, 'known_cached_tokens': None},
+                   {**legacy, 'cached_telemetry_complete': False},
+                   {k: v for k, v in legacy.items() if k != 'total_output_tokens'},
+                   {**legacy, 'billing_quantities_version': 1}):
+        row.snapshot_json = broken
+        await db_session.commit()
+        response = await preview(client, rec)
+        assert response.status_code == 422
+        assert 'immutable billing quantities' in response.json()['detail']
+        await post(f"/v1/admin/stripe/reconciliations/{rec['id']}/export", {}, 422)
+
+
+@pytest.mark.asyncio
+async def test_existing_export_conflict_is_not_rewritten(replay, db_session):
+    import uuid
+
+    from sqlalchemy import select
+
+    from nvtracker.db.models import StripeUsageExport
+
+    client, post, event, cost, rec_request, fake = replay
+    await post('/v1/integrations/usage', event)
+    win = await post('/v1/integrations/infrastructure-costs', cost)
+    await alloc(post, win)
+    rec = await post('/v1/admin/reconciliations', rec_request)
+    await post(f"/v1/admin/stripe/reconciliations/{rec['id']}/export", {})
+    rows = (await db_session.execute(select(StripeUsageExport).where(
+        StripeUsageExport.reconciliation_id == uuid.UUID(rec['id'])))).scalars().all()
+    # Simulate a pre-existing legacy ledger created from a later mutable event set.
+    next(x for x in rows if x.dimension == 'input_tokens').quantity = 2600
+    await db_session.commit()
+    result = await preview(client, rec)
+    assert result.status_code == 422
+    assert 'conflict with reconciliation snapshot' in result.json()['detail']
+    repeated = await post(f"/v1/admin/stripe/reconciliations/{rec['id']}/export", {})
+    assert next(x for x in repeated if x['dimension'] == 'input_tokens')['quantity'] == 2600
+    assert len(fake.events) == 3

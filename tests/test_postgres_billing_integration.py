@@ -147,6 +147,8 @@ async def _seed_reconciliation(
         allocation_calculation_version="v1",
         pricing_policy_version="v1",
         status="complete",
+        snapshot_json={"cached_telemetry_complete": True, "total_prompt_tokens": 1000,
+                       "total_output_tokens": 500, "known_cached_tokens": 200},
     )
     session.add(rec)
     await session.commit()
@@ -280,5 +282,32 @@ async def test_postgres_partial_reconciliation_cannot_be_exported_and_concurrent
             await cleanup.execute(
                 delete(InfrastructureCostWindow).where(InfrastructureCostWindow.id == win_id)
             )
+            await cleanup.commit()
+        await engine.dispose()
+
+
+@pytest.mark.asyncio
+async def test_postgres_concurrent_first_export_is_idempotent() -> None:
+    engine = create_async_engine(PG_TEST_URL)
+    factory = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
+    tag = uuid.uuid4().hex[:8]
+    try:
+        async with factory() as setup:
+            _, rec_id = await _seed_reconciliation(setup, tag=tag)
+        mock = _DeterministicMockStripe()
+        async with factory() as first, factory() as second:
+            a, b = await asyncio.gather(
+                execute_reconciliation_export(first, reconciliation_id=rec_id, stripe_client=mock),
+                execute_reconciliation_export(second, reconciliation_id=rec_id, stripe_client=mock),
+            )
+        assert {x.identifier for x in a} == {x.identifier for x in b}
+        assert {x.dimension: x.quantity for x in a} == {
+            'input_tokens': 800, 'output_tokens': 500, 'cached_tokens': 200}
+        assert len(mock.events) == 3
+        assert len({x['identifier'] for x in mock.events}) == 3
+    finally:
+        async with factory() as cleanup:
+            await cleanup.execute(delete(StripeUsageExport).where(
+                StripeUsageExport.stripe_customer_id == f'cus_pg_{tag}'))
             await cleanup.commit()
         await engine.dispose()

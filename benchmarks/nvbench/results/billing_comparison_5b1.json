@@ -1,0 +1,67 @@
+{
+  "baseline": {
+    "export_before_late": [
+      800,
+      500,
+      200
+    ],
+    "mock_calls": 3,
+    "preview_after": [
+      2600,
+      1000,
+      400
+    ],
+    "preview_before": [
+      800,
+      500,
+      200
+    ],
+    "repeated_export": [
+      800,
+      500,
+      200
+    ],
+    "revenue": "0.018400",
+    "snapshot_preserved": true
+  },
+  "baseline_source": "research/PHASE5A2_FINAL_BASELINE_VERIFICATION.md",
+  "corrected": {
+    "export_before_late": [
+      800,
+      500,
+      200
+    ],
+    "first_export_after_late": [
+      800,
+      500,
+      200
+    ],
+    "mock_calls": 3,
+    "oracle_agreement": true,
+    "preview_after": [
+      800,
+      500,
+      200
+    ],
+    "preview_before": [
+      800,
+      500,
+      200
+    ],
+    "repeated_export": [
+      800,
+      500,
+      200
+    ],
+    "revenue": "0.018400",
+    "snapshot_preserved": true
+  },
+  "dimension_order": [
+    "input_tokens",
+    "output_tokens",
+    "cached_tokens"
+  ],
+  "identifier_contract": "nvt_{reconciliation_id}_{dimension}",
+  "identifier_stable_within_reconciliation": true,
+  "synthetic_only": true
+}

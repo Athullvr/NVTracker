@@ -1,7 +1,7 @@
 import uuid
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nvtracker.billing.stripe_client import (
@@ -14,7 +14,6 @@ from nvtracker.db.models import (
     StripeCustomerMapping,
     StripeMeterMapping,
     StripeUsageExport,
-    UsageEvent,
 )
 
 BILLABLE_DIMENSIONS = ("input_tokens", "output_tokens", "cached_tokens")
@@ -36,31 +35,32 @@ def _ensure_utc(dt: datetime) -> datetime:
 async def compute_billable_quantities(
     db: AsyncSession, rec: MarginReconciliation
 ) -> dict[str, int]:
-    """Compute non-cached input, output, and cached token totals for a reconciliation period."""
-    effective_ts = func.coalesce(UsageEvent.request_completed_at, UsageEvent.created_at)
-    events = (
-        await db.execute(
-            select(UsageEvent).where(
-                UsageEvent.customer_id == rec.customer_id,
-                UsageEvent.status == "completed",
-                effective_ts >= _ensure_utc(rec.period_start),
-                effective_ts < _ensure_utc(rec.period_end),
-            )
-        )
-    ).scalars().all()
-
-    input_total = 0
-    output_total = 0
-    cached_total = 0
-    cached_telemetry_complete = True
-    for ev in events:
-        if not ev.cached_tokens_known:
-            cached_telemetry_complete = False
-        cached = max(0, ev.cached_input_tokens)
-        non_cached_input = max(0, ev.input_tokens - cached)
-        input_total += non_cached_input
-        output_total += max(0, ev.output_tokens)
-        cached_total += cached
+    """Read frozen quantities; never reconstruct them from mutable usage rows."""
+    snapshot = rec.snapshot_json
+    error = "Reconciliation snapshot lacks valid immutable billing quantities"
+    if not isinstance(snapshot, dict) or type(snapshot.get("cached_telemetry_complete")) is not bool:
+        raise ExportPreconditionError(error)
+    cached_telemetry_complete = snapshot["cached_telemetry_complete"]
+    version = snapshot.get("billing_quantities_version")
+    if "billing_quantities_version" in snapshot or "billing_quantities" in snapshot:
+        if type(version) is not int or version != 1:
+            raise ExportPreconditionError(error)
+        values = snapshot.get("billing_quantities")
+        if not isinstance(values, dict) or set(values) != set(BILLABLE_DIMENSIONS):
+            raise ExportPreconditionError(error)
+        if any(type(values[dim]) is not int or values[dim] < 0 for dim in BILLABLE_DIMENSIONS):
+            raise ExportPreconditionError(error)
+        quantities = {dim: values[dim] for dim in BILLABLE_DIMENSIONS}
+    else:
+        # RC1 snapshots contain enough immutable aggregates only when all cache is known.
+        prompt = snapshot.get("total_prompt_tokens")
+        output = snapshot.get("total_output_tokens")
+        cached = snapshot.get("known_cached_tokens")
+        if (not cached_telemetry_complete or any(type(v) is not int or v < 0
+                for v in (prompt, output, cached)) or cached > prompt):
+            raise ExportPreconditionError(error)
+        quantities = {"input_tokens": prompt - cached, "output_tokens": output,
+                      "cached_tokens": cached}
 
     if not cached_telemetry_complete:
         input_map = await db.scalar(
@@ -90,11 +90,7 @@ async def compute_billable_quantities(
                 "Cannot export usage with unknown cached tokens unless input and cached Stripe prices are equivalent"
             )
 
-    return {
-        "input_tokens": input_total,
-        "output_tokens": output_total,
-        "cached_tokens": cached_total,
-    }
+    return quantities
 
 
 async def preview_reconciliation_exports(
@@ -122,6 +118,14 @@ async def preview_reconciliation_exports(
         raise ExportPreconditionError("Missing active StripeCustomerMapping for customer")
 
     quantities = await compute_billable_quantities(db, rec)
+    existing = (await db.execute(select(StripeUsageExport).where(
+        StripeUsageExport.reconciliation_id == reconciliation_id
+    ))).scalars().all()
+    if existing and (len(existing) != len(BILLABLE_DIMENSIONS) or any(
+        item.dimension not in quantities or item.quantity != quantities[item.dimension]
+        for item in existing
+    )):
+        raise ExportPreconditionError("Existing exports conflict with reconciliation snapshot")
     preview: list[dict[str, object]] = []
     for dim in BILLABLE_DIMENSIONS:
         meter_map = await db.scalar(
@@ -158,7 +162,9 @@ async def execute_reconciliation_export(
     """Create ledger records and export validated usage dimensions to Stripe (test-mode)."""
     assert_test_mode()
     rec = await db.scalar(
-        select(MarginReconciliation).where(MarginReconciliation.id == reconciliation_id)
+        select(MarginReconciliation).where(
+            MarginReconciliation.id == reconciliation_id
+        ).with_for_update()
     )
     if rec is None:
         raise ExportPreconditionError("MarginReconciliation not found")

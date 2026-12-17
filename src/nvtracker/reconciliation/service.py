@@ -198,6 +198,8 @@ async def reconcile_customer_margin(
     total_prompt_tokens = 0
     total_output_tokens = 0
     known_cached_tokens = 0
+    billed_cached_tokens = 0
+    billed_input_tokens = 0
     for ev in events:
         ev_ts = ev.request_completed_at or ev.created_at
         policy = await resolve_pricing_policy(
@@ -223,6 +225,8 @@ async def reconcile_customer_margin(
                 "currency": policy.currency,
             }
         total_prompt_tokens += max(0, ev.input_tokens)
+        billed_cached_tokens += max(0, ev.cached_input_tokens)
+        billed_input_tokens += max(0, ev.input_tokens - max(0, ev.cached_input_tokens))
         total_output_tokens += max(0, ev.output_tokens)
         if ev.cached_tokens_known:
             known_cached_tokens += max(0, ev.cached_input_tokens)
@@ -291,6 +295,12 @@ async def reconcile_customer_margin(
         pricing_policy_version=pricing_policy_version,
         status=rec_status,
         snapshot_json={
+            "billing_quantities_version": 1,
+            "billing_quantities": {
+                "input_tokens": billed_input_tokens,
+                "output_tokens": total_output_tokens,
+                "cached_tokens": billed_cached_tokens,
+            },
             "pricing_policy_ids": sorted(policy_ids),
             "pricing_rates": [pricing_rates_map[k] for k in sorted(pricing_rates_map)],
             "cost_allocation_ids": sorted(alloc_ids),
