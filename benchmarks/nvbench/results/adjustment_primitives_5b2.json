@@ -1,0 +1,21 @@
+{
+  "billing_calls": 0,
+  "desired": {
+    "cached_tokens": 400,
+    "input_tokens": 2600,
+    "output_tokens": 1000
+  },
+  "old": {
+    "cached_tokens": 200,
+    "input_tokens": 800,
+    "output_tokens": 500
+  },
+  "proposed": {
+    "cached_tokens": 200,
+    "input_tokens": 1800,
+    "output_tokens": 500
+  },
+  "revision_replay_performed": false,
+  "scope": "pure adjustment primitive only",
+  "synthetic_only": true
+}
