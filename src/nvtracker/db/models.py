@@ -14,6 +14,7 @@ from sqlalchemy import (
     String,
     UniqueConstraint,
     Uuid,
+    event,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -166,6 +167,61 @@ class CostAllocation(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=_utcnow, nullable=False
     )
+
+
+class AllocationGeneration(Base):
+    __tablename__ = "allocation_generations"
+    __table_args__ = (
+        UniqueConstraint("infrastructure_cost_window_id", "generation_number",
+                         name="uq_alloc_gen_window_number"),
+        UniqueConstraint("infrastructure_cost_window_id", "evidence_fingerprint",
+                         name="uq_alloc_gen_window_fingerprint"),
+        CheckConstraint("generation_number > 0", name="ck_alloc_gen_number"),
+        CheckConstraint("allocated_total >= 0 AND unresolved_cost >= 0", name="ck_alloc_gen_amounts"),
+        CheckConstraint("allocated_total + unresolved_cost = total_cost", name="ck_alloc_gen_conservation"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    infrastructure_cost_window_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("infrastructure_cost_windows.id"), nullable=False, index=True)
+    generation_number: Mapped[int] = mapped_column(Integer, nullable=False)
+    previous_generation_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid, ForeignKey("allocation_generations.id"), nullable=True)
+    evidence_fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    evidence_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    allocation_method: Mapped[str] = mapped_column(String(64), nullable=False)
+    calculation_version: Mapped[str] = mapped_column(String(32), nullable=False)
+    total_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    allocated_total: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    unresolved_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+    currency: Mapped[str] = mapped_column(String(8), nullable=False)
+    status: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow, nullable=False)
+
+
+class GenerationAllocation(Base):
+    __tablename__ = "generation_allocations"
+    __table_args__ = (
+        UniqueConstraint("generation_id", "customer_id", name="uq_gen_alloc_customer"),
+        CheckConstraint("allocated_cost >= 0", name="ck_gen_alloc_cost"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
+    generation_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("allocation_generations.id"), nullable=False, index=True)
+    customer_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid, ForeignKey("customers.id"), nullable=False)
+    workload_weight: Mapped[Decimal] = mapped_column(Numeric(12, 8), nullable=False)
+    allocated_cost: Mapped[Decimal] = mapped_column(Numeric(18, 6), nullable=False)
+
+
+def _reject_generation_mutation(mapper, connection, target):
+    raise ValueError("Staged allocation generations and shares are append-only")
+
+
+for _immutable_model in (AllocationGeneration, GenerationAllocation):
+    event.listen(_immutable_model, "before_update", _reject_generation_mutation)
+    event.listen(_immutable_model, "before_delete", _reject_generation_mutation)
 
 
 class PricingPolicy(Base):

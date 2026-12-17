@@ -1,0 +1,21 @@
+{
+  "cost": "100.000000",
+  "generation_1": {
+    "a": "50.000000",
+    "b": "50.000000"
+  },
+  "generation_1_conservation_error": "0.000000",
+  "generation_2": {
+    "a": "75.000000",
+    "b": "25.000000"
+  },
+  "generation_2_conservation_error": "0.000000",
+  "historical_preserved": true,
+  "identical_evidence_idempotent": true,
+  "independent_oracle_agreement": true,
+  "note": "Values are asserted by the replay; staged generations are not activated.",
+  "postgres_caller_rollback_verified": true,
+  "postgres_concurrent_creation_verified": true,
+  "scenario": "shared-window late usage",
+  "synthetic_only": true
+}
