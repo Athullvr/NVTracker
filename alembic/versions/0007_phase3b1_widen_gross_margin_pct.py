@@ -5,8 +5,9 @@ Revises: 0006_phase3a_stripe_meters
 Create Date: 2026-12-03 19:00:00.000000
 """
 
-from alembic import op
 import sqlalchemy as sa
+
+from alembic import op
 
 revision = "0007_phase3b1_widen_gross_margin_pct"
 down_revision = "0006_phase3a_stripe_meters"

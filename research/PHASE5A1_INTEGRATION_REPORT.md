@@ -1,0 +1,35 @@
+# Phase 5A.1 integration report
+
+Reference release `v0.1.0-rc1` resolves to `c77dd5f108f7ce0ee14a5274a9d1ce4bc9fe5443`; starting checkout was `a8f85152c4b542c0a72444dee7efb29a22524fb8`, clean. Original `baseline.json` and `complete_dataset.json` are unchanged (SHA-256 `5abe5ffe82ff54a08a0cae19490ca4cd0f31b04fda9db99eddae41444d253927` and `1bcaa50af6b7dbfa19b73f3ee41cb5c194574683eaad58dcbf6153c3f53890d6`). Dataset canonical fingerprint `02914faf31f1a806ec1b3a0b752f88924035f7dd56e8951b29e3f037bc3e2273`. Environment: Linux x86_64 7.2.15-4-omarchy, Intel i5-13450HX, Python 3.15.2, SQLAlchemy 2.1.9, aiosqlite 0.22.1, pytest 9.2.0, pytest-asyncio 1.5.0, Ruff 0.17.6.
+
+## Verification and execution
+
+The original oracle imports only `decimal`. Its monetary rounding, customer-level residual, normalized L1 denominator (complete allocated customer cost, excluding idle), and conservation expression are documented in `NVBENCH_METHODOLOGY.md`. Original faults copy the reference; delayed means absent at cutoff, not an actual later replay. The original runner is a mathematical policy experiment: it calls RC1's event-weight helper to assert weights but does not call allocation or reconciliation. `expanded.py` remains a mathematical experiment. `integration.py` is an authenticated in-process HTTP/API and persistence replay through the real service layer with a fresh in-memory SQLite database per case. It checks API allocation amounts against the oracle per window and checks known-cache customer revenue, allocated cost and gross profit. Snapshots and status are recorded. It does not use PostgreSQL, actual Stripe, or external infrastructure. It compares each scenario with its own observed inputs, not an independent physical cost reference. Data-dependent UUIDs are excluded from output; the oracle uses actual customer IDs to reproduce tie-breaking.
+
+Commands from repository root:
+
+```sh
+.venv/bin/ruff check .
+.venv/bin/python -m pytest -q
+.venv/bin/python -m benchmarks.nvbench.runners.expanded
+.venv/bin/python -m benchmarks.nvbench.runners.integration
+sha256sum benchmarks/nvbench/results/*.json
+```
+
+The execution sandbox stalls cross-thread asyncio wakeups. A bounded diagnostic using a delayed thread `loop.call_soon_threadsafe` stalls in sandbox under both Python 3.15 and system Python 3.14 but prints `42` outside it. `aiosqlite` logs show the SQLite connector completed; faulthandler shows its worker waiting for another queue item and the main loop blocked in `epoll` after scheduling the callback. A basic thread without event-loop wakeup succeeds. This isolates the block to sandbox event-loop wakeup rather than SQLite file locks, application lifespan, a SQLAlchemy query or pytest fixture scope. The database is `:memory:`. No relevant PYTHON/PYTEST/DATABASE/NVTRACKER/STRIPE environment overrides were set. Run the above outside this sandbox; no application workaround was added.
+
+Outside the sandbox full pytest: **33 passed, 4 failed, 1 skipped**. All four failures are PostgreSQL integration tests: connection refused on localhost port 5433. The live Stripe test was skipped, and no live calls were made. No PostgreSQL service was installed or started. Repository-wide Ruff now passes; eight I001 findings were independently reproduced against tagged RC1 and fixed only by rearranging imports in `alembic/env.py` and seven migration files. Revision identifiers and migration operations are untouched. The existing oracle tests passed in the full run. Full PostgreSQL regression remains unverified.
+
+## Actual synthetic application replay
+
+See `benchmarks/nvbench/results/integration.json` for all 12 scenarios. Identical duplicate returned HTTP 200 with `created=false`; conflicting duplicate returned HTTP 409. Random, targeted customer and cache-workload loss still yielded `complete` for all three customers; the missing-window case also yielded `complete` for all three. The system had no independent evidence of the missing inputs. Unknown cache left the affected $4 window unallocated and alpha reconciled as `partial_missing_cached_telemetry`; its export preview rejected the partial state. Other customer reconciliations were `complete` despite that unresolved window. Explicit zero cost was accepted, and the pricing-change case matched independently calculated event revenues across two effective periods. Out-of-order events arrived before allocation and matched the oracle. The delayed scenario only models events absent at cutoff; post-finalization arrival and replay are not measured.
+
+Preview on complete records returned 422 for missing local Stripe customer mappings, not an export success. Thus status-based finalization and partial blocking are observed, but actual export eligibility/finalization coverage is **not measured**. The runner creates no Stripe mappings and never calls Stripe. It records snapshot count and cache completeness, but does not independently verify every snapshot field or every persisted row. The 12 cases use weighted allocation only. They do not cover every requested loss mode through the API, every pricing/cache combination, historical replay, PostgreSQL transaction concurrency or finalization with complete local billing configuration.
+
+## Expanded synthetic policy results
+
+`expanded.json` contains separate results for equal, token, weighted and independently reproduced Vantage formula policies, five fault seeds 101/202/303/404/505, rates 0/5/10/20/30/50%, targeted 20% customer/RAG/decode/cache loss and traffic splits 60/25/15 and 90/9/1. Each sample reports customer deltas, maximum absolute error, over- and under-attribution, conservation, revenue/margin discrepancies, profitability flips, idle and unresolved cost; summaries provide mean, median, population standard deviation and worst normalized L1. These are one deterministic dataset with multiple removal seeds, not independent physical measurements. Workload type coincides with window in the base dataset. In the 60/25/15 dataset at 20% loss, weighted mean/worst L1 is 0.04749/0.08833 for random loss and 0.11142/0.11687 for alpha-targeted loss. Cache-targeted mean/worst is 0.02419/0.03298. These numbers do not rank algorithms or measure a competitor product. Conservation can be zero when customer allocations are wrong. Finalization coverage in this mathematical experiment is null.
+
+Changed files: the eight import-only Alembic files, `benchmarks/nvbench/README.md`, the new `runners/expanded.py` and `runners/integration.py`, their raw JSON files, and the three Phase 5A.1 research reports. No production allocation code or historical records changed.
+
+Recommended Phase 5B: establish an independent, scoped coverage evidence contract and replay/versioning semantics; first complete deterministic database-backed late-arrival replay and export-preview fixtures, verify PostgreSQL concurrency in a supplied test database, and exercise varied workload/window and customer combinations. Only then evaluate a coverage-aware policy against explicit, observable evidence.

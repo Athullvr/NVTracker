@@ -5,8 +5,9 @@ Revises: 0007_phase3b1_widen_gross_margin_pct
 Create Date: 2026-12-04 04:30:00.000000
 """
 
-from alembic import op
 import sqlalchemy as sa
+
+from alembic import op
 
 revision = "0008_phase3c1h_cached_tokens_known"
 down_revision = "0007_phase3b1_widen_gross_margin_pct"

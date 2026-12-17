@@ -1,0 +1,580 @@
+{
+  "database": "isolated in-memory SQLite",
+  "dataset_sha256": "02914faf31f1a806ec1b3a0b752f88924035f7dd56e8951b29e3f037bc3e2273",
+  "results": [
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "complete",
+      "ingest_count": 100,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.192852",
+          "margin": "12.0481",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.807228",
+          "revenue": "15.000080",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 60,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.444324",
+          "margin": "0.4460",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "0.024391",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.362824",
+          "margin": "44.0175",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "2.644096",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [
+        {
+          "created": false,
+          "status": 200
+        }
+      ],
+      "fault": "duplicate",
+      "ingest_count": 101,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.192852",
+          "margin": "12.0481",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.807228",
+          "revenue": "15.000080",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 60,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.444324",
+          "margin": "0.4460",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "0.024391",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.362824",
+          "margin": "44.0175",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "2.644096",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [
+        {
+          "detail": "Conflicting usage data for existing request_id",
+          "status": 409
+        }
+      ],
+      "fault": "conflict",
+      "ingest_count": 101,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.192852",
+          "margin": "12.0481",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.807228",
+          "revenue": "15.000080",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 60,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.444324",
+          "margin": "0.4460",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "0.024391",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.362824",
+          "margin": "44.0175",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "2.644096",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "random",
+      "ingest_count": 80,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.772438",
+          "margin": "-11.7378",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "-1.446758",
+          "revenue": "12.325680",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 49,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.038062",
+          "margin": "-18.7564",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "-0.795712",
+          "revenue": "4.242350",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 19,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.189500",
+          "margin": "36.6383",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.844300",
+          "revenue": "5.033800",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 12,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "customer",
+      "ingest_count": 88,
+      "reconciliations": {
+        "alpha": {
+          "cost": "11.961098",
+          "margin": "-1.8715",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "-0.219738",
+          "revenue": "11.741360",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 48,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "6.204522",
+          "margin": "-13.4548",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "-0.735807",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.834380",
+          "margin": "36.1673",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "2.172540",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "workload",
+      "ingest_count": 95,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.491269",
+          "margin": "8.4088",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.238611",
+          "revenue": "14.729880",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 58,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.505552",
+          "margin": "-2.5178",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "-0.135212",
+          "revenue": "5.370340",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 24,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.003179",
+          "margin": "41.9714",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "2.172161",
+          "revenue": "5.175340",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 13,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "delayed",
+      "ingest_count": 80,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.772438",
+          "margin": "-11.7378",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "-1.446758",
+          "revenue": "12.325680",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 49,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.038062",
+          "margin": "-18.7564",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "-0.795712",
+          "revenue": "4.242350",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 19,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.189500",
+          "margin": "36.6383",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.844300",
+          "revenue": "5.033800",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 12,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "out_of_order",
+      "ingest_count": 100,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.192852",
+          "margin": "12.0481",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.807228",
+          "revenue": "15.000080",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 60,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.444324",
+          "margin": "0.4460",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "0.024391",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.362824",
+          "margin": "44.0175",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "2.644096",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "missing_window",
+      "ingest_count": 100,
+      "reconciliations": {
+        "alpha": {
+          "cost": "10.191022",
+          "margin": "32.0602",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "4.809058",
+          "revenue": "15.000080",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 60,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "4.244655",
+          "margin": "22.3830",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.224060",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "2.564323",
+          "margin": "57.3105",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "3.442597",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "unallocated_missing_cached_telemetry",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "unknown_cache",
+      "ingest_count": 100,
+      "reconciliations": {
+        "alpha": {
+          "cost": "10.795161",
+          "margin": null,
+          "preview_detail": "Cannot export incomplete reconciliation (status=partial_missing_cached_telemetry)",
+          "preview_http": 422,
+          "profit": "4.210919",
+          "revenue": "15.006080",
+          "snapshot_cached_telemetry_complete": false,
+          "snapshot_usage_count": 60,
+          "status": "partial_missing_cached_telemetry"
+        },
+        "beta": {
+          "cost": "4.323682",
+          "margin": "20.9379",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.145033",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "2.881157",
+          "margin": "52.0360",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "3.125763",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "4.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "zero",
+      "ingest_count": 100,
+      "reconciliations": {
+        "alpha": {
+          "cost": "10.795161",
+          "margin": "28.0326",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "4.204919",
+          "revenue": "15.000080",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 60,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "4.323682",
+          "margin": "20.9379",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.145033",
+          "revenue": "5.468715",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "2.881157",
+          "margin": "52.0360",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "3.125763",
+          "revenue": "6.006920",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    },
+    {
+      "allocation_status": [
+        "allocated",
+        "allocated",
+        "allocated",
+        "allocated"
+      ],
+      "duplicates": [],
+      "fault": "price_change",
+      "ingest_count": 100,
+      "reconciliations": {
+        "alpha": {
+          "cost": "13.192852",
+          "margin": "33.5089",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "6.648668",
+          "revenue": "19.841520",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 60,
+          "status": "complete"
+        },
+        "beta": {
+          "cost": "5.444324",
+          "margin": "23.6572",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "1.687091",
+          "revenue": "7.131415",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 25,
+          "status": "complete"
+        },
+        "gamma": {
+          "cost": "3.362824",
+          "margin": "61.6785",
+          "preview_detail": "Missing active StripeCustomerMapping for customer",
+          "preview_http": 422,
+          "profit": "5.412476",
+          "revenue": "8.775300",
+          "snapshot_cached_telemetry_complete": true,
+          "snapshot_usage_count": 15,
+          "status": "complete"
+        }
+      },
+      "unresolved_observed": "0.000000"
+    }
+  ],
+  "synthetic_only": true
+}

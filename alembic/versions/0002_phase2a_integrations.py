@@ -5,8 +5,9 @@ Revises: 0001_initial
 Create Date: 2026-12-03 01:10:00.000000
 """
 
-from alembic import op
 import sqlalchemy as sa
+
+from alembic import op
 
 revision = "0002_phase2a_integrations"
 down_revision = "0001_initial"
