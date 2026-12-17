@@ -12,6 +12,7 @@ from nvtracker.db.models import (
     PricingPolicy,
     UsageEvent,
 )
+from nvtracker.financial.coordination import acquire_financial_lock
 
 ONE_MILLION = Decimal(1000000)
 COST_QUANTUM = Decimal("0.000001")
@@ -52,7 +53,9 @@ async def create_pricing_policy(
     effective_start: datetime,
     effective_end: datetime | None,
     version: str,
+    commit: bool = True,
 ) -> PricingPolicy:
+    await acquire_financial_lock(db)
     start_utc = _ensure_utc(effective_start)
     end_utc = _ensure_utc(effective_end) if effective_end else None
 
@@ -85,8 +88,10 @@ async def create_pricing_policy(
         version=version,
     )
     db.add(policy)
-    await db.commit()
-    await db.refresh(policy)
+    await db.flush()
+    if commit:
+        await db.commit()
+        await db.refresh(policy)
     return policy
 
 
@@ -160,8 +165,10 @@ async def reconcile_customer_margin(
     allocation_calculation_version: str = "v1",
     pricing_policy_version: str = "v1",
     currency: str = "USD",
+    commit: bool = True,
 ) -> tuple[MarginReconciliation, bool]:
     """Reconcile customer revenue against allocated infrastructure cost idempotently."""
+    await acquire_financial_lock(db)
     start_utc = _ensure_utc(period_start)
     end_utc = _ensure_utc(period_end)
 
@@ -314,8 +321,10 @@ async def reconcile_customer_margin(
         },
     )
     db.add(rec)
-    await db.commit()
-    await db.refresh(rec)
+    await db.flush()
+    if commit:
+        await db.commit()
+        await db.refresh(rec)
     return rec, True
 
 

@@ -25,6 +25,7 @@ from nvtracker.db.models import (
     StripeUsageExport,
 )
 from nvtracker.db.session import get_db
+from nvtracker.financial.coordination import acquire_financial_lock
 
 router = APIRouter(
     prefix="/v1/admin/stripe",
@@ -50,6 +51,7 @@ async def create_stripe_customer_mapping(
     payload: StripeCustomerMappingRequest,
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
+    await acquire_financial_lock(db)
     mapping = StripeCustomerMapping(
         customer_id=payload.customer_id,
         stripe_customer_id=payload.stripe_customer_id,
@@ -86,6 +88,7 @@ async def create_stripe_meter_mapping(
     payload: StripeMeterMappingRequest,
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, object]:
+    await acquire_financial_lock(db)
     mapping = StripeMeterMapping(
         dimension=payload.dimension,
         stripe_meter_id=payload.stripe_meter_id,

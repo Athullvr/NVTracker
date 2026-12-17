@@ -15,6 +15,7 @@ from nvtracker.db.models import (
     StripeMeterMapping,
     StripeUsageExport,
 )
+from nvtracker.financial.coordination import acquire_financial_lock
 
 BILLABLE_DIMENSIONS = ("input_tokens", "output_tokens", "cached_tokens")
 STRIPE_MAX_PAST_AGE = timedelta(days=35)
@@ -161,6 +162,7 @@ async def execute_reconciliation_export(
 ) -> list[StripeUsageExport]:
     """Create ledger records and export validated usage dimensions to Stripe (test-mode)."""
     assert_test_mode()
+    await acquire_financial_lock(db)
     rec = await db.scalar(
         select(MarginReconciliation).where(
             MarginReconciliation.id == reconciliation_id
@@ -191,6 +193,8 @@ async def execute_reconciliation_export(
         )
     ).scalars().all()
     if existing:
+        # Release the reservation lock before returning to the caller.
+        await db.commit()
         return list(existing)
 
     quantities = await compute_billable_quantities(db, rec)
@@ -262,6 +266,7 @@ async def _send_export_record(
     except StripeClientError as exc:
         exp.status = "uncertain" if exc.transient else "failed"
         exp.last_error = str(exc)[:500]
+    await acquire_financial_lock(db)
     await db.commit()
     await db.refresh(exp)
 
@@ -270,6 +275,7 @@ async def retry_failed_export(
     db: AsyncSession, *, export_id: uuid.UUID, stripe_client: StripeBillingClient
 ) -> StripeUsageExport:
     assert_test_mode()
+    await acquire_financial_lock(db)
     exp = await db.scalar(
         select(StripeUsageExport).where(StripeUsageExport.id == export_id).with_for_update()
     )
@@ -323,6 +329,7 @@ async def verify_export_in_stripe(
             "error": str(exc),
         }
     if summary.aggregated_value >= exp.quantity and exp.quantity > 0:
+        await acquire_financial_lock(db)
         exp.status = "verified"
         await db.commit()
         await db.refresh(exp)

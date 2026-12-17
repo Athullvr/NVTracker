@@ -5,6 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nvtracker.db.models import UsageEvent
+from nvtracker.financial.coordination import acquire_financial_lock
 
 
 async def record_usage_event(
@@ -20,8 +21,10 @@ async def record_usage_event(
     cached_tokens_known: bool = False,
     duration_ms: int,
     status: str = "completed",
+    commit: bool = True,
 ) -> UsageEvent:
     """Persist a usage event idempotently by request_id."""
+    await acquire_financial_lock(db)
     event = UsageEvent(
         request_id=request_id,
         customer_id=customer_id,
@@ -34,16 +37,20 @@ async def record_usage_event(
         duration_ms=duration_ms,
         status=status,
     )
-    db.add(event)
     try:
-        await db.commit()
-        await db.refresh(event)
+        async with db.begin_nested():
+            db.add(event)
+            await db.flush()
+        if commit:
+            await db.commit()
+            await db.refresh(event)
         return event
     except IntegrityError:
-        await db.rollback()
         existing = await db.scalar(select(UsageEvent).where(UsageEvent.request_id == request_id))
         if existing is not None:
             if existing.customer_id != customer_id:
                 raise ValueError("request_id already used by another customer")
+            if commit:
+                await db.commit()
             return existing
         raise

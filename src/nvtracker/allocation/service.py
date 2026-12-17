@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nvtracker.db.models import CostAllocation, InfrastructureCostWindow, UsageEvent
+from nvtracker.financial.coordination import acquire_financial_lock
 
 COST_QUANTUM = Decimal("0.000001")
 WEIGHT_QUANTUM = Decimal("0.00000001")
@@ -66,6 +67,7 @@ async def allocate_cost_window(
     (`request_completed_at` if present, otherwise `created_at`) in
     `[window_start, window_end)`.
     """
+    await acquire_financial_lock(db)
     window = await db.scalar(
         select(InfrastructureCostWindow).where(InfrastructureCostWindow.id == window_id)
     )

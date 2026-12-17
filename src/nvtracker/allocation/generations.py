@@ -25,6 +25,7 @@ from nvtracker.db.models import (
     InfrastructureCostWindow,
     UsageEvent,
 )
+from nvtracker.financial.coordination import acquire_financial_lock
 
 
 @dataclass(frozen=True)
@@ -103,6 +104,7 @@ async def create_generation(db: AsyncSession, *, window_id: uuid.UUID,
         raise RuntimeError('Caller must begin a transaction before creating a generation')
     if not isinstance(method, AllocationMethod) or not calculation_version or len(calculation_version) > 32:
         raise ValueError('Invalid allocation method or calculation version')
+    await acquire_financial_lock(db)
     active = weights or WorkloadWeights()
     if any(not x.is_finite() or x < 0 for x in (active.alpha, active.beta, active.gamma)):
         raise ValueError('Weights must be finite and non-negative')
@@ -140,3 +142,35 @@ async def create_generation(db: AsyncSession, *, window_id: uuid.UUID,
                                       workload_weight=x.share, allocated_cost=x.cost) for x in shares])
     await db.flush()
     return generation, True
+
+
+async def validate_generation_evidence(db: AsyncSession, generation_id: uuid.UUID) -> bool:
+    """Check staged evidence under the transaction lock; caller must keep it until commit.
+
+    This validates cooperating database writers only; it does not establish external
+    source completeness and does not activate a generation.
+    """
+    if not db.in_transaction():
+        raise RuntimeError('Caller must begin a transaction before validating evidence')
+    await acquire_financial_lock(db)
+    generation = await db.get(AllocationGeneration, generation_id)
+    if generation is None:
+        raise ValueError('Allocation generation not found')
+    window = await db.scalar(select(InfrastructureCostWindow).where(
+        InfrastructureCostWindow.id == generation.infrastructure_cost_window_id).with_for_update())
+    if window is None:
+        raise ValueError('Infrastructure cost window not found')
+    timestamp = func.coalesce(UsageEvent.request_completed_at, UsageEvent.created_at)
+    events = (await db.execute(select(UsageEvent).where(
+        UsageEvent.deployment_id == window.deployment_id, UsageEvent.status == 'completed',
+        timestamp >= window.window_start, timestamp < window.window_end))).scalars().all()
+    weights = generation.evidence_json.get('weights')
+    if not isinstance(weights, dict) or set(weights) != {'alpha', 'beta', 'gamma'}:
+        raise ValueError('Generation weights missing')
+    try:
+        params = WorkloadWeights(**{k: Decimal(v) for k, v in weights.items()})
+        method = AllocationMethod(generation.allocation_method)
+    except (ValueError, TypeError, ArithmeticError) as exc:
+        raise ValueError('Generation evidence invalid') from exc
+    return fingerprint(collect_evidence(window, events, method, generation.calculation_version,
+                                        params)) == generation.evidence_fingerprint

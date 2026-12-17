@@ -10,6 +10,7 @@ from nvtracker.db.models import (
     InfrastructureCostWindow,
     UsageEvent,
 )
+from nvtracker.financial.coordination import acquire_financial_lock
 from nvtracker.integrations.schemas import (
     CanonicalIdentityMapping,
     CanonicalInfrastructureCostWindow,
@@ -28,6 +29,7 @@ class DuplicateIdentityMappingError(Exception):
 async def create_identity_mapping(
     db: AsyncSession, payload: CanonicalIdentityMapping
 ) -> IdentityMapping:
+    await acquire_financial_lock(db)
     customer = await db.scalar(select(Customer).where(Customer.id == payload.customer_id))
     if customer is None:
         raise ValueError("Customer not found")
@@ -79,9 +81,10 @@ async def resolve_customer_id(
 
 
 async def ingest_usage_event(
-    db: AsyncSession, payload: CanonicalUsageEvent
+    db: AsyncSession, payload: CanonicalUsageEvent, *, commit: bool = True
 ) -> tuple[UsageEvent, bool]:
     """Ingest a canonical usage event idempotently. Returns (event, created)."""
+    await acquire_financial_lock(db)
     customer_id = await resolve_customer_id(
         db,
         source=payload.source,
@@ -108,13 +111,15 @@ async def ingest_usage_event(
         status="completed",
         metadata_json=payload.metadata or None,
     )
-    db.add(event)
     try:
-        await db.commit()
-        await db.refresh(event)
+        async with db.begin_nested():
+            db.add(event)
+            await db.flush()
+        if commit:
+            await db.commit()
+            await db.refresh(event)
         return event, True
     except IntegrityError:
-        await db.rollback()
         existing = await db.scalar(
             select(UsageEvent).where(UsageEvent.request_id == payload.request_id)
         )
@@ -128,14 +133,17 @@ async def ingest_usage_event(
                 or existing.cached_input_tokens != payload.cached_tokens
             ):
                 raise ValueError("Conflicting usage data for existing request_id")
+            if commit:
+                await db.commit()
             return existing, False
         raise
 
 
 async def ingest_infrastructure_cost_window(
-    db: AsyncSession, payload: CanonicalInfrastructureCostWindow
+    db: AsyncSession, payload: CanonicalInfrastructureCostWindow, *, commit: bool = True
 ) -> tuple[InfrastructureCostWindow, bool]:
     """Ingest an infrastructure cost window idempotently. Returns (window, created)."""
+    await acquire_financial_lock(db)
     window = InfrastructureCostWindow(
         source=payload.source,
         deployment_id=payload.deployment_id,
@@ -147,13 +155,15 @@ async def ingest_infrastructure_cost_window(
         gpu_hours=payload.gpu_hours,
         metadata_json=payload.metadata or None,
     )
-    db.add(window)
     try:
-        await db.commit()
-        await db.refresh(window)
+        async with db.begin_nested():
+            db.add(window)
+            await db.flush()
+        if commit:
+            await db.commit()
+            await db.refresh(window)
         return window, True
     except IntegrityError:
-        await db.rollback()
         existing = await db.scalar(
             select(InfrastructureCostWindow).where(
                 InfrastructureCostWindow.source == payload.source,
@@ -173,5 +183,7 @@ async def ingest_infrastructure_cost_window(
                 or existing_components != incoming_components
             ):
                 raise ValueError("Conflicting infrastructure cost data for existing window")
+            if commit:
+                await db.commit()
             return existing, False
         raise
