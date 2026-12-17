@@ -1,0 +1,9 @@
+# Reconciliation activation contract — not implemented
+
+Phase 5B.2B activation and revision orchestration is not implemented. Existing reconciliation identity is customer, whole period, currency, allocation calculation version and pricing policy version; it is not deployment-scoped. A future contract must define complete deployment/window coverage without billing overlapping scopes twice. Staged allocation generation rows remain separate from active legacy allocations and are not read by reconciliation or billing.
+
+A correct implementation must collect a transactionally consistent set of all affected window generations and customer usage/pricing evidence; lock generation windows and reconciliation groups in a deterministic order; fingerprint values, calculation parameters and source boundaries; create immutable revisions for all affected customers; validate each window's conservation; and atomically switch separate activation pointers only after checking export state. Concurrent ingestion must be included consistently or detected and retried. PostgreSQL statement snapshots at READ COMMITTED do not alone ensure consistency across multiple window queries; SQLite cannot provide equivalent row-lock guarantees.
+
+The activation path must share an ordered lock with export and retry paths. Existing exports must retain IDs and quantities; historical or superseded revisions must not initiate unsafe exports; prior accepted/verified exports require explicit adjustment handling, and pending/uncertain exports must block replacement rather than be assumed absent. A newer partial revision must block an older revision from being treated as safely current. Coverage completeness is a separate assertion, never implied by revision creation.
+
+The current generation triggers are only partial protections, as documented in `PHASE5B2B_DATABASE_IMMUTABILITY.md`; do not activate staged records on the basis of this design document.

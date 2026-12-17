@@ -97,3 +97,47 @@ async def create_in_second(session, wid):
         g, made = await create_generation(session, window_id=wid)
         assert made
         return g.id, g.generation_number
+
+
+@pytest.mark.asyncio
+async def test_generation_database_rejects_direct_mutations():
+    from sqlalchemy import text
+    from sqlalchemy.exc import DBAPIError
+
+    engine = create_async_engine(PG_URL)
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+    deployment = str(uuid.uuid4())
+    async with factory.begin() as s:
+        cust = Customer(name='immutable-fixture')
+        w = InfrastructureCostWindow(source='synthetic', deployment_id=deployment,
+            window_start=datetime(2026, 1, 1, tzinfo=UTC),
+            window_end=datetime(2026, 1, 1, tzinfo=UTC) + timedelta(hours=1),
+            total_gpu_cost=Decimal(100), currency='USD')
+        s.add_all([cust, w])
+        await s.flush()
+        s.add(event(cust.id, deployment, 100))
+        await s.flush()
+        generation, _ = await create_generation(s, window_id=w.id)
+        gid = generation.id
+        share = await s.scalar(select(GenerationAllocation).where(
+            GenerationAllocation.generation_id == gid))
+        sid = share.id
+    statements = [
+        ('UPDATE allocation_generations SET status = :v WHERE id = :id', {'id': gid, 'v': 'changed'}),
+        ("UPDATE allocation_generations SET evidence_json = CAST(:payload AS json) WHERE id = :id",
+         {'id': gid, 'payload': '{\"changed\":true}'}),
+        ('DELETE FROM allocation_generations WHERE id = :id', {'id': gid}),
+        ('UPDATE generation_allocations SET allocated_cost = 0 WHERE id = :id', {'id': sid}),
+        ('DELETE FROM generation_allocations WHERE id = :id', {'id': sid}),
+    ]
+    for sql, params in statements:
+        async with factory() as session:
+            with pytest.raises(DBAPIError, match='allocation generation evidence is immutable'):
+                await session.execute(text(sql), params)
+            await session.rollback()
+    async with factory() as s:
+        generation = await s.get(AllocationGeneration, gid)
+        share = await s.get(GenerationAllocation, sid)
+        assert generation.status == 'allocated'
+        assert share.allocated_cost == Decimal(100)
+    await engine.dispose()
