@@ -1,0 +1,1443 @@
+{
+  "dataset_sha256": "02914faf31f1a806ec1b3a0b752f88924035f7dd56e8951b29e3f037bc3e2273",
+  "fault_seed": 502027,
+  "results": [
+    {
+      "duplicate_ids": 0,
+      "fault": "random",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "0E-26",
+            "beta": "0E-28",
+            "gamma": "0E-26"
+          },
+          "normalized_l1": "0",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "0E-26",
+            "beta": "0E-28",
+            "gamma": "0E-26"
+          },
+          "normalized_l1": "0",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "0E-26",
+            "beta": "0E-28",
+            "gamma": "0E-26"
+          },
+          "normalized_l1": "0",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "0E-26",
+            "beta": "0E-28",
+            "gamma": "0E-26"
+          },
+          "normalized_l1": "0",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0,
+      "synthetic_event_coverage": 1.0
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "random",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.288636",
+            "beta": "0.100909",
+            "gamma": "-0.389545"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-6.225649068342215744367893167",
+            "beta": "-6.193002966118920228427410330",
+            "gamma": "0.00461674288758230105172976"
+          },
+          "normalized_l1": "0.03541318181818181818181818182",
+          "revenue_error": {
+            "alpha": "-0.684760",
+            "beta": "-0.225015",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.291128",
+            "beta": "0.103102",
+            "gamma": "-0.394230"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-6.241304999016148288370625605",
+            "beta": "-6.235723815125923299415609767",
+            "gamma": "0.08334532033220388496469440"
+          },
+          "normalized_l1": "0.03583909090909090909090909091",
+          "revenue_error": {
+            "alpha": "-0.684760",
+            "beta": "-0.225015",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.288461",
+            "beta": "0.102307",
+            "gamma": "-0.390768"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-6.223213855162063177598545697",
+            "beta": "-6.220219078238990711804987156",
+            "gamma": "0.02089265444946923081765521"
+          },
+          "normalized_l1": "0.03552436363636363636363636364",
+          "revenue_error": {
+            "alpha": "-0.684760",
+            "beta": "-0.225015",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.290226",
+            "beta": "0.103281",
+            "gamma": "-0.393507"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-6.234476609570651667745703737",
+            "beta": "-6.241631123966511882157537884",
+            "gamma": "0.07305665711731976652511809"
+          },
+          "normalized_l1": "0.03577336363636363636363636364",
+          "revenue_error": {
+            "alpha": "-0.684760",
+            "beta": "-0.225015",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.05,
+      "synthetic_event_coverage": 0.95
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "random",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.014286",
+            "beta": "0.188571",
+            "gamma": "-0.202857"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-8.683764130209790139082129054",
+            "beta": "-9.951686338989467454638576218",
+            "gamma": "-3.51054253211834885237873640"
+          },
+          "normalized_l1": "0.01844154545454545454545454545",
+          "revenue_error": {
+            "alpha": "-1.332480",
+            "beta": "-0.325020",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.017133",
+            "beta": "0.190247",
+            "gamma": "-0.207380"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-8.701023631474695174556364828",
+            "beta": "-9.985594060381295394540061903",
+            "gamma": "-3.43486426215225272723578235"
+          },
+          "normalized_l1": "0.01885272727272727272727272727",
+          "revenue_error": {
+            "alpha": "-1.332480",
+            "beta": "-0.325020",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.014022",
+            "beta": "0.189644",
+            "gamma": "-0.203666"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-8.679360823892223309880765172",
+            "beta": "-9.973364884998311467708351938",
+            "gamma": "-3.50206185077936031724728245"
+          },
+          "normalized_l1": "0.01851509090909090909090909091",
+          "revenue_error": {
+            "alpha": "-1.332480",
+            "beta": "-0.325020",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.015704",
+            "beta": "0.190556",
+            "gamma": "-0.206260"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-8.689493243225203701290991729",
+            "beta": "-9.995273421836663952648706214",
+            "gamma": "-3.45262806159537516130310065"
+          },
+          "normalized_l1": "0.01875090909090909090909090909",
+          "revenue_error": {
+            "alpha": "-1.332480",
+            "beta": "-0.325020",
+            "gamma": "-0.695980"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.1,
+      "synthetic_event_coverage": 0.9
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "random",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.584655",
+            "beta": "-0.417749",
+            "gamma": "-0.166906"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.83734161698402181348513086",
+            "beta": "-18.90878007528944462072258891",
+            "gamma": "-7.49758469289458322238560911"
+          },
+          "normalized_l1": "0.05315045454545454545454545455",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.580466",
+            "beta": "-0.406253",
+            "gamma": "-0.174213"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.79540852810674441664880849",
+            "beta": "-19.18581972751867588687160453",
+            "gamma": "-7.36641887874254855354175692"
+          },
+          "normalized_l1": "0.05276963636363636363636363636",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.581695",
+            "beta": "-0.412128",
+            "gamma": "-0.169567"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.80782563141225859703316684",
+            "beta": "-19.04501988890515974861775693",
+            "gamma": "-7.45468250099485231230276285"
+          },
+          "normalized_l1": "0.05288136363636363636363636364",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.579586",
+            "beta": "-0.406262",
+            "gamma": "-0.173324"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.78587643250993517747972542",
+            "beta": "-19.20240651997772936606577185",
+            "gamma": "-7.37917489336084261452227486"
+          },
+          "normalized_l1": "0.05268963636363636363636363636",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.2,
+      "synthetic_event_coverage": 0.8
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "random",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.443276",
+            "beta": "-0.527720",
+            "gamma": "0.084444"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-45.01943070609542963173001269",
+            "beta": "-24.44644050168910634588453190",
+            "gamma": "-20.31794920215329736320965767"
+          },
+          "normalized_l1": "0.04797454545454545454545454545",
+          "revenue_error": {
+            "alpha": "-4.743440",
+            "beta": "-1.504685",
+            "gamma": "-1.489820"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.438619",
+            "beta": "-0.518105",
+            "gamma": "0.079486"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-44.95708714434965669200943595",
+            "beta": "-24.69695109844082956369410382",
+            "gamma": "-20.23206177798068707039050225"
+          },
+          "normalized_l1": "0.04710045454545454545454545455",
+          "revenue_error": {
+            "alpha": "-4.743440",
+            "beta": "-1.504685",
+            "gamma": "-1.489820"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.440284",
+            "beta": "-0.522976",
+            "gamma": "0.082692"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-44.97853413820646486233008572",
+            "beta": "-24.57103093278910362069376959",
+            "gamma": "-20.29615675793969130243190952"
+          },
+          "normalized_l1": "0.04754327272727272727272727273",
+          "revenue_error": {
+            "alpha": "-4.743440",
+            "beta": "-1.504685",
+            "gamma": "-1.489820"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.438600",
+            "beta": "-0.518223",
+            "gamma": "0.079623"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-44.95180236758276371517241171",
+            "beta": "-24.71603289508243212062616943",
+            "gamma": "-20.22672697589582152315337002"
+          },
+          "normalized_l1": "0.04711118181818181818181818182",
+          "revenue_error": {
+            "alpha": "-4.743440",
+            "beta": "-1.504685",
+            "gamma": "-1.489820"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.3,
+      "synthetic_event_coverage": 0.7
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "random",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-0.890110",
+            "beta": "-0.259780",
+            "gamma": "1.149890"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-84.33065748179898907190895698",
+            "beta": "-84.31695460313017730293264472",
+            "gamma": "-54.22626590454563865288981828"
+          },
+          "normalized_l1": "0.1045354545454545454545454545",
+          "revenue_error": {
+            "alpha": "-7.856880",
+            "beta": "-2.650190",
+            "gamma": "-1.913040"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-0.904092",
+            "beta": "-0.241874",
+            "gamma": "1.145966"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-84.09463304036828763299195880",
+            "beta": "-84.97195543607561487115240019",
+            "gamma": "-54.16423964283548620238993565"
+          },
+          "normalized_l1": "0.1041787272727272727272727273",
+          "revenue_error": {
+            "alpha": "-7.856880",
+            "beta": "-2.650190",
+            "gamma": "-1.913040"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-0.896444",
+            "beta": "-0.250906",
+            "gamma": "1.147350"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-84.21409949165230240734195235",
+            "beta": "-84.64397328720191574990087707",
+            "gamma": "-54.18829881685582625237963349"
+          },
+          "normalized_l1": "0.1043045454545454545454545455",
+          "revenue_error": {
+            "alpha": "-7.856880",
+            "beta": "-2.650190",
+            "gamma": "-1.913040"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "alpha",
+            "beta",
+            "gamma"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-0.903729",
+            "beta": "-0.240154",
+            "gamma": "1.143883"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-84.08758651573673855924823502",
+            "beta": "-85.08762190237855431414166540",
+            "gamma": "-54.10150325615796366963165364"
+          },
+          "normalized_l1": "0.1039893636363636363636363636",
+          "revenue_error": {
+            "alpha": "-7.856880",
+            "beta": "-2.650190",
+            "gamma": "-1.913040"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.5,
+      "synthetic_event_coverage": 0.5
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "customer",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-1.232467",
+            "beta": "0.761298",
+            "gamma": "0.471169"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-13.92676236673067640686951128",
+            "beta": "-13.92096680847328851476078019",
+            "gamma": "-7.84377018505323859815013351"
+          },
+          "normalized_l1": "0.1120424545454545454545454545",
+          "revenue_error": {
+            "alpha": "-3.258720",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-1.233023",
+            "beta": "0.760957",
+            "gamma": "0.472066"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-13.91186158737992073644795806",
+            "beta": "-13.91473133999486168140047524",
+            "gamma": "-7.85870296258315409560973011"
+          },
+          "normalized_l1": "0.112093",
+          "revenue_error": {
+            "alpha": "-3.258720",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-1.233002",
+            "beta": "0.761192",
+            "gamma": "0.471810"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-13.91516924857694691975649124",
+            "beta": "-13.91902851035389483635552411",
+            "gamma": "-7.85444121113648924906607712"
+          },
+          "normalized_l1": "0.1120910909090909090909090909",
+          "revenue_error": {
+            "alpha": "-3.258720",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-1.231754",
+            "beta": "0.760198",
+            "gamma": "0.471556"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-13.91960918837679676412887798",
+            "beta": "-13.90085239402675034263076427",
+            "gamma": "-7.85021275462300147163604643"
+          },
+          "normalized_l1": "0.1119776363636363636363636364",
+          "revenue_error": {
+            "alpha": "-3.258720",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.2,
+      "synthetic_event_coverage": 0.88
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "workload",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.300000",
+            "beta": "0.060000",
+            "gamma": "-0.360000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-3.650910474953609285915758197",
+            "beta": "-2.939449920592359345641450596",
+            "gamma": "-2.03171828183856216019019615"
+          },
+          "normalized_l1": "0.03272727272727272727272727273",
+          "revenue_error": {
+            "alpha": "-0.270200",
+            "beta": "-0.098375",
+            "gamma": "-0.831580"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.299973",
+            "beta": "0.060555",
+            "gamma": "-0.360528"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-3.650055310311932205820564324",
+            "beta": "-2.950168330130551816410196693",
+            "gamma": "-2.03314667277620792418678268"
+          },
+          "normalized_l1": "0.03277527272727272727272727273",
+          "revenue_error": {
+            "alpha": "-0.270200",
+            "beta": "-0.098375",
+            "gamma": "-0.831580"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.298717",
+            "beta": "0.060415",
+            "gamma": "-0.359132"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-3.641735217984033296980059396",
+            "beta": "-2.947414704760247507186626092",
+            "gamma": "-2.05676905189856238995298867"
+          },
+          "normalized_l1": "0.03264836363636363636363636364",
+          "revenue_error": {
+            "alpha": "-0.270200",
+            "beta": "-0.098375",
+            "gamma": "-0.831580"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.298417",
+            "beta": "0.061228",
+            "gamma": "-0.359645"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-3.639289479942420960472126138",
+            "beta": "-2.963764639598397308560769286",
+            "gamma": "-2.04613175217100768695954938"
+          },
+          "normalized_l1": "0.032695",
+          "revenue_error": {
+            "alpha": "-0.270200",
+            "beta": "-0.098375",
+            "gamma": "-0.831580"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.2,
+      "synthetic_event_coverage": 0.95
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "delayed",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.584655",
+            "beta": "-0.417749",
+            "gamma": "-0.166906"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.83734161698402181348513086",
+            "beta": "-18.90878007528944462072258891",
+            "gamma": "-7.49758469289458322238560911"
+          },
+          "normalized_l1": "0.05315045454545454545454545455",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.580466",
+            "beta": "-0.406253",
+            "gamma": "-0.174213"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.79540852810674441664880849",
+            "beta": "-19.18581972751867588687160453",
+            "gamma": "-7.36641887874254855354175692"
+          },
+          "normalized_l1": "0.05276963636363636363636363636",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.581695",
+            "beta": "-0.412128",
+            "gamma": "-0.169567"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.80782563141225859703316684",
+            "beta": "-19.04501988890515974861775693",
+            "gamma": "-7.45468250099485231230276285"
+          },
+          "normalized_l1": "0.05288136363636363636363636364",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [
+            "alpha",
+            "beta"
+          ],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.579586",
+            "beta": "-0.406262",
+            "gamma": "-0.173324"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "-23.78587643250993517747972542",
+            "beta": "-19.20240651997772936606577185",
+            "gamma": "-7.37917489336084261452227486"
+          },
+          "normalized_l1": "0.05268963636363636363636363636",
+          "revenue_error": {
+            "alpha": "-2.674400",
+            "beta": "-1.226365",
+            "gamma": "-0.973120"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0.2,
+      "synthetic_event_coverage": 0.8
+    },
+    {
+      "duplicate_ids": 1,
+      "fault": "duplicate",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061539",
+            "beta": "-0.043077",
+            "gamma": "-0.018462"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56617439389778513823675602",
+            "beta": "0.7876987555577498553133597195",
+            "gamma": "0.30734552815752498784734939"
+          },
+          "normalized_l1": "0.005594454545454545454545454545",
+          "revenue_error": {
+            "alpha": "0.343000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061803",
+            "beta": "-0.043238",
+            "gamma": "-0.018565"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56363495073092152359242596",
+            "beta": "0.7906427743994704423251165952",
+            "gamma": "0.30906021721614404719889727"
+          },
+          "normalized_l1": "0.005618454545454545454545454545",
+          "revenue_error": {
+            "alpha": "0.343000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061848",
+            "beta": "-0.043251",
+            "gamma": "-0.018597"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56359367692610260040051544",
+            "beta": "0.7908804902065658934502895103",
+            "gamma": "0.30959293614697715301685390"
+          },
+          "normalized_l1": "0.005622545454545454545454545455",
+          "revenue_error": {
+            "alpha": "0.343000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061873",
+            "beta": "-0.043273",
+            "gamma": "-0.018600"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56293221526351045891279476",
+            "beta": "0.7912827784954966568928898286",
+            "gamma": "0.30964287854674275668728733"
+          },
+          "normalized_l1": "0.005624818181818181818181818182",
+          "revenue_error": {
+            "alpha": "0.343000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0,
+      "synthetic_event_coverage": 1.0
+    },
+    {
+      "duplicate_ids": 1,
+      "fault": "conflict",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061539",
+            "beta": "-0.043077",
+            "gamma": "-0.018462"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56662506171993010435476397",
+            "beta": "0.7876987555577498553133597195",
+            "gamma": "0.30734552815752498784734939"
+          },
+          "normalized_l1": "0.005594454545454545454545454545",
+          "revenue_error": {
+            "alpha": "0.343080",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061810",
+            "beta": "-0.043243",
+            "gamma": "-0.018567"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56403981788604270257584402",
+            "beta": "0.7907342035560456158347984852",
+            "gamma": "0.30909351214932111631251956"
+          },
+          "normalized_l1": "0.005619090909090909090909090909",
+          "revenue_error": {
+            "alpha": "0.343080",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061866",
+            "beta": "-0.043264",
+            "gamma": "-0.018602"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56392690989138030009270053",
+            "beta": "0.7911182060136613445754624263",
+            "gamma": "0.30967617347991982580090962"
+          },
+          "normalized_l1": "0.005624181818181818181818181818",
+          "revenue_error": {
+            "alpha": "0.343080",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.061887",
+            "beta": "-0.043283",
+            "gamma": "-0.018604"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "1.56329140565388491985190470",
+            "beta": "0.7914656368086470039122536096",
+            "gamma": "0.30970946841309689491453190"
+          },
+          "normalized_l1": "0.005626090909090909090909090909",
+          "revenue_error": {
+            "alpha": "0.343080",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0,
+      "synthetic_event_coverage": 1.0
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "missing_window",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-3.000000",
+            "beta": "-1.200000",
+            "gamma": "-0.800000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "19.99989333390221918816432979",
+            "beta": "21.94299757804164232365372852",
+            "gamma": "13.31797327082764544891558403"
+          },
+          "normalized_l1": "0.2272727272727272727272727273",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-3.001858",
+            "beta": "-1.201438",
+            "gamma": "-0.796704"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "20.01227993450701596258153290",
+            "beta": "21.96929260347266222503824025",
+            "gamma": "13.26310322095183554966605182"
+          },
+          "normalized_l1": "0.2272727272727272727272727273",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-3.001460",
+            "beta": "-1.198977",
+            "gamma": "-0.799563"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "20.00962661532471826816923643",
+            "beta": "21.92429117260636182357281372",
+            "gamma": "13.31069832792845584758911389"
+          },
+          "normalized_l1": "0.2272727272727272727272727273",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        },
+        "weighted": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-3.001830",
+            "beta": "-1.199669",
+            "gamma": "-0.798501"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": "20.01209326883589954186911003",
+            "beta": "21.93694496787636583731278737",
+            "gamma": "13.29301871841143214825567845"
+          },
+          "normalized_l1": "0.2272727272727272727272727273",
+          "revenue_error": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [],
+          "unresolved_cost": "0"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "5.000000",
+      "missing_cost_windows": 1,
+      "rate": 0,
+      "synthetic_event_coverage": 1.0
+    },
+    {
+      "duplicate_ids": 0,
+      "fault": "unknown_cache",
+      "finalization_coverage": null,
+      "methods": {
+        "equal": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": null,
+            "beta": "0E-28",
+            "gamma": "0E-26"
+          },
+          "normalized_l1": "0",
+          "revenue_error": {
+            "alpha": null,
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [
+            "alpha"
+          ],
+          "unresolved_cost": "0"
+        },
+        "token": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "0.000000",
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": null,
+            "beta": "0E-28",
+            "gamma": "0E-26"
+          },
+          "normalized_l1": "0",
+          "revenue_error": {
+            "alpha": null,
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [
+            "alpha"
+          ],
+          "unresolved_cost": "0"
+        },
+        "vantage": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-2.398531",
+            "beta": "-1.119939",
+            "gamma": "-0.481530"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": null,
+            "beta": "20.47901563712864905192536089",
+            "gamma": "8.01625458637704514127040147"
+          },
+          "normalized_l1": "0.1818181818181818181818181818",
+          "revenue_error": {
+            "alpha": null,
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [
+            "alpha"
+          ],
+          "unresolved_cost": "4.000000"
+        },
+        "weighted": {
+          "classification_flips": [],
+          "conservation_error": "0.000000",
+          "customer_cost_delta": {
+            "alpha": "-2.397691",
+            "beta": "-1.120642",
+            "gamma": "-0.481667"
+          },
+          "idle_cost": "2.000000",
+          "margin_delta_percentage_points": {
+            "alpha": null,
+            "beta": "20.49187057654311844738663470",
+            "gamma": "8.01853528929967437555352826"
+          },
+          "normalized_l1": "0.1818181818181818181818181818",
+          "revenue_error": {
+            "alpha": null,
+            "beta": "0.000000",
+            "gamma": "0.000000"
+          },
+          "unknown_revenue_customers": [
+            "alpha"
+          ],
+          "unresolved_cost": "4.000000"
+        }
+      },
+      "missing_cost_amount_known_only_to_simulator": "0",
+      "missing_cost_windows": 0,
+      "rate": 0,
+      "synthetic_event_coverage": 1.0
+    }
+  ],
+  "seed": 502026,
+  "synthetic_only": true
+}

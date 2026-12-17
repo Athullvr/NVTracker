@@ -1,0 +1,944 @@
+{
+  "events": [
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e000",
+      "input": 8055,
+      "output": 335,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e001",
+      "input": 333,
+      "output": 4042,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e002",
+      "input": 6072,
+      "output": 527,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e003",
+      "input": 2073,
+      "output": 1506,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e004",
+      "input": 8023,
+      "output": 343,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e005",
+      "input": 343,
+      "output": 4002,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e006",
+      "input": 6096,
+      "output": 516,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e007",
+      "input": 2007,
+      "output": 1511,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e008",
+      "input": 8004,
+      "output": 345,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e009",
+      "input": 390,
+      "output": 4015,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e010",
+      "input": 6083,
+      "output": 523,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e011",
+      "input": 2008,
+      "output": 1525,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e012",
+      "input": 8053,
+      "output": 334,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e013",
+      "input": 375,
+      "output": 4047,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e014",
+      "input": 6099,
+      "output": 550,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e015",
+      "input": 2039,
+      "output": 1544,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e016",
+      "input": 8052,
+      "output": 348,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e017",
+      "input": 394,
+      "output": 4025,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e018",
+      "input": 6079,
+      "output": 539,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e019",
+      "input": 2036,
+      "output": 1501,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e020",
+      "input": 8007,
+      "output": 300,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e021",
+      "input": 356,
+      "output": 4046,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e022",
+      "input": 6025,
+      "output": 522,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e023",
+      "input": 2093,
+      "output": 1516,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e024",
+      "input": 8006,
+      "output": 320,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e025",
+      "input": 305,
+      "output": 4006,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e026",
+      "input": 6033,
+      "output": 535,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e027",
+      "input": 2081,
+      "output": 1534,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e028",
+      "input": 8052,
+      "output": 319,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e029",
+      "input": 346,
+      "output": 4039,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e030",
+      "input": 6019,
+      "output": 549,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e031",
+      "input": 2080,
+      "output": 1508,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e032",
+      "input": 8017,
+      "output": 306,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e033",
+      "input": 329,
+      "output": 4016,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e034",
+      "input": 6011,
+      "output": 510,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e035",
+      "input": 2064,
+      "output": 1502,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e036",
+      "input": 8001,
+      "output": 308,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e037",
+      "input": 339,
+      "output": 4018,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e038",
+      "input": 6094,
+      "output": 527,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e039",
+      "input": 2011,
+      "output": 1540,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e040",
+      "input": 8072,
+      "output": 336,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e041",
+      "input": 335,
+      "output": 4046,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e042",
+      "input": 6045,
+      "output": 500,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e043",
+      "input": 2055,
+      "output": 1528,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e044",
+      "input": 8025,
+      "output": 311,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e045",
+      "input": 378,
+      "output": 4013,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e046",
+      "input": 6011,
+      "output": 508,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e047",
+      "input": 2094,
+      "output": 1512,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e048",
+      "input": 8018,
+      "output": 320,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e049",
+      "input": 308,
+      "output": 4009,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e050",
+      "input": 6034,
+      "output": 528,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e051",
+      "input": 2030,
+      "output": 1505,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e052",
+      "input": 8091,
+      "output": 312,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e053",
+      "input": 335,
+      "output": 4046,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e054",
+      "input": 6094,
+      "output": 513,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e055",
+      "input": 2052,
+      "output": 1511,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "alpha",
+      "id": "e056",
+      "input": 8018,
+      "output": 327,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "alpha",
+      "id": "e057",
+      "input": 374,
+      "output": 4007,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "alpha",
+      "id": "e058",
+      "input": 6037,
+      "output": 542,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "alpha",
+      "id": "e059",
+      "input": 2082,
+      "output": 1505,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "beta",
+      "id": "e060",
+      "input": 8012,
+      "output": 320,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "beta",
+      "id": "e061",
+      "input": 355,
+      "output": 4014,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "beta",
+      "id": "e062",
+      "input": 6092,
+      "output": 526,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "beta",
+      "id": "e063",
+      "input": 2015,
+      "output": 1501,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "beta",
+      "id": "e064",
+      "input": 8071,
+      "output": 337,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "beta",
+      "id": "e065",
+      "input": 355,
+      "output": 4002,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "beta",
+      "id": "e066",
+      "input": 6046,
+      "output": 518,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "beta",
+      "id": "e067",
+      "input": 2044,
+      "output": 1535,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "beta",
+      "id": "e068",
+      "input": 8005,
+      "output": 321,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "beta",
+      "id": "e069",
+      "input": 324,
+      "output": 4018,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "beta",
+      "id": "e070",
+      "input": 6099,
+      "output": 510,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "beta",
+      "id": "e071",
+      "input": 2005,
+      "output": 1523,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "beta",
+      "id": "e072",
+      "input": 8076,
+      "output": 325,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "beta",
+      "id": "e073",
+      "input": 340,
+      "output": 4014,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "beta",
+      "id": "e074",
+      "input": 6088,
+      "output": 505,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "beta",
+      "id": "e075",
+      "input": 2090,
+      "output": 1538,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "beta",
+      "id": "e076",
+      "input": 8052,
+      "output": 320,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "beta",
+      "id": "e077",
+      "input": 397,
+      "output": 4036,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "beta",
+      "id": "e078",
+      "input": 6067,
+      "output": 537,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "beta",
+      "id": "e079",
+      "input": 2025,
+      "output": 1527,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "beta",
+      "id": "e080",
+      "input": 8091,
+      "output": 305,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "beta",
+      "id": "e081",
+      "input": 400,
+      "output": 4007,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "beta",
+      "id": "e082",
+      "input": 6089,
+      "output": 527,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "beta",
+      "id": "e083",
+      "input": 2040,
+      "output": 1533,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "beta",
+      "id": "e084",
+      "input": 8055,
+      "output": 322,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "gamma",
+      "id": "e085",
+      "input": 309,
+      "output": 4015,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "gamma",
+      "id": "e086",
+      "input": 6001,
+      "output": 500,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "gamma",
+      "id": "e087",
+      "input": 2064,
+      "output": 1533,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "gamma",
+      "id": "e088",
+      "input": 8068,
+      "output": 331,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "gamma",
+      "id": "e089",
+      "input": 338,
+      "output": 4026,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "gamma",
+      "id": "e090",
+      "input": 6060,
+      "output": 514,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "gamma",
+      "id": "e091",
+      "input": 2100,
+      "output": 1534,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "gamma",
+      "id": "e092",
+      "input": 8080,
+      "output": 319,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "gamma",
+      "id": "e093",
+      "input": 316,
+      "output": 4038,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "gamma",
+      "id": "e094",
+      "input": 6098,
+      "output": 507,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "gamma",
+      "id": "e095",
+      "input": 2089,
+      "output": 1543,
+      "window": 3,
+      "workload": "mixed"
+    },
+    {
+      "cached": 200,
+      "customer": "gamma",
+      "id": "e096",
+      "input": 8026,
+      "output": 342,
+      "window": 0,
+      "workload": "rag"
+    },
+    {
+      "cached": 0,
+      "customer": "gamma",
+      "id": "e097",
+      "input": 352,
+      "output": 4021,
+      "window": 1,
+      "workload": "decode"
+    },
+    {
+      "cached": 5000,
+      "customer": "gamma",
+      "id": "e098",
+      "input": 6073,
+      "output": 541,
+      "window": 2,
+      "workload": "cache"
+    },
+    {
+      "cached": 500,
+      "customer": "gamma",
+      "id": "e099",
+      "input": 2023,
+      "output": 1507,
+      "window": 3,
+      "workload": "mixed"
+    }
+  ],
+  "rates": {
+    "alpha": [
+      "40",
+      "80",
+      "10"
+    ],
+    "beta": [
+      "25",
+      "90",
+      "5"
+    ],
+    "gamma": [
+      "60",
+      "100",
+      "60"
+    ]
+  },
+  "seed": 502026,
+  "windows": [
+    {
+      "cost": "4.000000",
+      "id": 0
+    },
+    {
+      "cost": "5.000000",
+      "id": 1
+    },
+    {
+      "cost": "6.000000",
+      "id": 2
+    },
+    {
+      "cost": "7.000000",
+      "id": 3
+    },
+    {
+      "cost": "2.000000",
+      "id": 4
+    }
+  ]
+}

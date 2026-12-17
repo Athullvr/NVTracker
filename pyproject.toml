@@ -34,7 +34,7 @@ where = ["src"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 markers = ["stripe_live: tests requiring real Stripe test-mode credentials"]
 
 [tool.ruff]
