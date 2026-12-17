@@ -57,3 +57,12 @@ def allocate(cost, events, method):
 def profit(revenue_value, cost):
     p = money(revenue_value - cost)
     return p, (p / revenue_value * 100 if revenue_value else None)
+
+
+def billable_quantities(events):
+    """Independent known-cache token quantities; reject unknown cache."""
+    if any(event['cached'] is None for event in events):
+        return None
+    return {'input_tokens': sum(e['input'] - e['cached'] for e in events),
+            'output_tokens': sum(e['output'] for e in events),
+            'cached_tokens': sum(e['cached'] for e in events)}
