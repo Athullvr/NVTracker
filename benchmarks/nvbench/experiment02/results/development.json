@@ -1,0 +1,206 @@
+{
+  "samples": {
+    "break_even": [
+      {
+        "cost": 4.617345,
+        "revenue_at_base_rates": 4.97107
+      },
+      {
+        "cost": 4.773229,
+        "revenue_at_base_rates": 4.69077
+      },
+      {
+        "cost": 4.50355,
+        "revenue_at_base_rates": 5.01859
+      },
+      {
+        "cost": 4.423805,
+        "revenue_at_base_rates": 4.80263
+      },
+      {
+        "cost": 4.813991,
+        "revenue_at_base_rates": 4.8348
+      },
+      {
+        "cost": 4.462698,
+        "revenue_at_base_rates": 4.58548
+      },
+      {
+        "cost": 4.554898,
+        "revenue_at_base_rates": 4.74529
+      },
+      {
+        "cost": 4.100393,
+        "revenue_at_base_rates": 4.45655
+      }
+    ],
+    "high_loss": [
+      {
+        "cost": 1.181101,
+        "revenue_at_base_rates": 1.16827
+      },
+      {
+        "cost": 1.224239,
+        "revenue_at_base_rates": 1.2693
+      },
+      {
+        "cost": 1.124794,
+        "revenue_at_base_rates": 1.25939
+      },
+      {
+        "cost": 1.030462,
+        "revenue_at_base_rates": 1.13631
+      },
+      {
+        "cost": 1.076747,
+        "revenue_at_base_rates": 1.07573
+      },
+      {
+        "cost": 1.25076,
+        "revenue_at_base_rates": 1.26217
+      },
+      {
+        "cost": 0.959557,
+        "revenue_at_base_rates": 1.05417
+      },
+      {
+        "cost": 1.35888,
+        "revenue_at_base_rates": 1.47122
+      }
+    ],
+    "high_profit": [
+      {
+        "cost": 5.169588,
+        "revenue_at_base_rates": 5.25556
+      },
+      {
+        "cost": 4.979786,
+        "revenue_at_base_rates": 5.04736
+      },
+      {
+        "cost": 6.000129,
+        "revenue_at_base_rates": 6.7355
+      },
+      {
+        "cost": 5.630646,
+        "revenue_at_base_rates": 6.22602
+      },
+      {
+        "cost": 5.024362,
+        "revenue_at_base_rates": 5.06193
+      },
+      {
+        "cost": 5.222009,
+        "revenue_at_base_rates": 5.42638
+      },
+      {
+        "cost": 5.29373,
+        "revenue_at_base_rates": 5.61844
+      },
+      {
+        "cost": 4.988373,
+        "revenue_at_base_rates": 5.50708
+      }
+    ],
+    "marginal_loss": [
+      {
+        "cost": 1.368795,
+        "revenue_at_base_rates": 1.31545
+      },
+      {
+        "cost": 1.491539,
+        "revenue_at_base_rates": 1.48947
+      },
+      {
+        "cost": 1.884437,
+        "revenue_at_base_rates": 2.12019
+      },
+      {
+        "cost": 1.902041,
+        "revenue_at_base_rates": 2.03148
+      },
+      {
+        "cost": 1.844682,
+        "revenue_at_base_rates": 1.69062
+      },
+      {
+        "cost": 1.695554,
+        "revenue_at_base_rates": 1.7668
+      },
+      {
+        "cost": 1.957493,
+        "revenue_at_base_rates": 2.00107
+      },
+      {
+        "cost": 1.897759,
+        "revenue_at_base_rates": 1.90921
+      }
+    ],
+    "marginal_profit": [
+      {
+        "cost": 7.663171,
+        "revenue_at_base_rates": 7.85669
+      },
+      {
+        "cost": 7.531207,
+        "revenue_at_base_rates": 7.69036
+      },
+      {
+        "cost": 6.48709,
+        "revenue_at_base_rates": 7.31903
+      },
+      {
+        "cost": 7.013046,
+        "revenue_at_base_rates": 7.69177
+      },
+      {
+        "cost": 7.240218,
+        "revenue_at_base_rates": 7.04869
+      },
+      {
+        "cost": 7.368979,
+        "revenue_at_base_rates": 7.69404
+      },
+      {
+        "cost": 7.234322,
+        "revenue_at_base_rates": 7.67027
+      },
+      {
+        "cost": 7.654595,
+        "revenue_at_base_rates": 8.20805
+      }
+    ]
+  },
+  "seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008
+  ],
+  "summary": {
+    "break_even": {
+      "mean_base_revenue": 4.7631475,
+      "mean_cost": 4.531238625
+    },
+    "high_loss": {
+      "mean_base_revenue": 1.21207,
+      "mean_cost": 1.1508175
+    },
+    "high_profit": {
+      "mean_base_revenue": 5.60978375,
+      "mean_cost": 5.288577875
+    },
+    "marginal_loss": {
+      "mean_base_revenue": 1.79053625,
+      "mean_cost": 1.7552875
+    },
+    "marginal_profit": {
+      "mean_base_revenue": 7.6473625,
+      "mean_cost": 7.2740785
+    }
+  }
+}

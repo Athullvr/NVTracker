@@ -1,0 +1,1115 @@
+{
+  "references": {
+    "3101": {
+      "break_even": {
+        "cost": "4.089504",
+        "decision": "break_even",
+        "margin": "2.167363380128044722353665054",
+        "profit": "0.090598",
+        "revenue": "4.180102"
+      },
+      "high_loss": {
+        "cost": "0.871930",
+        "decision": "unprofitable",
+        "margin": "-133.1263903148528405201916496",
+        "profit": "-0.497914",
+        "revenue": "0.374016"
+      },
+      "high_profit": {
+        "cost": "6.137215",
+        "decision": "profitable",
+        "margin": "48.89390022560175178611101951",
+        "profit": "5.871557",
+        "revenue": "12.008772"
+      },
+      "marginal_loss": {
+        "cost": "1.710372",
+        "decision": "break_even",
+        "margin": "-2.755038407607265544176858831",
+        "profit": "-0.045858",
+        "revenue": "1.664514"
+      },
+      "marginal_profit": {
+        "cost": "7.190979",
+        "decision": "profitable",
+        "margin": "6.402925454027185011929073749",
+        "profit": "0.491931",
+        "revenue": "7.682910"
+      }
+    },
+    "3102": {
+      "break_even": {
+        "cost": "3.694000",
+        "decision": "break_even",
+        "margin": "-1.221203403378004199556479048",
+        "profit": "-0.044567",
+        "revenue": "3.649433"
+      },
+      "high_loss": {
+        "cost": "1.501923",
+        "decision": "unprofitable",
+        "margin": "-140.9847507557232801278471995",
+        "profit": "-0.878679",
+        "revenue": "0.623244"
+      },
+      "high_profit": {
+        "cost": "5.045018",
+        "decision": "profitable",
+        "margin": "47.07487163735181016930945175",
+        "profit": "4.487350",
+        "revenue": "9.532368"
+      },
+      "marginal_loss": {
+        "cost": "1.965483",
+        "decision": "unprofitable",
+        "margin": "-7.338159906024368785541908118",
+        "profit": "-0.134370",
+        "revenue": "1.831113"
+      },
+      "marginal_profit": {
+        "cost": "7.793576",
+        "decision": "profitable",
+        "margin": "4.699893493830345821008494815",
+        "profit": "0.384354",
+        "revenue": "8.177930"
+      }
+    },
+    "3103": {
+      "break_even": {
+        "cost": "4.459219",
+        "decision": "break_even",
+        "margin": "1.344057593302610415555855459",
+        "profit": "0.060751",
+        "revenue": "4.519970"
+      },
+      "high_loss": {
+        "cost": "1.056955",
+        "decision": "unprofitable",
+        "margin": "-119.7850298604295243957213914",
+        "profit": "-0.576051",
+        "revenue": "0.480904"
+      },
+      "high_profit": {
+        "cost": "6.003960",
+        "decision": "profitable",
+        "margin": "48.82393133019114951557999476",
+        "profit": "5.728008",
+        "revenue": "11.731968"
+      },
+      "marginal_loss": {
+        "cost": "1.524572",
+        "decision": "break_even",
+        "margin": "-1.323624801948086472921385353",
+        "profit": "-0.019916",
+        "revenue": "1.504656"
+      },
+      "marginal_profit": {
+        "cost": "6.955294",
+        "decision": "profitable",
+        "margin": "6.298495719955488614839104276",
+        "profit": "0.467526",
+        "revenue": "7.422820"
+      }
+    },
+    "3104": {
+      "break_even": {
+        "cost": "4.738336",
+        "decision": "break_even",
+        "margin": "0.1487336984031252199501242679",
+        "profit": "0.007058",
+        "revenue": "4.745394"
+      },
+      "high_loss": {
+        "cost": "0.473318",
+        "decision": "unprofitable",
+        "margin": "-144.3915485976289809574951464",
+        "profit": "-0.279646",
+        "revenue": "0.193672"
+      },
+      "high_profit": {
+        "cost": "5.604272",
+        "decision": "profitable",
+        "margin": "45.86986022854482567444484045",
+        "profit": "4.749058",
+        "revenue": "10.353330"
+      },
+      "marginal_loss": {
+        "cost": "1.794582",
+        "decision": "unprofitable",
+        "margin": "-6.589476722741632855974469586",
+        "profit": "-0.110943",
+        "revenue": "1.683639"
+      },
+      "marginal_profit": {
+        "cost": "7.389492",
+        "decision": "profitable",
+        "margin": "5.673485278818475992315498567",
+        "profit": "0.444458",
+        "revenue": "7.833950"
+      }
+    },
+    "3105": {
+      "break_even": {
+        "cost": "4.480539",
+        "decision": "profitable",
+        "margin": "6.701503632581412927367112488",
+        "profit": "0.321831",
+        "revenue": "4.802370"
+      },
+      "high_loss": {
+        "cost": "1.291709",
+        "decision": "unprofitable",
+        "margin": "-124.6669240830411309623198085",
+        "profit": "-0.716765",
+        "revenue": "0.574944"
+      },
+      "high_profit": {
+        "cost": "6.241689",
+        "decision": "profitable",
+        "margin": "51.60626064141569207580874759",
+        "profit": "6.656031",
+        "revenue": "12.897720"
+      },
+      "marginal_loss": {
+        "cost": "1.688782",
+        "decision": "break_even",
+        "margin": "3.193257849867697570863198830",
+        "profit": "0.055706",
+        "revenue": "1.744488"
+      },
+      "marginal_profit": {
+        "cost": "6.297281",
+        "decision": "profitable",
+        "margin": "12.25185117061982515251081998",
+        "profit": "0.879259",
+        "revenue": "7.176540"
+      }
+    },
+    "3106": {
+      "break_even": {
+        "cost": "4.414838",
+        "decision": "break_even",
+        "margin": "-0.8380486082354018720705357769",
+        "profit": "-0.036691",
+        "revenue": "4.378147"
+      },
+      "high_loss": {
+        "cost": "1.172527",
+        "decision": "unprofitable",
+        "margin": "-149.8629780850175166429417731",
+        "profit": "-0.703259",
+        "revenue": "0.469268"
+      },
+      "high_profit": {
+        "cost": "5.334326",
+        "decision": "profitable",
+        "margin": "45.42039179911184125037166912",
+        "profit": "4.439152",
+        "revenue": "9.773478"
+      },
+      "marginal_loss": {
+        "cost": "2.109273",
+        "decision": "unprofitable",
+        "margin": "-15.74600415182988362694112863",
+        "profit": "-0.286944",
+        "revenue": "1.822329"
+      },
+      "marginal_profit": {
+        "cost": "6.969036",
+        "decision": "profitable",
+        "margin": "2.921181154352992307842323305",
+        "profit": "0.209704",
+        "revenue": "7.178740"
+      }
+    },
+    "3107": {
+      "break_even": {
+        "cost": "4.367940",
+        "decision": "profitable",
+        "margin": "6.264002650739339959037149837",
+        "profit": "0.291892",
+        "revenue": "4.659832"
+      },
+      "high_loss": {
+        "cost": "1.069071",
+        "decision": "unprofitable",
+        "margin": "-116.7463445490596793421404764",
+        "profit": "-0.575835",
+        "revenue": "0.493236"
+      },
+      "high_profit": {
+        "cost": "5.857498",
+        "decision": "profitable",
+        "margin": "48.52184932957540508023387742",
+        "profit": "5.521112",
+        "revenue": "11.378610"
+      },
+      "marginal_loss": {
+        "cost": "1.458867",
+        "decision": "break_even",
+        "margin": "-4.683638586792729026202715852",
+        "profit": "-0.065271",
+        "revenue": "1.393596"
+      },
+      "marginal_profit": {
+        "cost": "7.246624",
+        "decision": "profitable",
+        "margin": "10.78442863122645458350774383",
+        "profit": "0.875976",
+        "revenue": "8.122600"
+      }
+    },
+    "3108": {
+      "break_even": {
+        "cost": "4.022796",
+        "decision": "profitable",
+        "margin": "5.719173258417328302580163274",
+        "profit": "0.244027",
+        "revenue": "4.266823"
+      },
+      "high_loss": {
+        "cost": "1.077993",
+        "decision": "unprofitable",
+        "margin": "-108.1115778743909125307922191",
+        "profit": "-0.560005",
+        "revenue": "0.517988"
+      },
+      "high_profit": {
+        "cost": "5.939691",
+        "decision": "profitable",
+        "margin": "51.24006895702499692156138407",
+        "profit": "6.241809",
+        "revenue": "12.181500"
+      },
+      "marginal_loss": {
+        "cost": "1.882426",
+        "decision": "break_even",
+        "margin": "1.116469154479744494873087914",
+        "profit": "0.021254",
+        "revenue": "1.903680"
+      },
+      "marginal_profit": {
+        "cost": "7.077094",
+        "decision": "profitable",
+        "margin": "12.23036340140340259398803958",
+        "profit": "0.986166",
+        "revenue": "8.063260"
+      }
+    },
+    "3109": {
+      "break_even": {
+        "cost": "4.012371",
+        "decision": "profitable",
+        "margin": "6.462380932398976123536570014",
+        "profit": "0.277209",
+        "revenue": "4.289580"
+      },
+      "high_loss": {
+        "cost": "0.955364",
+        "decision": "unprofitable",
+        "margin": "-127.0049613169350086490391013",
+        "profit": "-0.534508",
+        "revenue": "0.420856"
+      },
+      "high_profit": {
+        "cost": "5.861458",
+        "decision": "profitable",
+        "margin": "50.95000270293656065632320628",
+        "profit": "6.088508",
+        "revenue": "11.949966"
+      },
+      "marginal_loss": {
+        "cost": "1.768441",
+        "decision": "break_even",
+        "margin": "4.927280517694545380257868827",
+        "profit": "0.091652",
+        "revenue": "1.860093"
+      },
+      "marginal_profit": {
+        "cost": "7.402366",
+        "decision": "profitable",
+        "margin": "11.85749769592935612239794813",
+        "profit": "0.995814",
+        "revenue": "8.398180"
+      }
+    },
+    "3110": {
+      "break_even": {
+        "cost": "4.517013",
+        "decision": "unprofitable",
+        "margin": "-6.628838756980899399981398432",
+        "profit": "-0.280811",
+        "revenue": "4.236202"
+      },
+      "high_loss": {
+        "cost": "0.776704",
+        "decision": "unprofitable",
+        "margin": "-148.8383119962067330488383120",
+        "profit": "-0.464572",
+        "revenue": "0.312132"
+      },
+      "high_profit": {
+        "cost": "6.338697",
+        "decision": "profitable",
+        "margin": "43.17304299367853930795281927",
+        "profit": "4.815687",
+        "revenue": "11.154384"
+      },
+      "marginal_loss": {
+        "cost": "1.780144",
+        "decision": "unprofitable",
+        "margin": "-14.61256361126563240414529122",
+        "profit": "-0.226960",
+        "revenue": "1.553184"
+      },
+      "marginal_profit": {
+        "cost": "6.587442",
+        "decision": "break_even",
+        "margin": "0.9031693213067207422963288344",
+        "profit": "0.060038",
+        "revenue": "6.647480"
+      }
+    },
+    "3111": {
+      "break_even": {
+        "cost": "5.051807",
+        "decision": "unprofitable",
+        "margin": "-5.047352131677686108516480089",
+        "profit": "-0.242731",
+        "revenue": "4.809076"
+      },
+      "high_loss": {
+        "cost": "1.046261",
+        "decision": "unprofitable",
+        "margin": "-156.1251517762719830793936783",
+        "profit": "-0.637765",
+        "revenue": "0.408496"
+      },
+      "high_profit": {
+        "cost": "4.715133",
+        "decision": "profitable",
+        "margin": "41.53956996158458384291040668",
+        "profit": "3.350379",
+        "revenue": "8.065512"
+      },
+      "marginal_loss": {
+        "cost": "2.164743",
+        "decision": "unprofitable",
+        "margin": "-13.38286107562565700467150945",
+        "profit": "-0.255510",
+        "revenue": "1.909233"
+      },
+      "marginal_profit": {
+        "cost": "7.022056",
+        "decision": "unprofitable",
+        "margin": "-1.473771219077263669298142938",
+        "profit": "-0.101986",
+        "revenue": "6.920070"
+      }
+    },
+    "3112": {
+      "break_even": {
+        "cost": "4.411129",
+        "decision": "break_even",
+        "margin": "0.4721287240633800941956032124",
+        "profit": "0.020925",
+        "revenue": "4.432054"
+      },
+      "high_loss": {
+        "cost": "0.913406",
+        "decision": "unprofitable",
+        "margin": "-144.7628490272790610429283456",
+        "profit": "-0.540226",
+        "revenue": "0.373180"
+      },
+      "high_profit": {
+        "cost": "5.851369",
+        "decision": "profitable",
+        "margin": "47.56913922934093609035424396",
+        "profit": "5.308793",
+        "revenue": "11.160162"
+      },
+      "marginal_loss": {
+        "cost": "1.597885",
+        "decision": "break_even",
+        "margin": "-6.515228174305584719364168978",
+        "profit": "-0.097738",
+        "revenue": "1.500147"
+      },
+      "marginal_profit": {
+        "cost": "7.226211",
+        "decision": "profitable",
+        "margin": "6.139207622946773937959645974",
+        "profit": "0.472649",
+        "revenue": "7.698860"
+      }
+    },
+    "3113": {
+      "break_even": {
+        "cost": "4.459983",
+        "decision": "unprofitable",
+        "margin": "-4.435309572258504134108561621",
+        "profit": "-0.189413",
+        "revenue": "4.270570"
+      },
+      "high_loss": {
+        "cost": "1.153950",
+        "decision": "unprofitable",
+        "margin": "-165.7523835843581594583390908",
+        "profit": "-0.719730",
+        "revenue": "0.434220"
+      },
+      "high_profit": {
+        "cost": "5.492266",
+        "decision": "profitable",
+        "margin": "42.62469488199875351605208489",
+        "profit": "4.080260",
+        "revenue": "9.572526"
+      },
+      "marginal_loss": {
+        "cost": "1.677029",
+        "decision": "unprofitable",
+        "margin": "-9.229363367306529940182163030",
+        "profit": "-0.141701",
+        "revenue": "1.535328"
+      },
+      "marginal_profit": {
+        "cost": "7.216772",
+        "decision": "break_even",
+        "margin": "-0.05479132988207109008681763859",
+        "profit": "-0.003952",
+        "revenue": "7.212820"
+      }
+    },
+    "3114": {
+      "break_even": {
+        "cost": "4.599999",
+        "decision": "break_even",
+        "margin": "-0.7539242566877622066691227266",
+        "profit": "-0.034421",
+        "revenue": "4.565578"
+      },
+      "high_loss": {
+        "cost": "1.258520",
+        "decision": "unprofitable",
+        "margin": "-143.8595267437083885569015897",
+        "profit": "-0.742436",
+        "revenue": "0.516084"
+      },
+      "high_profit": {
+        "cost": "5.030136",
+        "decision": "profitable",
+        "margin": "45.62164455159825881537955606",
+        "profit": "4.220118",
+        "revenue": "9.250254"
+      },
+      "marginal_loss": {
+        "cost": "1.703173",
+        "decision": "unprofitable",
+        "margin": "-9.207578479764345904715005508",
+        "profit": "-0.143599",
+        "revenue": "1.559574"
+      },
+      "marginal_profit": {
+        "cost": "7.408172",
+        "decision": "profitable",
+        "margin": "2.454615719874278927499707028",
+        "profit": "0.186418",
+        "revenue": "7.594590"
+      }
+    },
+    "3115": {
+      "break_even": {
+        "cost": "4.996789",
+        "decision": "unprofitable",
+        "margin": "-15.56940863987773225528757575",
+        "profit": "-0.673163",
+        "revenue": "4.323626"
+      },
+      "high_loss": {
+        "cost": "0.992471",
+        "decision": "unprofitable",
+        "margin": "-193.8078011580954185366315765",
+        "profit": "-0.654675",
+        "revenue": "0.337796"
+      },
+      "high_profit": {
+        "cost": "3.887758",
+        "decision": "profitable",
+        "margin": "39.07582554417543994912640140",
+        "profit": "2.493548",
+        "revenue": "6.381306"
+      },
+      "marginal_loss": {
+        "cost": "1.918530",
+        "decision": "unprofitable",
+        "margin": "-19.71672788129977198953173614",
+        "profit": "-0.315972",
+        "revenue": "1.602558"
+      },
+      "marginal_profit": {
+        "cost": "8.204452",
+        "decision": "unprofitable",
+        "margin": "-8.514880295000310819014716950",
+        "profit": "-0.643782",
+        "revenue": "7.560670"
+      }
+    },
+    "3116": {
+      "break_even": {
+        "cost": "4.238537",
+        "decision": "profitable",
+        "margin": "3.874470248291311901885459102",
+        "profit": "0.170840",
+        "revenue": "4.409377"
+      },
+      "high_loss": {
+        "cost": "0.455825",
+        "decision": "unprofitable",
+        "margin": "-109.3898719291476030354813222",
+        "profit": "-0.238133",
+        "revenue": "0.217692"
+      },
+      "high_profit": {
+        "cost": "6.194637",
+        "decision": "profitable",
+        "margin": "48.03869167599005304138677634",
+        "profit": "5.726997",
+        "revenue": "11.921634"
+      },
+      "marginal_loss": {
+        "cost": "2.303422",
+        "decision": "unprofitable",
+        "margin": "-7.297102158125928720822444882",
+        "profit": "-0.156652",
+        "revenue": "2.146770"
+      },
+      "marginal_profit": {
+        "cost": "6.807579",
+        "decision": "profitable",
+        "margin": "5.931348299391169049389096316",
+        "profit": "0.429241",
+        "revenue": "7.236820"
+      }
+    },
+    "3117": {
+      "break_even": {
+        "cost": "4.921235",
+        "decision": "break_even",
+        "margin": "-1.337254293088515645881406686",
+        "profit": "-0.064941",
+        "revenue": "4.856294"
+      },
+      "high_loss": {
+        "cost": "0.983856",
+        "decision": "unprofitable",
+        "margin": "-140.6881164866134335368717708",
+        "profit": "-0.575088",
+        "revenue": "0.408768"
+      },
+      "high_profit": {
+        "cost": "5.064913",
+        "decision": "profitable",
+        "margin": "44.41027785460595923277182908",
+        "profit": "4.046327",
+        "revenue": "9.111240"
+      },
+      "marginal_loss": {
+        "cost": "1.569660",
+        "decision": "unprofitable",
+        "margin": "-12.92623600076835250977167412",
+        "profit": "-0.179673",
+        "revenue": "1.389987"
+      },
+      "marginal_profit": {
+        "cost": "7.460336",
+        "decision": "profitable",
+        "margin": "1.453222109942076654315850654",
+        "profit": "0.110014",
+        "revenue": "7.570350"
+      }
+    },
+    "3118": {
+      "break_even": {
+        "cost": "4.870603",
+        "decision": "profitable",
+        "margin": "5.130813670379157073794024955",
+        "profit": "0.263417",
+        "revenue": "5.134020"
+      },
+      "high_loss": {
+        "cost": "0.798462",
+        "decision": "unprofitable",
+        "margin": "-129.2797087133307298247226115",
+        "profit": "-0.450214",
+        "revenue": "0.348248"
+      },
+      "high_profit": {
+        "cost": "5.033503",
+        "decision": "profitable",
+        "margin": "48.73081468199475360758231432",
+        "profit": "4.784291",
+        "revenue": "9.817794"
+      },
+      "marginal_loss": {
+        "cost": "2.139019",
+        "decision": "break_even",
+        "margin": "-2.136149763976389044073338739",
+        "profit": "-0.044737",
+        "revenue": "2.094282"
+      },
+      "marginal_profit": {
+        "cost": "7.158413",
+        "decision": "profitable",
+        "margin": "8.753185105116435588538592830",
+        "profit": "0.686697",
+        "revenue": "7.845110"
+      }
+    },
+    "3119": {
+      "break_even": {
+        "cost": "4.452027",
+        "decision": "unprofitable",
+        "margin": "-2.395940066998554459612843575",
+        "profit": "-0.104172",
+        "revenue": "4.347855"
+      },
+      "high_loss": {
+        "cost": "1.057465",
+        "decision": "unprofitable",
+        "margin": "-138.3438666402207035828269532",
+        "profit": "-0.613793",
+        "revenue": "0.443672"
+      },
+      "high_profit": {
+        "cost": "5.595181",
+        "decision": "profitable",
+        "margin": "47.07382088165824321039154646",
+        "profit": "4.976489",
+        "revenue": "10.571670"
+      },
+      "marginal_loss": {
+        "cost": "1.903444",
+        "decision": "break_even",
+        "margin": "-5.433750649459992710538589279",
+        "profit": "-0.098098",
+        "revenue": "1.805346"
+      },
+      "marginal_profit": {
+        "cost": "6.991883",
+        "decision": "break_even",
+        "margin": "1.291017078125683823851211224",
+        "profit": "0.091447",
+        "revenue": "7.083330"
+      }
+    },
+    "3120": {
+      "break_even": {
+        "cost": "4.561391",
+        "decision": "unprofitable",
+        "margin": "-8.580789108287972227029371430",
+        "profit": "-0.360472",
+        "revenue": "4.200919"
+      },
+      "high_loss": {
+        "cost": "0.592114",
+        "decision": "unprofitable",
+        "margin": "-173.6859134357609037291770666",
+        "profit": "-0.375766",
+        "revenue": "0.216348"
+      },
+      "high_profit": {
+        "cost": "5.511836",
+        "decision": "profitable",
+        "margin": "41.61297061112869553647963194",
+        "profit": "3.928336",
+        "revenue": "9.440172"
+      },
+      "marginal_loss": {
+        "cost": "1.958363",
+        "decision": "unprofitable",
+        "margin": "-19.30122422523405022637445112",
+        "profit": "-0.316835",
+        "revenue": "1.641528"
+      },
+      "marginal_profit": {
+        "cost": "7.376296",
+        "decision": "unprofitable",
+        "margin": "-2.659720898125171359421253996",
+        "profit": "-0.191106",
+        "revenue": "7.185190"
+      }
+    },
+    "3121": {
+      "break_even": {
+        "cost": "4.337108",
+        "decision": "break_even",
+        "margin": "0.4061042625906673405601598055",
+        "profit": "0.017685",
+        "revenue": "4.354793"
+      },
+      "high_loss": {
+        "cost": "1.453820",
+        "decision": "unprofitable",
+        "margin": "-132.5799412558952076840872587",
+        "profit": "-0.828736",
+        "revenue": "0.625084"
+      },
+      "high_profit": {
+        "cost": "5.269076",
+        "decision": "profitable",
+        "margin": "47.15967016236158069030196875",
+        "profit": "4.702618",
+        "revenue": "9.971694"
+      },
+      "marginal_loss": {
+        "cost": "1.565923",
+        "decision": "unprofitable",
+        "margin": "-7.975998637477236699026582295",
+        "profit": "-0.115672",
+        "revenue": "1.450251"
+      },
+      "marginal_profit": {
+        "cost": "7.374073",
+        "decision": "profitable",
+        "margin": "5.111339301454456081294096604",
+        "profit": "0.397217",
+        "revenue": "7.771290"
+      }
+    },
+    "3122": {
+      "break_even": {
+        "cost": "5.053958",
+        "decision": "break_even",
+        "margin": "-1.641910602240363999318627513",
+        "profit": "-0.081641",
+        "revenue": "4.972317"
+      },
+      "high_loss": {
+        "cost": "1.047057",
+        "decision": "unprofitable",
+        "margin": "-140.9154287923132144237671876",
+        "profit": "-0.612441",
+        "revenue": "0.434616"
+      },
+      "high_profit": {
+        "cost": "4.950920",
+        "decision": "profitable",
+        "margin": "47.48547792487597208061846581",
+        "profit": "4.476796",
+        "revenue": "9.427716"
+      },
+      "marginal_loss": {
+        "cost": "1.931734",
+        "decision": "unprofitable",
+        "margin": "-11.26166910877037774275893211",
+        "profit": "-0.195526",
+        "revenue": "1.736208"
+      },
+      "marginal_profit": {
+        "cost": "7.016331",
+        "decision": "profitable",
+        "margin": "4.275201270449364161376538435",
+        "profit": "0.313359",
+        "revenue": "7.329690"
+      }
+    },
+    "3123": {
+      "break_even": {
+        "cost": "4.203849",
+        "decision": "break_even",
+        "margin": "-1.214862747090269131897285856",
+        "profit": "-0.050458",
+        "revenue": "4.153391"
+      },
+      "high_loss": {
+        "cost": "0.765632",
+        "decision": "unprofitable",
+        "margin": "-135.9071693555344663963419895",
+        "profit": "-0.441084",
+        "revenue": "0.324548"
+      },
+      "high_profit": {
+        "cost": "6.375826",
+        "decision": "profitable",
+        "margin": "46.85363428200851398672805006",
+        "profit": "5.620904",
+        "revenue": "11.996730"
+      },
+      "marginal_loss": {
+        "cost": "1.424869",
+        "decision": "break_even",
+        "margin": "-6.192920715411090094158926913",
+        "profit": "-0.083095",
+        "revenue": "1.341774"
+      },
+      "marginal_profit": {
+        "cost": "7.229824",
+        "decision": "profitable",
+        "margin": "5.214831945607983648832724360",
+        "profit": "0.397766",
+        "revenue": "7.627590"
+      }
+    },
+    "3124": {
+      "break_even": {
+        "cost": "4.704372",
+        "decision": "break_even",
+        "margin": "-2.131678224681911248424129046",
+        "profit": "-0.098189",
+        "revenue": "4.606183"
+      },
+      "high_loss": {
+        "cost": "0.873100",
+        "decision": "unprofitable",
+        "margin": "-142.4631209455256376077490447",
+        "profit": "-0.513004",
+        "revenue": "0.360096"
+      },
+      "high_profit": {
+        "cost": "5.467150",
+        "decision": "profitable",
+        "margin": "44.29946605569941323996032299",
+        "profit": "4.348106",
+        "revenue": "9.815256"
+      },
+      "marginal_loss": {
+        "cost": "1.812475",
+        "decision": "unprofitable",
+        "margin": "-12.62953351776868029300860781",
+        "profit": "-0.203239",
+        "revenue": "1.609236"
+      },
+      "marginal_profit": {
+        "cost": "7.142903",
+        "decision": "profitable",
+        "margin": "3.012939930480121659787095373",
+        "profit": "0.221897",
+        "revenue": "7.364800"
+      }
+    },
+    "3125": {
+      "break_even": {
+        "cost": "4.151214",
+        "decision": "break_even",
+        "margin": "0.3109628513581240695909358015",
+        "profit": "0.012949",
+        "revenue": "4.164163"
+      },
+      "high_loss": {
+        "cost": "0.663556",
+        "decision": "unprofitable",
+        "margin": "-139.1158325645756457564575646",
+        "profit": "-0.386052",
+        "revenue": "0.277504"
+      },
+      "high_profit": {
+        "cost": "6.062403",
+        "decision": "profitable",
+        "margin": "47.02450796886485488895809674",
+        "profit": "5.381385",
+        "revenue": "11.443788"
+      },
+      "marginal_loss": {
+        "cost": "1.779822",
+        "decision": "break_even",
+        "margin": "-5.168608639697084115529225320",
+        "profit": "-0.087471",
+        "revenue": "1.692351"
+      },
+      "marginal_profit": {
+        "cost": "7.343005",
+        "decision": "profitable",
+        "margin": "5.358645764728172120065422741",
+        "profit": "0.415765",
+        "revenue": "7.758770"
+      }
+    },
+    "3126": {
+      "break_even": {
+        "cost": "4.124494",
+        "decision": "unprofitable",
+        "margin": "-10.69638041499192689546188464",
+        "profit": "-0.398542",
+        "revenue": "3.725952"
+      },
+      "high_loss": {
+        "cost": "0.987553",
+        "decision": "unprofitable",
+        "margin": "-172.6992323410835588446457171",
+        "profit": "-0.625413",
+        "revenue": "0.362140"
+      },
+      "high_profit": {
+        "cost": "5.513434",
+        "decision": "profitable",
+        "margin": "39.85943945948658206418705918",
+        "profit": "3.654146",
+        "revenue": "9.167580"
+      },
+      "marginal_loss": {
+        "cost": "2.112849",
+        "decision": "unprofitable",
+        "margin": "-20.86130560131795716639209226",
+        "profit": "-0.364689",
+        "revenue": "1.748160"
+      },
+      "marginal_profit": {
+        "cost": "7.261670",
+        "decision": "unprofitable",
+        "margin": "-4.847125885797781101825595297",
+        "profit": "-0.335710",
+        "revenue": "6.925960"
+      }
+    },
+    "3127": {
+      "break_even": {
+        "cost": "4.947510",
+        "decision": "break_even",
+        "margin": "-0.7160545850394975098400251612",
+        "profit": "-0.035175",
+        "revenue": "4.912335"
+      },
+      "high_loss": {
+        "cost": "1.369433",
+        "decision": "unprofitable",
+        "margin": "-148.2709921173049449951775601",
+        "profit": "-0.817845",
+        "revenue": "0.551588"
+      },
+      "high_profit": {
+        "cost": "5.236013",
+        "decision": "profitable",
+        "margin": "47.08817961355873146954030899",
+        "profit": "4.659721",
+        "revenue": "9.895734"
+      },
+      "marginal_loss": {
+        "cost": "1.419796",
+        "decision": "break_even",
+        "margin": "-5.853890204797063101711127961",
+        "profit": "-0.078517",
+        "revenue": "1.341279"
+      },
+      "marginal_profit": {
+        "cost": "7.027248",
+        "decision": "profitable",
+        "margin": "4.056490942553342544604579786",
+        "profit": "0.297112",
+        "revenue": "7.324360"
+      }
+    },
+    "3128": {
+      "break_even": {
+        "cost": "4.578896",
+        "decision": "profitable",
+        "margin": "2.874422408921756453832591494",
+        "profit": "0.135512",
+        "revenue": "4.714408"
+      },
+      "high_loss": {
+        "cost": "0.711025",
+        "decision": "unprofitable",
+        "margin": "-124.9822804996899087445734030",
+        "profit": "-0.394989",
+        "revenue": "0.316036"
+      },
+      "high_profit": {
+        "cost": "5.894644",
+        "decision": "profitable",
+        "margin": "46.97870079087910215802074963",
+        "profit": "5.222858",
+        "revenue": "11.117502"
+      },
+      "marginal_loss": {
+        "cost": "1.537754",
+        "decision": "unprofitable",
+        "margin": "-9.600407681808624750989804391",
+        "profit": "-0.134699",
+        "revenue": "1.403055"
+      },
+      "marginal_profit": {
+        "cost": "7.277681",
+        "decision": "profitable",
+        "margin": "5.468334140832117755404504934",
+        "profit": "0.420989",
+        "revenue": "7.698670"
+      }
+    },
+    "3129": {
+      "break_even": {
+        "cost": "4.315717",
+        "decision": "break_even",
+        "margin": "2.115895937565987080537635799",
+        "profit": "0.093290",
+        "revenue": "4.409007"
+      },
+      "high_loss": {
+        "cost": "1.083304",
+        "decision": "unprofitable",
+        "margin": "-124.9329335647782862553258640",
+        "profit": "-0.601692",
+        "revenue": "0.481612"
+      },
+      "high_profit": {
+        "cost": "5.980824",
+        "decision": "profitable",
+        "margin": "48.28594107484708409207638792",
+        "profit": "5.584356",
+        "revenue": "11.565180"
+      },
+      "marginal_loss": {
+        "cost": "1.659393",
+        "decision": "break_even",
+        "margin": "-4.533368106542087866606947460",
+        "profit": "-0.071964",
+        "revenue": "1.587429"
+      },
+      "marginal_profit": {
+        "cost": "6.960762",
+        "decision": "profitable",
+        "margin": "8.831600537520333828417851333",
+        "profit": "0.674298",
+        "revenue": "7.635060"
+      }
+    },
+    "3130": {
+      "break_even": {
+        "cost": "4.074503",
+        "decision": "break_even",
+        "margin": "0.4916920576090280063966613882",
+        "profit": "0.020133",
+        "revenue": "4.094636"
+      },
+      "high_loss": {
+        "cost": "1.195472",
+        "decision": "unprofitable",
+        "margin": "-147.8998009289980092899800929",
+        "profit": "-0.713232",
+        "revenue": "0.482240"
+      },
+      "high_profit": {
+        "cost": "6.391541",
+        "decision": "profitable",
+        "margin": "47.00372957357823481222782736",
+        "profit": "5.668819",
+        "revenue": "12.060360"
+      },
+      "marginal_loss": {
+        "cost": "1.788042",
+        "decision": "break_even",
+        "margin": "-3.534508665600077822769066144",
+        "profit": "-0.061041",
+        "revenue": "1.727001"
+      },
+      "marginal_profit": {
+        "cost": "6.550442",
+        "decision": "profitable",
+        "margin": "7.388067298176162872896931995",
+        "profit": "0.522558",
+        "revenue": "7.073000"
+      }
+    }
+  },
+  "synthetic_only": true
+}
