@@ -1,0 +1,309 @@
+{
+  "results": [
+    {
+      "dataset_sha256": "4f0d89d7f31009510125f1050008c44c87a36f2d1f2bc5ec15119b87c0d71ec0",
+      "methods": {
+        "bounds": {
+          "costs": {
+            "alpha": "5.019587",
+            "beta": "7.174277",
+            "delta": "1.096723",
+            "gamma": "3.101670"
+          },
+          "idle": "2.000000",
+          "unresolved": "3.607743"
+        },
+        "request": {
+          "costs": {
+            "alpha": "9.500976",
+            "beta": "6.220273",
+            "delta": "1.409356",
+            "gamma": "2.869395"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "request_coverage": {
+          "costs": {
+            "alpha": "4.874858",
+            "beta": "6.977820",
+            "delta": "1.076158",
+            "gamma": "3.014014"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.057150"
+        },
+        "token": {
+          "costs": {
+            "alpha": "5.494692",
+            "beta": "9.242020",
+            "delta": "1.903615",
+            "gamma": "3.359673"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "vantage": {
+          "costs": {
+            "alpha": "8.016272",
+            "beta": "8.188309",
+            "delta": "1.534554",
+            "gamma": "4.260865"
+          },
+          "idle": "0",
+          "unresolved": "0"
+        },
+        "weighted": {
+          "costs": {
+            "alpha": "6.109362",
+            "beta": "8.756368",
+            "delta": "1.349350",
+            "gamma": "3.784920"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "workload_coverage": {
+          "costs": {
+            "alpha": "5.019587",
+            "beta": "7.174277",
+            "delta": "1.096723",
+            "gamma": "3.101670"
+          },
+          "idle": "2.000000",
+          "unresolved": "3.607743"
+        }
+      },
+      "seed": 1
+    },
+    {
+      "dataset_sha256": "49b761d59f94a09776bb8aeae50220f14bb174d3e1b9c95a0c6ee6f9bafadc8d",
+      "methods": {
+        "bounds": {
+          "costs": {
+            "alpha": "5.278372",
+            "beta": "6.658365",
+            "delta": "0.682082",
+            "gamma": "3.015177"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.366004"
+        },
+        "request": {
+          "costs": {
+            "alpha": "10.468339",
+            "beta": "5.581191",
+            "delta": "1.148589",
+            "gamma": "2.801881"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "request_coverage": {
+          "costs": {
+            "alpha": "5.421521",
+            "beta": "6.848032",
+            "delta": "0.695834",
+            "gamma": "3.091750"
+          },
+          "idle": "2.000000",
+          "unresolved": "3.942863"
+        },
+        "token": {
+          "costs": {
+            "alpha": "6.620809",
+            "beta": "8.702055",
+            "delta": "1.727298",
+            "gamma": "2.949838"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "vantage": {
+          "costs": {
+            "alpha": "8.588070",
+            "beta": "7.485335",
+            "delta": "1.259682",
+            "gamma": "4.666913"
+          },
+          "idle": "0",
+          "unresolved": "0"
+        },
+        "weighted": {
+          "costs": {
+            "alpha": "6.735047",
+            "beta": "8.521869",
+            "delta": "0.877467",
+            "gamma": "3.865617"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "workload_coverage": {
+          "costs": {
+            "alpha": "5.278372",
+            "beta": "6.658365",
+            "delta": "0.682082",
+            "gamma": "3.015177"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.366004"
+        }
+      },
+      "seed": 2
+    },
+    {
+      "dataset_sha256": "80be380c42ea77cb8ac81124bef3324c2a7d1f7a7a5826c59cce14e5a489155d",
+      "methods": {
+        "bounds": {
+          "costs": {
+            "alpha": "5.592157",
+            "beta": "6.470575",
+            "delta": "0.727055",
+            "gamma": "3.153221"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.056992"
+        },
+        "request": {
+          "costs": {
+            "alpha": "10.034448",
+            "beta": "5.622778",
+            "delta": "1.512677",
+            "gamma": "2.830097"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "request_coverage": {
+          "costs": {
+            "alpha": "5.583711",
+            "beta": "6.459916",
+            "delta": "0.724421",
+            "gamma": "3.146233"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.085719"
+        },
+        "token": {
+          "costs": {
+            "alpha": "6.293382",
+            "beta": "8.960022",
+            "delta": "1.867978",
+            "gamma": "2.878618"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "vantage": {
+          "costs": {
+            "alpha": "8.738528",
+            "beta": "6.945331",
+            "delta": "1.540394",
+            "gamma": "4.775747"
+          },
+          "idle": "0",
+          "unresolved": "0"
+        },
+        "weighted": {
+          "costs": {
+            "alpha": "7.031525",
+            "beta": "8.128921",
+            "delta": "0.898961",
+            "gamma": "3.940593"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "workload_coverage": {
+          "costs": {
+            "alpha": "5.592157",
+            "beta": "6.470575",
+            "delta": "0.727055",
+            "gamma": "3.153221"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.056992"
+        }
+      },
+      "seed": 3
+    },
+    {
+      "dataset_sha256": "7d19f3531461cd3ff2f9b6ce897939416e6227deb4e7723736a420516f0078a5",
+      "methods": {
+        "bounds": {
+          "costs": {
+            "alpha": "5.857383",
+            "beta": "6.079082",
+            "delta": "1.256506",
+            "gamma": "2.649084"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.157945"
+        },
+        "request": {
+          "costs": {
+            "alpha": "10.261695",
+            "beta": "5.494237",
+            "delta": "1.656949",
+            "gamma": "2.587119"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "request_coverage": {
+          "costs": {
+            "alpha": "5.851316",
+            "beta": "6.076202",
+            "delta": "1.255847",
+            "gamma": "2.645200"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.171435"
+        },
+        "token": {
+          "costs": {
+            "alpha": "6.950300",
+            "beta": "8.213619",
+            "delta": "2.213445",
+            "gamma": "2.622636"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "vantage": {
+          "costs": {
+            "alpha": "8.660819",
+            "beta": "7.004959",
+            "delta": "2.252990",
+            "gamma": "4.081232"
+          },
+          "idle": "0",
+          "unresolved": "0"
+        },
+        "weighted": {
+          "costs": {
+            "alpha": "7.352987",
+            "beta": "7.663571",
+            "delta": "1.578922",
+            "gamma": "3.404520"
+          },
+          "idle": "2.000000",
+          "unresolved": "0"
+        },
+        "workload_coverage": {
+          "costs": {
+            "alpha": "5.857383",
+            "beta": "6.079082",
+            "delta": "1.256506",
+            "gamma": "2.649084"
+          },
+          "idle": "2.000000",
+          "unresolved": "4.157945"
+        }
+      },
+      "seed": 4
+    }
+  ],
+  "synthetic_only": true
+}
