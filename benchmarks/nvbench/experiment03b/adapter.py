@@ -1,6 +1,6 @@
 """Research-only SGLang Prometheus counter and coverage assessment."""
 import re
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 
 PATTERN = re.compile(r'^(sglang:[a-z_]+_total)\{([^}]*)\}\s+(\S+)$')
 LABEL = re.compile(r'(\w+)="([^"\\]*)"')
@@ -35,7 +35,7 @@ def delta(before, after, *, aligned, same_process, gap_ok, model='local-qwen'):
         return {'state': 'unsupported', 'reason': 'window, process, or scrape evidence incompatible'}
     try:
         old, new = parse(before, model), parse(after, model)
-    except ValueError:
+    except (ValueError, InvalidOperation):
         return {'state': 'conflicting', 'reason': 'invalid or duplicate series'}
     totals = {}
     for metric in METRICS:
