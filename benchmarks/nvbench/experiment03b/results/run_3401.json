@@ -1,0 +1,436 @@
+{
+  "seed": 3401,
+  "start": 1797618608.468249,
+  "end": 1797618609.921636,
+  "events": [
+    {
+      "id": "3401-0",
+      "customer": "customer-0",
+      "kind": "short",
+      "started": 1797618608.4738479,
+      "finished": 1797618608.6101432,
+      "response": {
+        "id": "590031f1b69948348f3c6abccbdb1686",
+        "created": 1797618608,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Hello! How can I assist you today?",
+              "role": "assistant"
+            },
+            "provider_specific_fields": {
+              "matched_stop": 151645
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 38,
+          "total_tokens": 48,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 10
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-1",
+      "customer": "customer-1",
+      "kind": "long",
+      "started": 1797618608.610162,
+      "finished": 1797618608.7573833,
+      "response": {
+        "id": "d5f3fa4e45664d718bb7016b54a57514",
+        "created": 1797618608,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "The shared inference accounting system you've described appears to be a",
+              "role": "assistant"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 174,
+          "total_tokens": 186,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 12
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-2",
+      "customer": "customer-2",
+      "kind": "repeat",
+      "started": 1797618608.7574017,
+      "finished": 1797618608.9036891,
+      "response": {
+        "id": "1540b87c7b5f48a49172cd4961c3f71b",
+        "created": 1797618608,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "The prefix you've described is a repetitive request pattern. This",
+              "role": "assistant"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 310,
+          "total_tokens": 322,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 12
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-3",
+      "customer": "customer-0",
+      "kind": "output",
+      "started": 1797618608.9037082,
+      "finished": 1797618609.0506363,
+      "response": {
+        "id": "c1716078991a4b668ac3c67431f23cb3",
+        "created": 1797618609,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "1. 370 is the largest number in the",
+              "role": "assistant"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 38,
+          "total_tokens": 50,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 12
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-4",
+      "customer": "customer-1",
+      "kind": "short",
+      "started": 1797618609.050654,
+      "finished": 1797618609.186115,
+      "response": {
+        "id": "ab3b3ed6d8fd47dc80cc2ffe47813849",
+        "created": 1797618609,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Hello! How can I assist you today?",
+              "role": "assistant"
+            },
+            "provider_specific_fields": {
+              "matched_stop": 151645
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 38,
+          "total_tokens": 48,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 10
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-5",
+      "customer": "customer-2",
+      "kind": "long",
+      "started": 1797618609.186134,
+      "finished": 1797618609.3334005,
+      "response": {
+        "id": "007cba3327d74e96be62b5e2ae0eacc4",
+        "created": 1797618609,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "Based on the description provided, it appears that you are referring",
+              "role": "assistant"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 174,
+          "total_tokens": 186,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 12
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-6",
+      "customer": "customer-0",
+      "kind": "repeat",
+      "started": 1797618609.3334181,
+      "finished": 1797618609.480904,
+      "response": {
+        "id": "b64da1f85a1f4d98ad116d77a76caa35",
+        "created": 1797618609,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "The prefix you've described is a repetitive request pattern. This",
+              "role": "assistant"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 310,
+          "total_tokens": 322,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 12
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-7",
+      "customer": "customer-1",
+      "kind": "output",
+      "started": 1797618609.4809241,
+      "finished": 1797618609.6319327,
+      "response": {
+        "id": "c8e72c8d49cc4421a06cc628bedd3a6b",
+        "created": 1797618609,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "1. 643 is a number that represents the",
+              "role": "assistant"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 38,
+          "total_tokens": 50,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 12
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-8",
+      "customer": "customer-2",
+      "kind": "short",
+      "started": 1797618609.631965,
+      "finished": 1797618609.769444,
+      "response": {
+        "id": "77d9177a98ee40949d7323ef3e322578",
+        "created": 1797618609,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "stop",
+            "index": 0,
+            "message": {
+              "content": "Hello! How can I assist you today?",
+              "role": "assistant"
+            },
+            "provider_specific_fields": {
+              "matched_stop": 151645
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 10,
+          "prompt_tokens": 38,
+          "total_tokens": 48,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 10
+            }
+          ]
+        }
+      },
+      "status": "success"
+    },
+    {
+      "id": "3401-9",
+      "customer": "customer-0",
+      "kind": "long",
+      "started": 1797618609.7694623,
+      "finished": 1797618609.9156408,
+      "response": {
+        "id": "7f6ede52dbcd4082951e3144ff07b6bf",
+        "created": 1797618609,
+        "model": "nvbench-local",
+        "object": "chat.completion",
+        "choices": [
+          {
+            "finish_reason": "length",
+            "index": 0,
+            "message": {
+              "content": "Based on the pattern of \"Shared inference accounting\" that you",
+              "role": "assistant"
+            }
+          }
+        ],
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 174,
+          "total_tokens": 186,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "metadata": {
+          "weight_version": "default",
+          "weight_versions": [
+            {
+              "version": "default",
+              "start": 0,
+              "end": 12
+            }
+          ]
+        }
+      },
+      "status": "success"
+    }
+  ]
+}

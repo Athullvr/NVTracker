@@ -1,0 +1,154 @@
+INFO:     Started server process [585130]
+INFO:     Waiting for application startup.
+
+   ██╗     ██╗████████╗███████╗██╗     ██╗     ███╗   ███╗
+   ██║     ██║╚══██╔══╝██╔════╝██║     ██║     ████╗ ████║
+   ██║     ██║   ██║   █████╗  ██║     ██║     ██╔████╔██║
+   ██║     ██║   ██║   ██╔══╝  ██║     ██║     ██║╚██╔╝██║
+   ███████╗██║   ██║   ███████╗███████╗███████╗██║ ╚═╝ ██║
+   ╚══════╝╚═╝   ╚═╝   ╚══════╝╚══════╝╚══════╝╚═╝     ╚═╝
+
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:19082 (Press CTRL+C to quit)
+
+[1;37m#------------------------------------------------------------#[0m
+[1;37m#                                                            #[0m
+[1;37m#       'This feature doesn't meet my needs because...'       #[0m
+[1;37m#        https://github.com/BerriAI/litellm/issues/new        #[0m
+[1;37m#                                                            #[0m
+[1;37m#------------------------------------------------------------#[0m
+
+ Thank you for using LiteLLM! - Krrish & Ishaan
+
+
+
+[1;31mGive Feedback / Get Help: https://github.com/BerriAI/litellm/issues/new[0m
+
+
+[32mLiteLLM: Proxy initialized with Config, Set models:[0m
+[32m    nvbench-local[0m
+INFO:     127.0.0.1:57490 - "GET /health/liveliness HTTP/1.1" 200 OK
+[92m05:30:05 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=f683b621-0192-494e-be2b-6567b5e36fe1: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57500 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:06 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=a347fb41-c219-4af9-9e49-edc5a1d576ea: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57504 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:06 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=8f204e8f-1536-4c24-9258-e05dea953e27: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57512 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:06 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=5e21f37b-4f3e-43cc-a77c-85e92c5998a3: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57522 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:06 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=6c80a507-c95c-40d9-901d-854fb38dff93: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57528 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:06 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=04e9fa59-7291-46f8-8a49-9e97d753e80c: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57530 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:07 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=8379c133-b3e3-4231-a2a0-b92950dacc6d: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:07 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=f4ce2402-7027-4968-b171-07a3595bab2d: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57550 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:07 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=fb2e481d-ec38-4ba4-9ad3-b440513f46e1: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57564 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:07 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=5280949a-b331-4975-817e-4ddfb2624adb: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57576 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:08 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=1e032556-c8ae-48c3-acb7-5173323d9150: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57578 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:08 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=d01a1d03-39db-4a6a-8cd5-e26c7a7439eb: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:57592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:08 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=5281b2ae-97c1-4b61-a16e-a4488b25d74c: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:09 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=b93b0623-c6ea-4fd5-a3b9-14f88c7b075a: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53036 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:09 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=bfa09591-1a49-4155-aff8-39d9df98fd2b: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53044 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:09 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=911db706-9678-46bb-90a6-8e2b9a348662: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53060 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:09 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=f300792e-2f73-4288-835c-177335565100: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:09 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=05824f18-9103-46fc-85d4-f6442275cc38: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53078 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:09 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=abe32080-c5dd-421d-8e24-9e224d741d13: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53084 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:09 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=5b4f2f2f-d61a-4278-a17a-44f906a68137: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:11 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=5848f779-ded2-478e-993f-0400f6d71890: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:11 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=f79f8e1a-7d79-4445-ae77-dcce63da4d76: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:11 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=f2a820d7-48fb-4760-a647-fae8937f28b5: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:11 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=f04ebb75-13ac-4d47-82e6-5af2470fe28d: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53120 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:11 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=be03555e-371c-46f1-b2f0-54f2d39c0b9d: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53124 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:11 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=71e5d9c8-b498-4977-af7c-88e4c1ab9d61: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53134 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:11 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=b47f0954-e5c9-4651-a64a-9c524b81ef7d: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53136 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:12 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=743f59ac-9b02-4e65-8c9a-e854384e6724: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53138 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:12 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=b12c8ffb-646d-4214-bd83-715ce6439a76: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:12 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=399d8bed-051f-4f23-b7da-2d66efccddc2: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:13 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=ac6f9295-f5bd-4e10-bd46-a76cead2d3e5: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:13 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=7cb43079-7cba-4425-8f03-21281dfbde42: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:13 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=d75b2537-bfd5-49ed-aadf-dd8176ca1737: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:13 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=e158489b-e37f-479f-a70a-05006fb6efa1: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:14 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=14105137-443c-4db0-a43f-6b9d66d761f3: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:14 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=6ea38cbf-9a24-4c1f-ab36-2db1a1710119: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53210 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:14 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=b5df44f9-2064-4450-bffe-bf72b5ee169c: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:14 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=3aa56549-50fa-402c-a851-02eef75a3a17: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:14 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=631038e8-9d89-4dbf-970d-9c4c67b2383f: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53240 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:14 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=bda7a6d7-7432-45b3-836e-c2e14fd208f2: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:15 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=beb47585-6339-4373-939c-1ba8cb52873d: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:16 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=ba8b491f-83d7-46c6-a441-2fac7b814be2: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:16 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=6cd29e10-6893-46bb-be3f-003eb971bae1: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53290 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:16 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=b4b76bf7-495f-474f-951b-371dd20907fb: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:16 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=7e0bc125-aa53-4764-b4d5-a7ced59c654a: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53316 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:16 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=24821fd7-5664-4a70-8d4b-d40270816ea6: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:16 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=4fef1cdb-bc85-4f83-b9c1-de8262f314ca: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:17 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=4566806e-311d-4c3c-ab46-b0a23bcbcf30: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53352 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:17 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=e6de1e93-ec0a-4050-b59c-b04ee2dba8d9: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53366 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:17 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=b0e0a944-04b3-4c8c-9e83-6a45203bc14e: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53380 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:18 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=7c312812-18f1-4b7c-af40-a879206b0a8c: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53386 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:18 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=07c2fdd8-20e8-4b2b-bb3b-b7f56a09c7d4: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53390 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:18 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=c935593d-7f5c-4388-829b-6fc3a65703f9: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:53394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:18 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=42841b46-34f8-4eb1-9a5c-109a46573c90: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:39622 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:19 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=0a2614cd-b5c1-42bb-b352-d6618a7c2222: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:39626 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:19 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=ec34610b-84cd-4b91-afdf-73e2feb1b715: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:39638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:19 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=ea2f60b9-324f-434b-806b-6b0d6140b2a2: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:39650 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:19 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=a6d36441-496e-433d-80db-c4423d034ec8: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:39664 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:19 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=72ed5bca-0abc-4b25-8d3b-53ba18ba4fd6: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:39672 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[92m05:30:19 - LiteLLM Proxy:WARNING[0m: common_request_processing.py:304 - litellm_call_id=9d682442-6274-4965-b9d5-80b692f7b95a: response model mismatch - requested='nvbench-local' downstream='local-qwen'. Overriding response.model to requested model.
+INFO:     127.0.0.1:39674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [585130]

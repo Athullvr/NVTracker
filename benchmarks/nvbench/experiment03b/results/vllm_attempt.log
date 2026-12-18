@@ -1,0 +1,23 @@
+W1219 05:08:10.055000 4 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1219 05:08:10.055000 4 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1219 05:08:10.056000 4 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/entrypoints/openai/api_server.py", line 5, in <module>
+    from vllm.entrypoints.launchers.api_server.app_state import init_app_state
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/entrypoints/launchers/api_server/app_state.py", line 9, in <module>
+    from vllm.engine.protocol import EngineClient
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/engine/protocol.py", line 18, in <module>
+    from vllm.pooling_params import PoolingParams
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/pooling_params.py", line 12, in <module>
+    from vllm.sampling_params import RequestOutputKind
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/sampling_params.py", line 25, in <module>
+    from vllm.v1.serial_utils import PydanticMsgspecMixin
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/v1/serial_utils.py", line 37, in <module>
+    from vllm.v1.utils import tensor_data
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/v1/utils.py", line 31, in <module>
+    from vllm.usage.usage_lib import UsageContext, is_usage_stats_enabled, usage_message
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/usage/usage_lib.py", line 16, in <module>
+    import cpuinfo
+ModuleNotFoundError: No module named 'cpuinfo'

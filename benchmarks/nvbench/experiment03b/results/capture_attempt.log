@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 201, in _run_module_as_main
+  File "<frozen runpy>", line 87, in _run_code
+  File "/home/athulvr/Projects/NVTracker/benchmarks/nvbench/experiment03b/capture.py", line 63, in <module>
+    main()
+    ~~~~^^
+  File "/home/athulvr/Projects/NVTracker/benchmarks/nvbench/experiment03b/capture.py", line 28, in main
+    raise RuntimeError('Gateway or independent serving backend unavailable')
+RuntimeError: Gateway or independent serving backend unavailable

@@ -1,0 +1,27 @@
+W1219 05:08:32.112000 4 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1219 05:08:32.112000 4 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1219 05:08:32.113000 4 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/home/athulvr/Projects/EVALBenchmark/.venv_sglang/lib/python3.12/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/entrypoints/openai/api_server.py", line 5, in <module>
+    from vllm.entrypoints.launchers.api_server.app_state import init_app_state
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/entrypoints/launchers/api_server/app_state.py", line 9, in <module>
+    from vllm.engine.protocol import EngineClient
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/engine/protocol.py", line 24, in <module>
+    from vllm.v1.fault_tolerance.utils import FaultToleranceRequest, FaultToleranceResult
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/v1/fault_tolerance/__init__.py", line 3, in <module>
+    from .engine_core_sentinel import EngineCoreSentinel, fault_tolerant_wrapper
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/v1/fault_tolerance/engine_core_sentinel.py", line 25, in <module>
+    from vllm.v1.core.sched.scheduler import Scheduler
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/v1/core/sched/scheduler.py", line 12, in <module>
+    from vllm.distributed.aux_output_connector.connector import AuxOutputSchedulerConnector
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/distributed/aux_output_connector/connector.py", line 15, in <module>
+    from vllm.v1.core.kv_cache_utils import maybe_convert_block_hash
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/v1/core/kv_cache_utils.py", line 27, in <module>
+    from vllm.utils.hashing import xxhash, xxhash_cbor
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/utils/hashing.py", line 12, in <module>
+    import cbor2
+ModuleNotFoundError: No module named 'cbor2'

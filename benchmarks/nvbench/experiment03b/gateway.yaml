@@ -1,0 +1,9 @@
+model_list:
+  - model_name: nvbench-local
+    litellm_params:
+      model: openai/local-qwen
+      api_base: http://127.0.0.1:19081/v1
+      api_key: local-placeholder
+litellm_settings:
+  callbacks: gateway_callback.recorder
+  telemetry: false

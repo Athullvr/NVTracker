@@ -1,0 +1,21 @@
+W1219 05:19:48.404000 4 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1219 05:19:48.405000 4 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1219 05:19:48.406000 4 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/home/athulvr/Projects/EVALBenchmark/.venv_sglang/lib/python3.12/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/entrypoints/openai/api_server.py", line 5, in <module>
+    from vllm.entrypoints.launchers.api_server.app_state import init_app_state
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/entrypoints/launchers/api_server/app_state.py", line 10, in <module>
+    from vllm.entrypoints.common.cli_args import resolve_default_chat_template_kwargs
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/entrypoints/common/cli_args.py", line 31, in <module>
+    from vllm.tool_parsers import ToolParserManager
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/tool_parsers/__init__.py", line 4, in <module>
+    from vllm.tool_parsers.abstract_tool_parser import (
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/tool_parsers/abstract_tool_parser.py", line 34, in <module>
+    from vllm.tool_parsers.utils import Tool, get_json_schema_from_tools
+  File "/home/athulvr/.cache/uv/archive-v0/p2o5Ke5kY7XyZIft/vllm/tool_parsers/utils.py", line 15, in <module>
+    from openai.types.responses import (
+ImportError: cannot import name 'NamespaceTool' from 'openai.types.responses' (/home/athulvr/Projects/EVALBenchmark/.venv_sglang/lib/python3.12/site-packages/openai/types/responses/__init__.py)
