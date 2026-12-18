@@ -1,0 +1,238 @@
+{
+  "seed": 3300,
+  "development": true,
+  "before_time": 1797616453.7559986,
+  "after_time": 1797616455.508795,
+  "events": [
+    {
+      "id": "3300-0",
+      "customer": "customer-0",
+      "kind": "short",
+      "started": 1797616453.7565467,
+      "finished": 1797616454.3897355,
+      "status": "success",
+      "request": {
+        "text": "Explain 485 in one short phrase.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " Four hundred eighty-five is a number, representing the total quantity",
+        "meta_info": {
+          "prompt_tokens": 11,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-1",
+      "customer": "customer-1",
+      "kind": "long",
+      "started": 1797616454.3897488,
+      "finished": 1797616454.5219715,
+      "status": "success",
+      "request": {
+        "text": "Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens.  Answer 1.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " What is the purpose of this text?\nA) To describe",
+        "meta_info": {
+          "prompt_tokens": 245,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-2",
+      "customer": "customer-2",
+      "kind": "repeat",
+      "started": 1797616454.5219827,
+      "finished": 1797616454.6576798,
+      "status": "success",
+      "request": {
+        "text": "A repeated shared context: shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. ",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": "100000000000",
+        "meta_info": {
+          "prompt_tokens": 126,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-3",
+      "customer": "customer-0",
+      "kind": "output",
+      "started": 1797616454.6576898,
+      "finished": 1797616454.7832465,
+      "status": "success",
+      "request": {
+        "text": "List ten facts about number 764.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " Here are ten interesting facts about the number 764",
+        "meta_info": {
+          "prompt_tokens": 10,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-4",
+      "customer": "customer-1",
+      "kind": "short",
+      "started": 1797616454.783254,
+      "finished": 1797616454.9070346,
+      "status": "success",
+      "request": {
+        "text": "Explain 324 in one short phrase.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " Thirty-two forty-four. \n\nThis is a simple arithmetic problem",
+        "meta_info": {
+          "prompt_tokens": 11,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-5",
+      "customer": "customer-2",
+      "kind": "long",
+      "started": 1797616454.9070468,
+      "finished": 1797616455.031163,
+      "status": "success",
+      "request": {
+        "text": "Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens.  Answer 5.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " What is the purpose of this text? To answer the question",
+        "meta_info": {
+          "prompt_tokens": 245,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-6",
+      "customer": "customer-0",
+      "kind": "repeat",
+      "started": 1797616455.0311697,
+      "finished": 1797616455.1514897,
+      "status": "success",
+      "request": {
+        "text": "A repeated shared context: shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. shared inference. ",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": "100000000000",
+        "meta_info": {
+          "prompt_tokens": 126,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-7",
+      "customer": "customer-1",
+      "kind": "output",
+      "started": 1797616455.1514974,
+      "finished": 1797616455.268836,
+      "status": "success",
+      "request": {
+        "text": "List ten facts about number 824.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " Here are ten interesting facts about the number 824",
+        "meta_info": {
+          "prompt_tokens": 10,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-8",
+      "customer": "customer-2",
+      "kind": "short",
+      "started": 1797616455.2688434,
+      "finished": 1797616455.386535,
+      "status": "success",
+      "request": {
+        "text": "Explain 35 in one short phrase.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " Thirty-five is a number that represents the total quantity of items",
+        "meta_info": {
+          "prompt_tokens": 10,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    },
+    {
+      "id": "3300-9",
+      "customer": "customer-0",
+      "kind": "long",
+      "started": 1797616455.3865414,
+      "finished": 1797616455.5083747,
+      "status": "success",
+      "request": {
+        "text": "Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens. Inference telemetry records requests and tokens.  Answer 9.",
+        "sampling_params": {
+          "temperature": 0,
+          "max_new_tokens": 12
+        }
+      },
+      "response": {
+        "text": " Which of the following is true about the inference telemetry record?\n",
+        "meta_info": {
+          "prompt_tokens": 245,
+          "completion_tokens": 12,
+          "cached_tokens": null
+        }
+      }
+    }
+  ]
+}

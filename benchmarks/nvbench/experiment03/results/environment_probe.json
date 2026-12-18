@@ -1,0 +1,19 @@
+{
+  "nvidia": {
+    "exit_code": 0,
+    "stdout": "Sat Dec 19 05:00:59 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 615.78.08              KMD Version: 615.78.08     CUDA UMD Version: 13.4     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 4050 ...    Off |   00000000:01:00.0 Off |                  N/A |\n| N/A   45C    P3            590W /   55W |       2MiB /   6141MiB |      3%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n",
+    "stderr": ""
+  },
+  "nvcc": null,
+  "ninja": null,
+  "docker_images": {
+    "exit_code": 0,
+    "stdout": "postgres:16-alpine 421MB\npostgres:18 647MB\nhello-world:latest 21.8kB\n",
+    "stderr": ""
+  },
+  "docker_containers": {
+    "exit_code": 0,
+    "stdout": "nvtracker-postgres-1 postgres:16-alpine Up 24 hours (healthy)\npostgres18 postgres:18 Up 24 hours\n",
+    "stderr": ""
+  }
+}

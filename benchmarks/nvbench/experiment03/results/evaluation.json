@@ -1,0 +1,1084 @@
+{
+  "live_inference": true,
+  "gateway": "none: serving wrapper response ledger",
+  "log_loss": "simulated",
+  "counter_independence": "separate capture, shared implementation and failure domain",
+  "financial_replay": "unsupported: no compatible cached-token counter",
+  "runs": [
+    {
+      "seed": 3301,
+      "successful_requests": 10,
+      "counter_state": "consistent",
+      "counter_delta": {
+        "nvbench_completed_total": "10",
+        "nvbench_prompt_tokens_total": "1039",
+        "nvbench_output_tokens_total": "120"
+      },
+      "request_ledger_totals": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 120
+      },
+      "healthy_assessment": "consistent",
+      "cases": [
+        {
+          "pattern": "random",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.6591889559965487,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.4374460742018982,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.2985332182916307,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.6591889559965487,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.639344262295082,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.5012942191544435,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.5565142364106989,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.33477135461604834,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.09663503019844694,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        }
+      ]
+    },
+    {
+      "seed": 3302,
+      "successful_requests": 10,
+      "counter_state": "consistent",
+      "counter_delta": {
+        "nvbench_completed_total": "10",
+        "nvbench_prompt_tokens_total": "1038",
+        "nvbench_output_tokens_total": "120"
+      },
+      "request_ledger_totals": {
+        "prompt_tokens": 1038,
+        "completion_tokens": 120
+      },
+      "healthy_assessment": "consistent",
+      "cases": [
+        {
+          "pattern": "random",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.9801381692573402,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.9801381692573402,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.8609671848013817,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.6390328151986183,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.39810017271157166,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8808290155440415,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8808290155440415,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.6588946459412781,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.6398963730569949,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.6010362694300518,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7780656303972366,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7780656303972366,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.5561312607944733,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.33419689119170987,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.19516407599309155,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        }
+      ]
+    },
+    {
+      "seed": 3303,
+      "successful_requests": 10,
+      "counter_state": "consistent",
+      "counter_delta": {
+        "nvbench_completed_total": "10",
+        "nvbench_prompt_tokens_total": "1039",
+        "nvbench_output_tokens_total": "120"
+      },
+      "request_ledger_totals": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 120
+      },
+      "healthy_assessment": "consistent",
+      "cases": [
+        {
+          "pattern": "random",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.6591889559965487,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.640207075064711,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.3994823123382226,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.7584124245038827,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.639344262295082,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.5012942191544435,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.5565142364106989,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.33477135461604834,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.19672131147540983,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        }
+      ]
+    },
+    {
+      "seed": 3304,
+      "successful_requests": 10,
+      "counter_state": "consistent",
+      "counter_delta": {
+        "nvbench_completed_total": "10",
+        "nvbench_prompt_tokens_total": "1040",
+        "nvbench_output_tokens_total": "120"
+      },
+      "request_ledger_totals": {
+        "prompt_tokens": 1040,
+        "completion_tokens": 120
+      },
+      "healthy_assessment": "consistent",
+      "cases": [
+        {
+          "pattern": "random",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.778448275862069,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.778448275862069,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.6594827586206896,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.6405172413793103,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.3,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8810344827586207,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8810344827586207,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.6594827586206896,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.6396551724137931,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.39913793103448275,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.778448275862069,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.778448275862069,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.5568965517241379,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.3353448275862069,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.19741379310344828,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        }
+      ]
+    },
+    {
+      "seed": 3305,
+      "successful_requests": 10,
+      "counter_state": "consistent",
+      "counter_delta": {
+        "nvbench_completed_total": "10",
+        "nvbench_prompt_tokens_total": "1039",
+        "nvbench_output_tokens_total": "120"
+      },
+      "request_ledger_totals": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 120
+      },
+      "healthy_assessment": "consistent",
+      "cases": [
+        {
+          "pattern": "random",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.9810181190681622,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.9810181190681622,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.8619499568593615,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.8421052631578947,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "random",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.7031924072476272,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.8809318377911993,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.8610871440897325,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.8421052631578947,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "customer",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.6013805004314063,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0,
+          "removed_for_evaluation_only": 0,
+          "observed_records": 10,
+          "assessment": "consistent",
+          "request_coverage": 1.0,
+          "token_coverage": 1.0,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.05,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.1,
+          "removed_for_evaluation_only": 1,
+          "observed_records": 9,
+          "assessment": "missing",
+          "request_coverage": 0.9,
+          "token_coverage": 0.7782571182053495,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.2,
+          "removed_for_evaluation_only": 2,
+          "observed_records": 8,
+          "assessment": "missing",
+          "request_coverage": 0.8,
+          "token_coverage": 0.5565142364106989,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.3,
+          "removed_for_evaluation_only": 3,
+          "observed_records": 7,
+          "assessment": "missing",
+          "request_coverage": 0.7,
+          "token_coverage": 0.33477135461604834,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        },
+        {
+          "pattern": "long",
+          "requested_loss": 0.5,
+          "removed_for_evaluation_only": 5,
+          "observed_records": 5,
+          "assessment": "missing",
+          "request_coverage": 0.5,
+          "token_coverage": 0.19672131147540983,
+          "weighted_coverage": null,
+          "weighted_status": "unsupported: cached tokens unavailable"
+        }
+      ]
+    }
+  ]
+}

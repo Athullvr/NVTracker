@@ -1,0 +1,3 @@
+nvbench_completed_total{model="qwen2.5-0.5b",deployment="local"} 60
+nvbench_prompt_tokens_total{model="qwen2.5-0.5b",deployment="local"} 6234
+nvbench_output_tokens_total{model="qwen2.5-0.5b",deployment="local"} 720

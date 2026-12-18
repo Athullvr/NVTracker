@@ -1,0 +1,25 @@
+# Experiment 03: real inference telemetry validation
+
+## What was executed
+
+A local RTX 4050 ran the cached Qwen2.5-0.5B model in an existing Transformers/PyTorch environment through the experiment's small local serving wrapper. One development and five held-out windows of ten sequential requests completed. Raw synthetic prompts, request timestamps, responses and before/after serving-counter scrapes are preserved under `benchmarks/nvbench/experiment03/results/`. The data are real inference, not real customer traffic. Record-removal faults are simulated after capture. There was no LiteLLM gateway: the client response ledger is the request-record source. The independent scrape is separately collected, but **the server constructs both response usage and counters from the same tensor lengths**, so this is not independently sourced evidence and a shared error is invisible.
+
+In the five held-out windows, client and counter values agreed: 10 completed requests per window, prompt counts **1039, 1038, 1039, 1040, 1039**, and 120 generated tokens each. This agreement is expected from the shared implementation and cannot validate vLLM, LiteLLM or a separate serving stack. The wrapper reports cached tokens as unknown, not zero.
+
+## Simulated log-loss detection
+
+For three paired loss patterns and five positive requested rates across five windows, the counter comparison flagged **75/75** reduced views and had **0/15** alarms across the duplicated no-loss views (five distinct healthy windows). At requested 20% loss, **15/15** views were flagged. Descriptive precision and recall over these constructed views are both 100%, with no real-world generalization: loss is introduced only into one source, the serving counter shares the correct client bookkeeping, and there are no realistic common-mode errors. Five windows share one server process, model and instrumentation, so they are not independent deployment replicates; no inferential confidence interval or permutation claim is made. With only ten requests per window, requested 5% removal is one record, i.e. **actual 10%**; actual counts accompany every result.
+
+At 20% record removal, mean remaining request coverage was 80%, but observed prompt-plus-output token coverage was **74.0%** for random, **71.9%** for customer-targeted and **55.7%** for long-prompt-targeted loss. These are observed token quantities, not computational-workload shares or physical GPU expenditure. They illustrate H2's distinction between request counts and token volume, but do not validate a workload-weighted denominator.
+
+## Compatibility, cache and financial interpretation
+
+The research adapter returns unsupported for a detected counter decrease or a sample interval beyond its configured maximum; missing counters or unmatched model/deployment labels are unavailable, and an observed request count above the serving count is conflicting. Unit tests exercise these states with constructed samples, not live server restart or missing-scrape experiments. It cannot detect a reset followed by sufficient new traffic to exceed the prior counter, infer an unobserved gap from two endpoint scrapes, or establish in-flight boundary alignment. Equal counts are only consistent evidence.
+
+Prefix-cache token counts and independent aggregate cached-token quantities were not available. Repeated prompts were submitted, but this wrapper does not expose cross-request prefix-cache hits, so no cache-rate claim is possible. Consequently Experiment 01 workload-weighted coverage and Experiment 02 P1/P2 financial bounds are **unsupported**, rather than evaluated using fabricated zero cache. No profitability accuracy or interval containment is reported. Request-count-adjusted coverage can be computed for this constrained mock setup, but has not been validated against a separate gateway. Costs and prices were not applied.
+
+Invalid requests, client cancellation, streaming, backend/gateway retries, server restarts, concurrent requests, live scrape gaps and requests spanning windows were not successfully exercised. No figure for those unmeasured categories is presented. There are four paired SVG/PDF figures for actually captured request, token, simulated-loss and coverage data. The planned full live telemetry validation remains incomplete.
+
+H1 is supported only for the contrived one-sided removal check and remains unverified for independent systems. H2 is illustrated descriptively by heterogeneous token loss, not physical work. H3 remains untested; H4's guard behavior is unit-tested but not validated against real incompatible or reset captures. Next, use an already provisioned vLLM/LiteLLM stack or a compatible prebuilt SGLang installation, capture independent gateway logs and serving scrapes, record process start identity and synchronized windows, and test cache, retries, failures and cancellations before attempting financial replay. Do not deploy coverage-aware financial conclusions on this evidence.
+
+Verification: 72 existing tests passed, one live Stripe test skipped; two experiment adapter tests passed; repository-wide Ruff passed. Prior NVBench artifacts were not modified.
