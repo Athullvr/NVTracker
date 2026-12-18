@@ -1,0 +1,21 @@
+{
+  "active_or_billing_state_changed": false,
+  "after_cost": "complete",
+  "cost_input": "100.000000",
+  "first_generation": {
+    "a": "50.000000",
+    "b": "50.000000"
+  },
+  "missing_infra_before": "partial_missing_infra_cost",
+  "oracle_checked": true,
+  "original_snapshots_preserved": true,
+  "second_generation": {
+    "a": "75.000000",
+    "b": "25.000000"
+  },
+  "second_revenue": {
+    "a": "0.003000",
+    "b": "0.001000"
+  },
+  "synthetic_only": true
+}

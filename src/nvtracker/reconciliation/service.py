@@ -156,6 +156,19 @@ def calculate_event_revenue(event: UsageEvent, policy: PricingPolicy) -> Decimal
     return raw.quantize(COST_QUANTUM, rounding=ROUND_HALF_UP)
 
 
+def calculate_gross_profit_and_margin(
+    revenue: Decimal, allocated_cost: Decimal, status: str
+) -> tuple[Decimal, Decimal | None]:
+    """RC1 gross profit and infrastructure margin rules."""
+    gross_profit = (revenue - allocated_cost).quantize(COST_QUANTUM, rounding=ROUND_HALF_UP)
+    margin = None
+    if status == "complete" and revenue > Decimal(0):
+        margin = ((gross_profit / revenue) * Decimal(100)).quantize(
+            PCT_QUANTUM, rounding=ROUND_HALF_UP
+        )
+    return gross_profit, margin
+
+
 async def reconcile_customer_margin(
     db: AsyncSession,
     *,
@@ -280,14 +293,9 @@ async def reconcile_customer_margin(
     else:
         rec_status = "no_activity"
 
-    gross_profit = (total_revenue - total_allocated_cost).quantize(
-        COST_QUANTUM, rounding=ROUND_HALF_UP
+    gross_profit, gross_margin_pct = calculate_gross_profit_and_margin(
+        total_revenue, total_allocated_cost, rec_status
     )
-    gross_margin_pct: Decimal | None = None
-    if rec_status == "complete" and total_revenue > Decimal(0):
-        gross_margin_pct = ((gross_profit / total_revenue) * Decimal(100)).quantize(
-            PCT_QUANTUM, rounding=ROUND_HALF_UP
-        )
 
     rec = MarginReconciliation(
         customer_id=customer_id,
